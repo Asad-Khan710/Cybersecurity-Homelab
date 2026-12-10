@@ -12,4 +12,4 @@ A dedicated learning environment for virtualization, enterprise IT infrastructur
 
 ## Current status
 
-Hardware acquired and diagnostics passed. BIOS settings photographed. On December 10, 2026, the Proxmox VE 9.3-1 ISO SHA-256 checksum was verified and a 16 GB installation USB was written using Rufus in DD mode. Boot validation and Proxmox installation are pending. Network isolation, virtual machines and future clustering are not yet implemented.
+Hardware acquired and diagnostics passed. BIOS settings photographed. On December 10, 2026, the Proxmox VE 9.3-1 ISO SHA-256 checksum was verified and a 16 GB installation USB was written using Rufus in DD mode. The Dell successfully booted the Proxmox installer in UEFI mode with Secure Boot enabled. Installation to the SSD is pending. Network isolation, virtual machines and future clustering are not yet implemented.

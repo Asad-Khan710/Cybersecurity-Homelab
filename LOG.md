@@ -50,8 +50,17 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [Hardware Selection and Validation](Hardware%20and%20Planning/HardwareAndPlanning.md)
 
+## December 10, 2026 — UEFI boot validation
+
+- Confirmed the BIOS detected the installation USB as UEFI: Imation Classic PMAP.
+- Verified Dell BIOS revision 1.35.0, UEFI boot mode and Secure Boot enabled.
+- Selected the USB from the F12 one-time boot menu.
+- Successfully reached the Proxmox VE 9.3 installer menu — boot validation passed.
+
+**Documentation:** [Proxmox Installation Media](Proxmox%20Installation/Installation-Media.md)
+
 ## Current status
 
-The ISO has been verified and the installation USB has been written successfully. Booting from the USB, confirming the installation target and data-retention decision, and installing Proxmox remain pending.
+The ISO has been verified, the USB written and the Proxmox installer booted successfully. Confirming the installation target and data-retention decision, and installing Proxmox remain pending.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.

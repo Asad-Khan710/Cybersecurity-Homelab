@@ -1,7 +1,7 @@
 # Proxmox VE — Installation Media
 
 **Date:** December 10, 2026  
-**Status:** ISO verified and USB written; boot validation pending.
+**Status:** ISO verified, USB written and UEFI boot validation passed.
 
 ## Objective
 
@@ -49,7 +49,7 @@ CC4FC97B9AC3A5712AD5B665195753571923A18E11F5C2EBB113FDC29A50BD36
 
 The 16 GB Imation USB and the Proxmox ISO were selected in Rufus. Rufus detected the ISOHybrid image and indicated that ISO/file-copy mode was unsupported, so DD mode was automatically enforced. This is expected for the Proxmox installer. Following the write operation, Rufus displayed a green READY bar, the PVE volume label and multiple partitions.
 
-**Result:** Rufus reported write completion. The USB has not yet been tested on the Dell.
+**Result:** Rufus reported write completion. Subsequent boot testing passed.
 
 ![Rufus configuration](screenshots/02-rufus-configuration.webp)
 
@@ -63,11 +63,24 @@ The 16 GB Imation USB and the Proxmox ISO were selected in Rufus. Rufus detected
 
 *Figure 4 — Rufus reports READY after writing the installer.*
 
+## 3. UEFI boot validation
+
+The Dell detected the USB in its BIOS boot sequence as UEFI: Imation Classic PMAP. I selected the USB from the F12 one-time boot menu and successfully reached the Proxmox VE 9.3 installer menu.
+
+| Check | Result |
+| --- | --- |
+| BIOS revision | 1.35.0 |
+| Boot mode | UEFI |
+| Secure Boot | ON |
+| Installer menu | Loaded successfully |
+
+**Result: PASS.** No need to disable Secure Boot for the installer boot. Installation to the SSD has not started.
+
 ## Troubleshooting and lessons learned
 
 - An ISOHybrid warning is informational in this case, not an installation failure.
 - DD mode writes the disk image directly; multiple partitions after imaging are expected. Do not reformat them when prompted by Windows.
-- A successful USB write does not establish bootability. The next test is to boot the Dell in UEFI mode.
+- A successful USB write does not establish bootability. The subsequent UEFI boot test confirmed that the installer menu loads.
 - Confirm backups and the target disk before beginning the destructive installation.
 
 ## Validation checklist
@@ -75,7 +88,7 @@ The 16 GB Imation USB and the Proxmox ISO were selected in Rufus. Rufus detected
 - [x] ISO downloaded
 - [x] SHA-256 comparison passed
 - [x] Correct USB selected and write completion reported
-- [ ] Installer booted on the Dell
+- [x] Installer booted on the Dell
 - [ ] Target SSD and data-retention decision confirmed
 
 ## Evidence

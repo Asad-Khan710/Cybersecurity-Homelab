@@ -42,8 +42,8 @@ I plan to start with 16 GB of memory and upgrade only when resource usage requir
 
 - Hardware acquisition: complete.
 - Hardware diagnostics: passed.
-- BIOS settings: photographed; final save and boot verification pending.
-- Proxmox installation: planned.
+- BIOS settings: photographed; UEFI installer boot verified.
+- Proxmox installation: installer booted; SSD installation pending.
 - Network isolation: planned.
 
 See [BIOS Configuration](BIOS-Configuration.md) for the firmware settings and photographic evidence.

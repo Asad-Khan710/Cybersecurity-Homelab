@@ -2,7 +2,7 @@
 
 **Date:** December 9, 2026  
 **Phase:** Hardware preparation / pre-installation  
-**Status:** Settings photographed; Windows startup recovery encountered after restart. Proxmox boot verification pending.
+**Status:** Settings photographed; Windows startup recovery encountered after restart. Proxmox installer boot verified on December 10, 2026.
 
 ## Objective
 
@@ -160,7 +160,7 @@ Since I intend to replace Windows with Proxmox VE, I plan to retain AHCI and pro
 
 *Figure 12: Windows automatic recovery reported that the device could not be repaired and referenced SrtTrail.txt. Cropped from the original photograph.*
 
-**Status:** Open — Proxmox installation and successful boot have not yet been verified.
+**Status:** Windows recovery remains unresolved; Proxmox installer USB boot passed. Installation to the SSD is pending.
 
 ## Lessons learned
 
