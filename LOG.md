@@ -46,6 +46,7 @@ A chronological record of the work I have completed while building my cybersecur
 
 - Photographed the front and rear panels of the Dell OptiPlex 7070 Micro.
 - Documented the available USB, Ethernet, DisplayPort and power connections.
+- Uploaded and embedded the front and rear hardware photographs in the hardware documentation.
 
 **Documentation:** [Hardware Selection and Validation](Hardware%20and%20Planning/HardwareAndPlanning.md)
 

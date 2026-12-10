@@ -19,6 +19,17 @@ I am building a dedicated cybersecurity and IT infrastructure homelab to gain ha
 
 The front panel has a USB-C port, a USB-A port and two audio jacks. The rear panel has one RJ45 Ethernet port, four USB-A ports, two DisplayPort outputs, an antenna connector and a DC power input. Wired Ethernet will be used for Proxmox management; a rear USB-A port and DisplayPort output can be used for initial installation.
 
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/13-optiplex-7070-front.webp" alt="Dell OptiPlex 7070 Micro front panel" height="480"></td>
+    <td align="center"><img src="screenshots/14-optiplex-7070-rear.webp" alt="Dell OptiPlex 7070 Micro rear panel" height="480"></td>
+  </tr>
+  <tr>
+    <td align="center">Front panel</td>
+    <td align="center">Rear panel</td>
+  </tr>
+</table>
+
 ## Hardware validation
 
 Before replacing the existing Windows installation, I performed hardware checks and ran Dell's built-in diagnostics. All diagnostics passed. I also checked the SSD using CrystalDiskInfo and recorded 92% health.
