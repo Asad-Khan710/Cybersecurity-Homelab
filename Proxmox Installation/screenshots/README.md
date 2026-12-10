@@ -1,6 +1,6 @@
-# Installation media screenshots
+# Installation screenshots
 
-The following evidence was supplied and reviewed on December 10, 2026. All four images are uploaded and linked below.
+The following evidence was supplied and reviewed on December 10, 2026. Installation media evidence is linked below.
 
 | Filename | Evidence |
 | --- | --- |

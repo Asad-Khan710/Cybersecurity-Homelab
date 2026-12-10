@@ -68,16 +68,18 @@ A chronological record of the work I have completed while building my cybersecur
 
 - Selected ext4 with LVM storage on the internal Samsung NVMe SSD.
 - Set disk size to 476 GB, swap to 8 GB, maxroot to 96 GB and minfree to 16 GB; left maxvz automatic.
-- Selected Canada, America/Halifax and U.S. English.
+- Selected local region, time zone and U.S. English.
 - Created a dedicated homelab email address for administrative notifications.
 - Entered the administrator credentials in the installer.
-- Selected the wired Intel network interface and hostname `pve01.homelab.home.arpa`.
-- Reached the final installation summary; management network validation remains pending.
+- Selected the wired Intel network interface and numbered hostname `pve01`.
+- Selected a static management IP outside the reported DHCP pool, with the router as gateway and DNS.
+- Reviewed the final installation summary and enabled automatic reboot.
+- Prepared public screenshots with identifying details redacted.
 
 **Documentation:** [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
 
 ## Current status
 
-The ISO has been verified, the USB written and the Proxmox installer booted successfully. Installer settings have been entered. Network validation, confirmation of data retention, and installation to the SSD remain pending.
+The ISO has been verified, the USB written and the Proxmox installer booted successfully. Installer settings have been entered. Post-installation network validation, confirmation of data retention and installation completion remain pending.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.

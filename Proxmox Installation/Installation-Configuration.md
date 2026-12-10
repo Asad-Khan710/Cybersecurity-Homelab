@@ -1,38 +1,128 @@
 # Proxmox VE — Installation Configuration
 
 **Date:** December 10, 2026  
-**Status:** Installer summary reached; installation pending.
+**Status:** Installation settings selected; installation and post-installation validation not yet confirmed.
 
-## Storage
+## 1. Installation method and firmware
 
-| Setting | Selected value |
+I chose Proxmox VE as a dedicated bare-metal hypervisor rather than running the lab inside Windows. This allows the machine to dedicate its resources to virtual machines and containers, with centralized web management, virtual networking and storage.
+
+| Option | Decision and rationale |
 | --- | --- |
-| Target disk | `/dev/nvme0n1` — Samsung 512 GB NVMe |
-| Filesystem | ext4 |
-| hdsize | 476 GB |
-| swapsize | 8 GB |
-| maxroot | 96 GB |
-| minfree | 16 GB |
-| maxvz | Automatic |
+| UEFI boot | Retained; modern firmware boot method compatible with the installer. |
+| Legacy boot | Not selected; unnecessary for this UEFI-capable hardware. |
+| Secure Boot | Left enabled; the installer booted successfully without weakening the firmware boot policy. |
+| F12 one-time boot | Used to select the USB without needing a permanent boot-priority change. |
+| Graphical installer | Selected for straightforward configuration and visual review. |
+| Terminal UI / serial console | Not required for a directly attached monitor and keyboard; useful for troubleshooting or headless deployments. |
 
-I selected ext4 with the standard LVM-thin layout to keep the initial single-drive setup simple and leave memory available for virtual machines. Actual volume sizes will be checked after installation.
+See [Installation Media](Installation-Media.md) and [BIOS Configuration](../Hardware%20and%20Planning/BIOS-Configuration.md) for earlier preparation.
 
-## System configuration
+## 2. Storage configuration
 
-| Setting | Selected value |
+The internal Samsung 512 GB NVMe SSD was detected as `/dev/nvme0n1` (476.94 GiB). The following options were entered and reviewed before installation.
+
+| Setting | Selected value | Reason |
+| --- | --- | --- |
+| Filesystem | ext4 | Familiar Linux filesystem; standard LVM-thin guest storage with a straightforward single-disk layout. |
+| hdsize | 476 GB | Use almost all available disk space. |
+| swapsize | 8 GB | Provide a fallback for memory pressure; swap does not replace adequate RAM. |
+| maxroot | 96 GB | Cap the host root volume while leaving space for the OS, logs, ISO images and templates. |
+| minfree | 16 GB | Keep unallocated LVM volume-group capacity for later adjustments. |
+| maxvz | Automatic | Allow the installer to use the remaining available capacity for the guest data volume. |
+
+### Filesystem alternatives
+
+| Option considered | Why it was not selected |
 | --- | --- |
-| Country | Canada |
-| Time zone | America/Halifax |
-| Keyboard | en-us |
-| Administrator | root |
-| Notification email | Dedicated homelab mailbox |
-| Hostname | `pve01.homelab.home.arpa` |
-| Management interface | `nic0` (e1000e) |
+| XFS | Also compatible with LVM and a reasonable choice for large-file or parallel workloads. No workload-specific need justified choosing it over ext4 here. |
+| ZFS on one drive | Offers checksumming, compression and snapshots but adds storage-management complexity and memory overhead; a single drive cannot provide disk-failure redundancy. |
+| ZFS RAID1 / RAID10 / RAIDZ | Redundant layouts require multiple drives; this node has only one SSD. |
+| Btrfs | Provides copy-on-write, checksums and snapshots; deferred to a future storage-focused experiment to keep the first deployment simple. |
+| RAID0 | No disk-failure redundancy; striping across drives is not useful for this single-drive system. |
 
-The installer currently shows a private IPv4 management address, gateway and DNS server. These must be checked against the home network and DHCP allocation before installation. Passwords, email address and hardware MAC address are excluded from public documentation.
+### Planned logical layout
 
-## Next steps
+```mermaid
+flowchart TD
+    SSD["Samsung NVMe — 512 GB"] --> VG["LVM volume group: pve"]
+    SSD --> BOOT["Boot partitions"]
+    VG --> ROOT["root / ext4 — up to 96 GiB"]
+    VG --> DATA["data / LVM-thin — remaining capacity"]
+    VG --> SWAP["swap — 8 GiB"]
+    VG --> FREE["Unallocated VG space — 16 GiB target"]
+    ROOT --> LOCAL["local: ISOs, templates, host files"]
+    DATA --> GUEST["local-lvm: VM disks and container volumes"]
+```
 
-- Verify the management subnet, gateway, DNS and static IP availability.
-- Confirm existing SSD data can be erased.
-- Install Proxmox and validate the web interface, storage and network connectivity.
+The guest pool is expected to be roughly 356 GiB before boot partitions, thin-pool metadata and other overhead. Actual allocations will be checked after installation using `lsblk`, `lvs`, `vgs` and `pvesm status`.
+
+LVM-thin supports snapshots and thin provisioning, but overprovisioning can exhaust the physical pool. I will monitor data and metadata utilization and store backups separately. Snapshots on the same SSD do not protect against drive failure.
+
+## 3. Regional and administrative settings
+
+| Setting | Decision |
+| --- | --- |
+| Region and time zone | Selected the local region and time zone for readable event timestamps and scheduled tasks. |
+| Keyboard | U.S. English (en-us). |
+| Administrator | Configured the initial root account through the installer. |
+| Notifications | Dedicated homelab mailbox, separate from personal email. |
+
+Time synchronization will be validated after installation to support reliable event correlation and scheduled jobs. A dedicated mailbox centralizes operational alerts. Email delivery, separate administrator identities, role-based access and multi-factor authentication will be configured and tested in the hardening phase. The initial root account is not intended for routine use after that phase.
+
+## 4. Management network
+
+| Setting | Selected approach | Reason |
+| --- | --- | --- |
+| Interface | Wired Intel NIC (nic0 / e1000e) | Reliable management connection without dependence on Wi-Fi. |
+| Hostname | Numbered node naming (pve01) under an internal home.arpa namespace | Consistent identification as additional nodes are added. |
+| IPv4 | Static address on the existing management LAN | Predictable web and SSH access; avoids unexpected address changes. |
+| Prefix | /24 | Matches the selected management subnet. |
+| Gateway | Existing home router | Provides outbound connectivity for updates. |
+| DNS | Existing router resolver | Simple initial name resolution; internal DNS will be configured later. |
+
+A static address was selected outside the reported DHCP allocation range. The router owner reported no manually configured devices. Actual address availability and connectivity still need to be validated; a router client list alone cannot prove an address is unused. An explicit DHCP exclusion or reservation is preferable where needed.
+
+DHCP-only addressing was not selected because a stable management endpoint is useful for administration and future clustering. A separate management VLAN or physical network would offer stronger separation, but was deferred until the lab network architecture is configured. Wi-Fi was not selected for the host management link.
+
+### Intended network design
+
+```mermaid
+flowchart TD
+    INTERNET["Internet"] --> ROUTER["Home router / existing LAN"]
+    ROUTER --> ASUS["ASUS management laptop"]
+    ROUTER --> PVE["Proxmox node — wired management"]
+    ASUS -. "HTTPS 8006" .-> PVE
+    PVE -. "Planned internal bridge" .-> FW["Virtual firewall — planned"]
+    FW -.-> LAB["Isolated lab networks — planned"]
+```
+
+Initially the host management interface is on the home LAN. This does not isolate guests by itself. Before deploying intentionally vulnerable systems, I will implement separate internal bridges and firewall policies, deny unintended access to personal devices and test isolation. No internet port forwarding to the management interface is planned.
+
+Public documentation omits actual IP addresses, MAC addresses, private hostname details, email addresses and credentials.
+
+## 5. Installation summary
+
+The final installer summary confirmed ext4, the NVMe target, regional settings, administrator email, management interface and node name. Automatic reboot after successful installation was selected. This option reduces manual intervention; the USB must be removed after installation finishes so the host can boot from its internal disk.
+
+The installation will erase the existing Windows partitions and data. Confirm the data-retention decision before starting. Installation completion has not yet been observed.
+
+## 6. Post-installation validation plan
+
+- Verify the system boots from the NVMe SSD with the USB removed.
+- Access the web interface over HTTPS on port 8006 from the management laptop.
+- Verify hostname, interface, gateway, DNS and time synchronization.
+- Check actual storage allocation, RAM and CPU availability.
+- Review update repositories and apply security updates.
+- Configure administrator access, firewall policies, notifications and network isolation.
+- Validate backup and recovery separately.
+
+## Lessons learned and interview talking points
+
+I chose storage settings based on the available hardware and planned workloads rather than selecting the most feature-rich filesystem. I verified UEFI installation media without disabling Secure Boot, chose a predictable management address and separated the administrator mailbox from personal email. I also distinguished a selected installer configuration from a running, validated deployment.
+
+## References
+
+- [Proxmox VE installation documentation](https://pve.proxmox.com/pve-docs/chapter-pve-installation.html)
+- [Proxmox VE storage documentation](https://pve.proxmox.com/pve-docs/chapter-pvesm.html)
+- [RFC 8375 — home.arpa](https://www.rfc-editor.org/rfc/rfc8375.html)
