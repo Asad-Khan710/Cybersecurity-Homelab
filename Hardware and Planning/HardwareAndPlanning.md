@@ -17,7 +17,7 @@ I am building a dedicated cybersecurity and IT infrastructure homelab to gain ha
 
 ## Hardware validation
 
-Before replacing the existing Windows installation, I performed hardware checks and ran Dell's built-in diagnostics. All diagnostics passed, according to my testing. Detailed diagnostic screenshots and numerical SSD health or temperature readings have not been included because they were not supplied for this write-up.
+Before replacing the existing Windows installation, I performed hardware checks and ran Dell's built-in diagnostics. All diagnostics passed, according to my testing. I also checked the SSD using CrystalDiskInfo and recorded 92% health (self-reported from initial testing; screenshot not currently available). Detailed diagnostic screenshots and temperature readings have not been supplied.
 
 ## Design considerations
 

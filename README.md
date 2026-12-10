@@ -4,6 +4,8 @@ A dedicated learning environment for virtualization, enterprise IT infrastructur
 
 ## Documentation
 
+- [Homelab Activity Log](LOG.md) — chronological record of completed work, tests and troubleshooting
+
 - [Hardware Selection and Validation](Hardware%20and%20Planning/HardwareAndPlanning.md)
 - [BIOS Configuration and Evidence](Hardware%20and%20Planning/BIOS-Configuration.md)
 - [Proxmox Installation Media](Proxmox%20Installation/Installation-Media.md)
