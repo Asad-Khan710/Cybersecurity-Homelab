@@ -1,45 +1,77 @@
 # Proxmox VE — Installation Media
 
-**Status:** Preparation guide; execution and evidence pending.
+**Date:** December 10, 2026  
+**Status:** ISO verified and USB written; boot validation pending.
 
 ## Objective
 
 Prepare a verified bootable installer for the Dell OptiPlex 7070 Micro using the ASUS Windows laptop. The existing Windows installation on the Dell will be replaced only after confirming that no data needs to be retained.
 
-## Selected software (December 10, 2026)
+## Environment
 
-- Proxmox VE 9.3-1, x86-64: `proxmox-ve_9.3-1.iso`
-- Rufus 4.16, Windows x64
-- USB flash drive (8 GB or larger recommended)
+| Component | Observed value |
+| --- | --- |
+| ISO | `proxmox-ve_9.3-1.iso` |
+| Verification | Windows PowerShell 5.1, SHA-256 |
+| USB | Imation, 16 GB |
+| Writing utility | Rufus 4.16.2245 |
+| Displayed partition scheme / target | GPT / UEFI (non-CSM) |
+| Write method | DD image mode (enforced by Rufus) |
+| Write completion | Green READY status |
 
-## Planned procedure
+## 1. ISO integrity verification
 
-1. Download the standard x86-64 ISO from the official Proxmox website.
-2. Calculate the SHA-256 hash in PowerShell and compare it with the published checksum.
-3. Back up the USB contents and disconnect other removable drives.
-4. Select the correct USB and ISO in Rufus. Use DD image mode, declining any request to download alternate GRUB files.
-5. Wait for Rufus to report completion, safely eject the USB, and test booting on the Dell using its F12 boot menu. Do not install until the target disk and data-retention decision are confirmed.
+The ISO was downloaded and its checksum calculated on the ASUS laptop using:
 
 ```powershell
-$expected = "cc4fc97b9ac3a5712ad5b665195753571923a18e11f5c2ebb113fdc29a50bd36"
-$actual = (Get-FileHash "$env:USERPROFILE\Downloads\proxmox-ve_9.3-1.iso" -Algorithm SHA256).Hash
-$actual
-$actual -eq $expected
+Get-FileHash "$env:USERPROFILE\Downloads\proxmox-ve_9.3-1.iso" -Algorithm SHA256
 ```
 
-A matching checksum establishes that the downloaded bytes match the published reference; it is not independent verification of the publisher's digital signature. A mismatch requires stopping and obtaining a fresh trusted copy.
+Expected SHA-256 (official Proxmox publication):
+
+```text
+cc4fc97b9ac3a5712ad5b665195753571923a18e11f5c2ebb113fdc29a50bd36
+```
+
+Observed SHA-256:
+
+```text
+CC4FC97B9AC3A5712AD5B665195753571923A18E11F5C2EBB113FDC29A50BD36
+```
+
+**Result: PASS.** The displayed hash matches the published reference, ignoring hexadecimal letter case. The command shown calculated the hash; the comparison was performed separately. This verifies integrity relative to the trusted checksum, not independent publisher-signature verification.
+
+## 2. USB preparation
+
+The 16 GB Imation USB and the Proxmox ISO were selected in Rufus. Rufus detected the ISOHybrid image and indicated that ISO/file-copy mode was unsupported, so DD mode was automatically enforced. This is expected for the Proxmox installer. Following the write operation, Rufus displayed a green READY bar, the PVE volume label and multiple partitions.
+
+**Result:** Rufus reported write completion. The USB has not yet been tested on the Dell.
+
+## Troubleshooting and lessons learned
+
+- An ISOHybrid warning is informational in this case, not an installation failure.
+- DD mode writes the disk image directly; multiple partitions after imaging are expected. Do not reformat them when prompted by Windows.
+- A successful USB write does not establish bootability. The next test is to boot the Dell in UEFI mode.
+- Confirm backups and the target disk before beginning the destructive installation.
 
 ## Validation checklist
 
-- [ ] ISO downloaded
-- [ ] SHA-256 comparison passed
-- [ ] Correct USB selected and written successfully
+- [x] ISO downloaded
+- [x] SHA-256 comparison passed
+- [x] Correct USB selected and write completion reported
 - [ ] Installer booted on the Dell
+- [ ] Target SSD and data-retention decision confirmed
 
-Evidence will be added only after these checks are performed. Keep credentials, personal identifiers and device serial numbers out of public screenshots.
+## Evidence
+
+Four screenshots were supplied and reviewed. The Windows account name was redacted in a prepared public copy. The image files are awaiting repository upload; see the [screenshot manifest](screenshots/README.md) for the filenames.
+
+## Interview talking point
+
+Before installing the hypervisor, I calculated the installer SHA-256 hash in PowerShell and compared it with the official checksum. I then wrote the ISO in DD mode using Rufus. I distinguished successful media creation from successful boot validation rather than assuming both had passed.
 
 ## References
 
-- [Proxmox ISO downloads and checksums](https://download.proxmox.com/iso/)
+- [Official Proxmox VE 9.3 ISO and SHA-256](https://www.proxmox.com/en/downloads/proxmox-virtual-environment/iso/proxmox-ve-9-3-iso-installer)
 - [Proxmox VE installation documentation](https://pve.proxmox.com/pve-docs/chapter-pve-installation.html)
 - [Rufus official website](https://rufus.ie/en/)
