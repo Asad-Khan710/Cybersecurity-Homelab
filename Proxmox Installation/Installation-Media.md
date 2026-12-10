@@ -41,11 +41,27 @@ CC4FC97B9AC3A5712AD5B665195753571923A18E11F5C2EBB113FDC29A50BD36
 
 **Result: PASS.** The displayed hash matches the published reference, ignoring hexadecimal letter case. The command shown calculated the hash; the comparison was performed separately. This verifies integrity relative to the trusted checksum, not independent publisher-signature verification.
 
+![SHA-256 verification in PowerShell](screenshots/01-iso-sha256-verification.webp)
+
+*Figure 1 — Calculated SHA-256 checksum; personal account path redacted.*
+
 ## 2. USB preparation
 
 The 16 GB Imation USB and the Proxmox ISO were selected in Rufus. Rufus detected the ISOHybrid image and indicated that ISO/file-copy mode was unsupported, so DD mode was automatically enforced. This is expected for the Proxmox installer. Following the write operation, Rufus displayed a green READY bar, the PVE volume label and multiple partitions.
 
 **Result:** Rufus reported write completion. The USB has not yet been tested on the Dell.
+
+![Rufus configuration](screenshots/02-rufus-configuration.webp)
+
+*Figure 2 — Proxmox ISO selected on the 16 GB USB drive.*
+
+![DD image mode notification](screenshots/03-dd-image-mode.webp)
+
+*Figure 3 — Rufus automatically enforces DD image writing mode.*
+
+![Completed USB imaging](screenshots/04-bootable-usb-completed.webp)
+
+*Figure 4 — Rufus reports READY after writing the installer.*
 
 ## Troubleshooting and lessons learned
 
@@ -64,7 +80,7 @@ The 16 GB Imation USB and the Proxmox ISO were selected in Rufus. Rufus detected
 
 ## Evidence
 
-Four screenshots were supplied and reviewed. The Windows account name was redacted in a prepared public copy. The image files are awaiting repository upload; see the [screenshot manifest](screenshots/README.md) for the filenames.
+Four screenshots were supplied and reviewed. The Windows account name was redacted in a prepared public copy. All four image files are now present in the repository and embedded above. See the [screenshot index](screenshots/README.md) for direct links.
 
 ## Interview talking point
 
