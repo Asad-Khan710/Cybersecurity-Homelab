@@ -156,6 +156,10 @@ A possible cause is a mismatch between the AHCI storage controller setting and t
 
 Since I intend to replace Windows with Proxmox VE, I plan to retain AHCI and proceed with a fresh installation once any required data has been backed up. Repairing the existing Windows installation is not necessary for this project.
 
+![Windows startup recovery screen after BIOS configuration](screenshots/12-windows-startup-recovery.webp)
+
+*Figure 12: Windows automatic recovery reported that the device could not be repaired and referenced SrtTrail.txt. Cropped from the original photograph.*
+
 **Status:** Open — Proxmox installation and successful boot have not yet been verified.
 
 ## Lessons learned
