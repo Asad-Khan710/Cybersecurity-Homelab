@@ -42,6 +42,13 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [Proxmox Installation Media](Proxmox%20Installation/Installation-Media.md) · [Screenshots](Proxmox%20Installation/screenshots/README.md)
 
+## December 10, 2026 — Physical hardware documentation
+
+- Photographed the front and rear panels of the Dell OptiPlex 7070 Micro.
+- Documented the available USB, Ethernet, DisplayPort and power connections.
+
+**Documentation:** [Hardware Selection and Validation](Hardware%20and%20Planning/HardwareAndPlanning.md)
+
 ## Current status
 
 The ISO has been verified and the installation USB has been written successfully. Booting from the USB, confirming the installation target and data-retention decision, and installing Proxmox remain pending.

@@ -15,6 +15,10 @@ I am building a dedicated cybersecurity and IT infrastructure homelab to gain ha
 | Hypervisor | Proxmox VE (planned) |
 | Future memory upgrade | 32 GB if needed |
 
+## Physical connectivity
+
+The front panel has a USB-C port, a USB-A port and two audio jacks. The rear panel has one RJ45 Ethernet port, four USB-A ports, two DisplayPort outputs, an antenna connector and a DC power input. Wired Ethernet will be used for Proxmox management; a rear USB-A port and DisplayPort output can be used for initial installation.
+
 ## Hardware validation
 
 Before replacing the existing Windows installation, I performed hardware checks and ran Dell's built-in diagnostics. All diagnostics passed. I also checked the SSD using CrystalDiskInfo and recorded 92% health.
