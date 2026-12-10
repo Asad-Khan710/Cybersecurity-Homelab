@@ -12,7 +12,7 @@ I am building a dedicated cybersecurity and IT infrastructure homelab to gain ha
 | Processor | Intel Core i7 |
 | Memory | 16 GB DDR4 |
 | Storage | Samsung MZALQ512HBLU-00BL2 NVMe SSD, 512 GB (476.94 GiB) |
-| Hypervisor | Proxmox VE (planned) |
+| Hypervisor | Proxmox VE 9.3 |
 | Future memory upgrade | 32 GB if needed |
 
 ## Physical connectivity
@@ -43,7 +43,7 @@ I plan to start with 16 GB of memory and upgrade only when resource usage requir
 - Hardware acquisition: complete.
 - Hardware diagnostics: passed.
 - BIOS settings: photographed; UEFI installer boot verified.
-- Proxmox installation: installer booted; SSD installation pending.
+- Proxmox installation: completed; local console boot observed.
 - Network isolation: planned.
 
 See [BIOS Configuration](BIOS-Configuration.md) for the firmware settings and photographic evidence.

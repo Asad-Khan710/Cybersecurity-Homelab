@@ -74,13 +74,33 @@ The Dell detected the USB in its BIOS boot sequence as UEFI: Imation Classic PMA
 | Secure Boot | ON |
 | Installer menu | Loaded successfully |
 
-**Result: PASS.** No need to disable Secure Boot for the installer boot. Installation to the SSD has not started.
+**Result: PASS.** No need to disable Secure Boot for the installer boot. The installer boot was validated before proceeding to disk installation.
+
+![BIOS UEFI USB detection](screenshots/05-bios-uefi-usb-detection.webp)
+
+*UEFI boot device detected.*
+
+
+![F12 one-time boot menu](screenshots/06-f12-uefi-boot-menu.webp)
+
+*USB selected with Secure Boot enabled.*
+
+
+![Proxmox installer boot menu](screenshots/07-proxmox-installer-boot.webp)
+
+*Proxmox VE 9.3 installer loaded.*
+
 
 The graphical installer was selected because a local monitor and keyboard were available. Terminal and serial console modes were not needed.
 
 ## 4. Installer hardware detection
 
-The graphical installer detected the internal Samsung MZALQ512HBLU-00BL2 NVMe SSD as `/dev/nvme0n1` (476.94 GiB, nominal 512 GB). Selected storage options are recorded in [Installation Configuration](Installation-Configuration.md). No disk installation has been performed at this stage.
+The graphical installer detected the internal Samsung MZALQ512HBLU-00BL2 NVMe SSD as `/dev/nvme0n1` (476.94 GiB, nominal 512 GB). Selected storage options are recorded in [Installation Configuration](Installation-Configuration.md). The target was identified before installation.
+
+![NVMe installation target](screenshots/08-nvme-target.webp)
+
+*Samsung NVMe SSD detected by the installer.*
+
 
 ## Troubleshooting and lessons learned
 
@@ -99,7 +119,7 @@ The graphical installer detected the internal Samsung MZALQ512HBLU-00BL2 NVMe SS
 
 ## Evidence
 
-Four screenshots were supplied and reviewed. The Windows account name was redacted in a prepared public copy. All four image files are now present in the repository and embedded above. See the [screenshot index](screenshots/README.md) for direct links.
+Eight installation media and hardware detection images are embedded above. Identifying information is omitted from public evidence. See the [screenshot index](screenshots/README.md) for direct links.
 
 ## Interview talking point
 

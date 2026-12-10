@@ -1,7 +1,7 @@
 # Proxmox VE — Installation Configuration
 
 **Date:** December 10, 2026  
-**Status:** Installation settings selected; installation and post-installation validation not yet confirmed.
+**Status:** Installation completed and first console boot observed; remote access and post-installation validation pending.
 
 ## 1. Installation method and firmware
 
@@ -31,6 +31,12 @@ The internal Samsung 512 GB NVMe SSD was detected as `/dev/nvme0n1` (476.94 GiB)
 | minfree | 16 GB | Keep unallocated LVM volume-group capacity for later adjustments. |
 | maxvz | Automatic | Allow the installer to use the remaining available capacity for the guest data volume. |
 
+
+
+![Available installer filesystem choices](screenshots/09-filesystem-options.webp)
+
+*Filesystem alternatives reviewed.*
+
 ### Filesystem alternatives
 
 | Option considered | Why it was not selected |
@@ -40,6 +46,12 @@ The internal Samsung 512 GB NVMe SSD was detected as `/dev/nvme0n1` (476.94 GiB)
 | ZFS RAID1 / RAID10 / RAIDZ | Redundant layouts require multiple drives; this node has only one SSD. |
 | Btrfs | Provides copy-on-write, checksums and snapshots; deferred to a future storage-focused experiment to keep the first deployment simple. |
 | RAID0 | No disk-failure redundancy; striping across drives is not useful for this single-drive system. |
+
+
+
+![Selected storage allocation](screenshots/10-storage-allocation.webp)
+
+*ext4 and LVM allocation settings entered.*
 
 ### Planned logical layout
 
@@ -70,6 +82,17 @@ LVM-thin supports snapshots and thin provisioning, but overprovisioning can exha
 
 Time synchronization will be validated after installation to support reliable event correlation and scheduled jobs. A dedicated mailbox centralizes operational alerts. Email delivery, separate administrator identities, role-based access and multi-factor authentication will be configured and tested in the hardening phase. The initial root account is not intended for routine use after that phase.
 
+
+
+![Regional settings](screenshots/11-region-settings.webp)
+
+*Regional configuration; location details omitted.*
+
+
+![Administrator setup](screenshots/12-administration-setup.webp)
+
+*Initial administrator setup before credentials were entered.*
+
 ## 4. Management network
 
 | Setting | Selected approach | Reason |
@@ -84,6 +107,16 @@ Time synchronization will be validated after installation to support reliable ev
 A static address was selected outside the reported DHCP allocation range. The router owner reported no manually configured devices. Actual address availability and connectivity still need to be validated; a router client list alone cannot prove an address is unused. An explicit DHCP exclusion or reservation is preferable where needed.
 
 DHCP-only addressing was not selected because a stable management endpoint is useful for administration and future clustering. A separate management VLAN or physical network would offer stronger separation, but was deferred until the lab network architecture is configured. Wi-Fi was not selected for the host management link.
+
+### Router-side address management
+
+Proxmox uses a manually configured static address outside the reported DHCP pool. A DHCP reservation is a router-side mapping for DHCP clients, not a requirement for a statically configured host. The next step is to review the router's LAN/DHCP settings, confirm the address is excluded from dynamic allocation, and record an explicit reservation if the router supports it without changing the existing pool. No router changes or reservation have been verified yet.
+
+
+
+![Management network configuration](screenshots/13-management-network.webp)
+
+*Management interface and settings; identifying network values redacted.*
 
 ### Intended network design
 
@@ -105,9 +138,18 @@ Public documentation omits actual IP addresses, MAC addresses, private hostname 
 
 The final installer summary confirmed ext4, the NVMe target, regional settings, administrator email, management interface and node name. Automatic reboot after successful installation was selected. This option reduces manual intervention; the USB must be removed after installation finishes so the host can boot from its internal disk.
 
-The installation will erase the existing Windows partitions and data. Confirm the data-retention decision before starting. Installation completion has not yet been observed.
+The installation will erase the existing Windows partitions and data. Confirm the data-retention decision before starting. The installed system subsequently reached the Proxmox console login prompt.
 
-## 6. Post-installation validation plan
+![Installer configuration summary](screenshots/14-installation-summary.webp)
+
+*Final installer summary with sensitive details omitted.*
+
+## 6. First boot
+
+The installed Proxmox system displayed the welcome banner and node login prompt, along with the HTTPS management URL. This confirms the local console is available after installation. Remote web access and boot with the installer USB removed will be validated separately.
+
+
+## 7. Post-installation validation plan
 
 - Verify the system boots from the NVMe SSD with the USB removed.
 - Access the web interface over HTTPS on port 8006 from the management laptop.

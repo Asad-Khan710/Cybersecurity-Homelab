@@ -1,6 +1,6 @@
 # Installation screenshots
 
-The following evidence was supplied and reviewed on December 10, 2026. Installation media evidence is linked below.
+The following evidence was supplied and reviewed on December 10, 2026. Installation media and configuration evidence is linked below.
 
 | Filename | Evidence |
 | --- | --- |
@@ -8,3 +8,13 @@ The following evidence was supplied and reviewed on December 10, 2026. Installat
 | [02-rufus-configuration.webp](02-rufus-configuration.webp) | Imation 16 GB USB and selected Proxmox ISO |
 | [03-dd-image-mode.webp](03-dd-image-mode.webp) | ISOHybrid warning; DD writing mode enforced |
 | [04-bootable-usb-completed.webp](04-bootable-usb-completed.webp) | Green READY bar, PVE label and multiple partitions |
+| [05-bios-uefi-usb-detection.webp](05-bios-uefi-usb-detection.webp) | BIOS USB detection |
+| [06-f12-uefi-boot-menu.webp](06-f12-uefi-boot-menu.webp) | UEFI boot selection |
+| [07-proxmox-installer-boot.webp](07-proxmox-installer-boot.webp) | Installer boot menu |
+| [08-nvme-target.webp](08-nvme-target.webp) | NVMe target |
+| [09-filesystem-options.webp](09-filesystem-options.webp) | Filesystem choices |
+| [10-storage-allocation.webp](10-storage-allocation.webp) | Selected storage values |
+| [11-region-settings.webp](11-region-settings.webp) | Regional settings, redacted |
+| [12-administration-setup.webp](12-administration-setup.webp) | Administrator setup before credentials |
+| [13-management-network.webp](13-management-network.webp) | Management settings, redacted |
+| [14-installation-summary.webp](14-installation-summary.webp) | Final summary, redacted |

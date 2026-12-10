@@ -146,7 +146,7 @@ Ethernet will be used for remote management. Network isolation is a separate tas
 
 ## Validation and next steps
 
-Dell hardware diagnostics passed according to my initial testing. The photos confirm the selected BIOS values, but do not independently establish that the settings were saved or that Proxmox boots successfully. Before installation I will confirm USB boot support, UEFI boot configuration, and that BIOS administration is not locked. The next step is to confirm the intended settings remain saved, prepare a trusted Proxmox installation USB and install the hypervisor after confirming that the existing Windows data is no longer needed.
+Dell hardware diagnostics passed according to my initial testing. UEFI USB boot with Secure Boot enabled was confirmed, followed by installation and the first local Proxmox console boot. Runtime firmware and device capabilities will be checked during post-installation validation.
 
 ## Troubleshooting: Windows startup recovery
 
@@ -160,7 +160,7 @@ Since I intend to replace Windows with Proxmox VE, I plan to retain AHCI and pro
 
 *Figure 12: Windows automatic recovery reported that the device could not be repaired and referenced SrtTrail.txt. Cropped from the original photograph.*
 
-**Status:** Windows recovery remains unresolved; Proxmox installer USB boot passed. Installation to the SSD is pending.
+**Status:** Windows recovery remains unresolved; Proxmox installer USB boot passed. Proxmox installation completed and local console boot observed.
 
 ## Lessons learned
 

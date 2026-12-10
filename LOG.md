@@ -78,8 +78,17 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
 
+## December 10, 2026 — Proxmox installation and first boot
+
+- Installed Proxmox VE on the Samsung NVMe SSD and reached the node console login prompt.
+- Confirmed the console displayed the HTTPS management endpoint.
+- Uploaded and embedded ten installation photographs covering firmware, storage, system and network settings.
+- Planned router-side DHCP exclusion/reservation verification before remote management testing.
+
+**Documentation:** [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
+
 ## Current status
 
-The ISO has been verified, the USB written and the Proxmox installer booted successfully. Installer settings have been entered. Post-installation network validation, confirmation of data retention and installation completion remain pending.
+Proxmox is installed and the first local console boot has been observed. Router address management, remote web access, storage verification and security hardening are next.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.
