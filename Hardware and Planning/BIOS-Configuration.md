@@ -28,29 +28,121 @@ I restarted the OptiPlex and entered the BIOS using **F2** during startup. I rev
 | Integrated NIC | Enabled; UEFI Network Stack enabled |
 | SATA Operation | AHCI |
 
-## Configuration details
+## Configuration details and photographic evidence
 
-| Setting | Purpose |
-|---|---|
-| VT-d | Supports IOMMU device assignment; passthrough not yet tested. |
-| VT-x | Hardware-assisted CPU virtualization for KVM virtual machines. |
-| Block Sleep | Prevents the supported system sleep mode while services are running. |
-| Wake on LAN | Supports remote startup over Ethernet; not yet tested. |
-| Deep Sleep Control | Disabled to retain remote wake capability at the expense of standby power. |
-| AC Recovery | Restores the previous power state after an AC interruption. |
-| Intel SGX | Disabled because planned workloads do not require SGX enclaves. |
-| TPM 2.0 | Available for platform security; no TPM clear selected. |
-| Secure Boot | Retains firmware boot signature verification. |
-| Integrated NIC | Enables wired management without PXE boot. |
-| AHCI | Uses AHCI instead of firmware RAID mode for the SATA controller. |
+### 1. VT for Direct I/O (VT-d)
 
-## Networking adjustment
+**Configuration:** Enabled
 
-The integrated NIC was initially configured as **Enabled w/PXE**. I selected **Enabled** instead because I plan to install Proxmox from a USB drive, not over the network. The UEFI Network Stack remains enabled. Ethernet will be used for remote management, but network isolation is a separate task that still needs to be implemented and tested.
+Supports IOMMU device assignment. Device passthrough has not yet been tested.
 
-## Photographic evidence
+![VT for Direct I/O (VT-d) BIOS setting: Enabled](screenshots/01-vt-d.webp)
 
-The eleven original BIOS photographs are retained in the local documentation package. Upload to this repository is pending.
+*Figure 1: VT for Direct I/O (VT-d) — Enabled.*
+
+### 2. Intel Virtualization Technology (VT-x)
+
+**Configuration:** Enabled
+
+Provides hardware-assisted CPU virtualization for KVM virtual machines.
+
+![Intel Virtualization Technology (VT-x) BIOS setting: Enabled](screenshots/02-vt-x.webp)
+
+*Figure 2: Intel Virtualization Technology (VT-x) — Enabled.*
+
+### 3. Block Sleep
+
+**Configuration:** Enabled
+
+Prevents the supported system sleep mode from interrupting running services.
+
+![Block Sleep BIOS setting: Enabled](screenshots/03-block-sleep.webp)
+
+*Figure 3: Block Sleep — Enabled.*
+
+### 4. Wake on LAN/WLAN
+
+**Configuration:** LAN Only
+
+Allows remote startup over wired Ethernet. This functionality will be tested later.
+
+![Wake on LAN/WLAN BIOS setting: LAN Only](screenshots/04-wake-on-lan.webp)
+
+*Figure 4: Wake on LAN/WLAN — LAN Only.*
+
+### 5. Deep Sleep Control
+
+**Configuration:** Disabled
+
+Retains remote wake capability while the system is shut down, at the expense of some standby power.
+
+![Deep Sleep Control BIOS setting: Disabled](screenshots/05-deep-sleep.webp)
+
+*Figure 5: Deep Sleep Control — Disabled.*
+
+### 6. AC Recovery
+
+**Configuration:** Last Power State
+
+Returns the machine to its previous power state after an AC power interruption.
+
+![AC Recovery BIOS setting: Last Power State](screenshots/06-ac-recovery.webp)
+
+*Figure 6: AC Recovery — Last Power State.*
+
+### 7. Intel SGX
+
+**Configuration:** Disabled
+
+The planned workloads do not require SGX enclaves.
+
+![Intel SGX BIOS setting: Disabled](screenshots/07-intel-sgx.webp)
+
+*Figure 7: Intel SGX — Disabled.*
+
+### 8. TPM 2.0 Security
+
+**Configuration:** Enabled; TPM On checked
+
+Keeps platform security capabilities available. The TPM Clear option was not selected.
+
+![TPM 2.0 Security BIOS setting: Enabled; TPM On checked](screenshots/08-tpm-security.webp)
+
+*Figure 8: TPM 2.0 Security — Enabled; TPM On checked.*
+
+### 9. Secure Boot
+
+**Configuration:** Enabled
+
+Retains firmware boot signature verification.
+
+![Secure Boot BIOS setting: Enabled](screenshots/09-secure-boot.webp)
+
+*Figure 9: Secure Boot — Enabled.*
+
+### 10. Integrated NIC
+
+**Configuration:** Enabled; UEFI Network Stack enabled
+
+Enables wired networking without PXE boot. I changed the original Enabled w/PXE selection to Enabled. The UEFI Network Stack remains checked.
+
+![Integrated NIC BIOS setting: Enabled; UEFI Network Stack enabled](screenshots/10-integrated-nic.webp)
+
+*Figure 10: Integrated NIC — Enabled; UEFI Network Stack enabled.*
+
+### 11. SATA Operation
+
+**Configuration:** AHCI
+
+Configures the SATA controller in AHCI mode rather than firmware RAID mode.
+
+![SATA Operation BIOS setting: AHCI](screenshots/11-sata-operation.webp)
+
+*Figure 11: SATA Operation — AHCI.*
+
+## Network isolation
+
+Ethernet will be used for remote management. Network isolation is a separate task that still needs to be implemented and tested before deploying vulnerable virtual machines.
 
 ## Validation and next steps
 
