@@ -2,7 +2,7 @@
 
 **Date:** December 9, 2026  
 **Phase:** Hardware preparation / pre-installation  
-**Status:** Settings photographed; final save and boot verification pending.
+**Status:** Settings photographed; Windows startup recovery encountered after restart. Proxmox boot verification pending.
 
 ## Objective
 
@@ -146,7 +146,17 @@ Ethernet will be used for remote management. Network isolation is a separate tas
 
 ## Validation and next steps
 
-Dell hardware diagnostics passed according to my initial testing. The photos confirm the selected BIOS values, but do not independently establish that the settings were saved or that Proxmox boots successfully. Before installation I will confirm USB boot support, UEFI boot configuration, and that BIOS administration is not locked. The next step is to apply the settings, prepare a trusted Proxmox installation USB and install the hypervisor after confirming that the existing Windows data is no longer needed.
+Dell hardware diagnostics passed according to my initial testing. The photos confirm the selected BIOS values, but do not independently establish that the settings were saved or that Proxmox boots successfully. Before installation I will confirm USB boot support, UEFI boot configuration, and that BIOS administration is not locked. The next step is to confirm the intended settings remain saved, prepare a trusted Proxmox installation USB and install the hypervisor after confirming that the existing Windows data is no longer needed.
+
+## Troubleshooting: Windows startup recovery
+
+After configuring the BIOS and restarting the OptiPlex, the existing Windows installation entered automatic recovery and reported that the device could not be repaired. The recovery screen also reported that it could not connect to the network and referenced the log file `C:\WINDOWS\System32\Logfiles\Srt\SrtTrail.txt`.
+
+A possible cause is a mismatch between the AHCI storage controller setting and the storage driver configuration of the existing Windows installation, if Windows was originally installed in RAID mode. The previous storage mode has not been confirmed, so this remains a suspected cause rather than a verified diagnosis. Dell hardware diagnostics had previously passed.
+
+Since I intend to replace Windows with Proxmox VE, I plan to retain AHCI and proceed with a fresh installation once any required data has been backed up. Repairing the existing Windows installation is not necessary for this project.
+
+**Status:** Open — Proxmox installation and successful boot have not yet been verified.
 
 ## Lessons learned
 
