@@ -104,13 +104,13 @@ Time synchronization will be validated after installation to support reliable ev
 | Gateway | Existing home router | Provides outbound connectivity for updates. |
 | DNS | Existing router resolver | Simple initial name resolution; internal DNS will be configured later. |
 
-A static address was selected outside the reported DHCP allocation range. The router owner reported no manually configured devices. Actual address availability and connectivity still need to be validated; a router client list alone cannot prove an address is unused. An explicit DHCP exclusion or reservation is preferable where needed.
+A static address was selected outside the DHCP allocation range, subsequently confirmed in the router's DHCP settings. The router owner reported no manually configured devices. Actual address availability and connectivity still need to be validated; a router client list alone cannot prove an address is unused. An explicit DHCP exclusion or reservation is preferable where needed.
 
 DHCP-only addressing was not selected because a stable management endpoint is useful for administration and future clustering. A separate management VLAN or physical network would offer stronger separation, but was deferred until the lab network architecture is configured. Wi-Fi was not selected for the host management link.
 
 ### Router-side address management
 
-Proxmox uses a manually configured static address outside the reported DHCP pool. A DHCP reservation is a router-side mapping for DHCP clients, not a requirement for a statically configured host. The next step is to review the router's LAN/DHCP settings, confirm the address is excluded from dynamic allocation, and record an explicit reservation if the router supports it without changing the existing pool. No router changes or reservation have been verified yet.
+Proxmox uses a manually configured static address outside the reported DHCP pool. A DHCP reservation is a router-side mapping for DHCP clients, not a requirement for a statically configured host. The router's DHCP settings confirmed that DHCP is enabled, the subnet uses a /24 prefix, and the dynamic pool contains 245 addresses with a three-day lease. The server's static management address is outside this pool. No change to the DHCP range is necessary. The lease table will be reviewed for any explicit reservation capability; no router settings have been changed and no reservation has been created.
 
 
 
@@ -147,6 +147,10 @@ The installation will erase the existing Windows partitions and data. Confirm th
 ## 6. First boot
 
 The installed Proxmox system displayed the welcome banner and node login prompt, along with the HTTPS management URL. This confirms the local console is available after installation. Remote web access and boot with the installer USB removed will be validated separately.
+
+![First Proxmox console boot](screenshots/15-proxmox-first-boot.webp)
+
+*First console boot; management URL redacted.*
 
 
 ## 7. Post-installation validation plan

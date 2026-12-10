@@ -87,6 +87,14 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
 
+## December 10, 2026 — Router DHCP verification
+
+- Reviewed the router's DHCP configuration and confirmed the /24 subnet and three-day lease.
+- Verified the static Proxmox management address is outside the dynamic DHCP allocation pool.
+- Retained the existing DHCP settings to avoid disrupting other devices.
+
+**Documentation:** [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
+
 ## Current status
 
 Proxmox is installed and the first local console boot has been observed. Router address management, remote web access, storage verification and security hardening are next.

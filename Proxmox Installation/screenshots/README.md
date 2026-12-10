@@ -18,3 +18,4 @@ The following evidence was supplied and reviewed on December 10, 2026. Installat
 | [12-administration-setup.webp](12-administration-setup.webp) | Administrator setup before credentials |
 | [13-management-network.webp](13-management-network.webp) | Management settings, redacted |
 | [14-installation-summary.webp](14-installation-summary.webp) | Final summary, redacted |
+| [15-proxmox-first-boot.webp](15-proxmox-first-boot.webp) | First console boot, management URL redacted |
