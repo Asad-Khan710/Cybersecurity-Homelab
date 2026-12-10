@@ -9,7 +9,8 @@ A dedicated learning environment for virtualization, enterprise IT infrastructur
 - [Hardware Selection and Validation](Hardware%20and%20Planning/HardwareAndPlanning.md)
 - [BIOS Configuration and Evidence](Hardware%20and%20Planning/BIOS-Configuration.md)
 - [Proxmox Installation Media](Proxmox%20Installation/Installation-Media.md)
+- [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
 
 ## Current status
 
-Hardware acquired and diagnostics passed. BIOS settings photographed. On December 10, 2026, the Proxmox VE 9.3-1 ISO SHA-256 checksum was verified and a 16 GB installation USB was written using Rufus in DD mode. The Dell successfully booted the Proxmox installer in UEFI mode with Secure Boot enabled. Installation to the SSD is pending. Network isolation, virtual machines and future clustering are not yet implemented.
+Hardware acquired and diagnostics passed. BIOS settings photographed. On December 10, 2026, the Proxmox VE 9.3-1 ISO SHA-256 checksum was verified and a 16 GB installation USB was written using Rufus in DD mode. The Dell successfully booted the Proxmox installer in UEFI mode with Secure Boot enabled. Storage and system settings have been entered; network validation and installation to the SSD are pending. Network isolation, virtual machines and future clustering are not yet implemented.

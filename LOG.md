@@ -64,8 +64,20 @@ A chronological record of the work I have completed while building my cybersecur
 - Loaded the graphical Proxmox installer.
 - Confirmed the internal Samsung MZALQ512HBLU-00BL2 NVMe SSD was detected as `/dev/nvme0n1` with 476.94 GiB capacity.
 
+## December 10, 2026 — Proxmox installation configuration
+
+- Selected ext4 with LVM storage on the internal Samsung NVMe SSD.
+- Set disk size to 476 GB, swap to 8 GB, maxroot to 96 GB and minfree to 16 GB; left maxvz automatic.
+- Selected Canada, America/Halifax and U.S. English.
+- Created a dedicated homelab email address for administrative notifications.
+- Entered the administrator credentials in the installer.
+- Selected the wired Intel network interface and hostname `pve01.homelab.home.arpa`.
+- Reached the final installation summary; management network validation remains pending.
+
+**Documentation:** [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
+
 ## Current status
 
-The ISO has been verified, the USB written and the Proxmox installer booted successfully. Confirming the installation target and data-retention decision, and installing Proxmox remain pending.
+The ISO has been verified, the USB written and the Proxmox installer booted successfully. Installer settings have been entered. Network validation, confirmation of data retention, and installation to the SSD remain pending.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.
