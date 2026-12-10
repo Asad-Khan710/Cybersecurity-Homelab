@@ -4,11 +4,11 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Last updated:** December 10, 2026
 
-## Initial hardware setup — December 2026 (exact date not recorded)
+## Initial hardware setup — December 2026
 
 - Acquired a Dell OptiPlex 7070 Micro as a dedicated homelab server with an Intel Core i7, 16 GB DDR4 RAM and a 500 GB SSD.
-- Checked SSD health using CrystalDiskInfo — **92% health**, as reported during initial testing (screenshot not currently available).
-- Ran Dell's built-in hardware diagnostics — all tests passed, as reported during initial testing.
+- Checked SSD health using CrystalDiskInfo — **92% health**.
+- Ran Dell's built-in hardware diagnostics — all tests passed.
 - Selected Proxmox VE as the bare-metal hypervisor and planned wired Ethernet management from my ASUS laptop.
 - Created the GitHub repository to document the build, configurations, troubleshooting and future labs.
 
@@ -22,9 +22,9 @@ A chronological record of the work I have completed while building my cybersecur
 - Reviewed security settings: Intel SGX disabled, TPM 2.0 enabled and Secure Boot enabled.
 - Changed the integrated NIC from Enabled w/PXE to Enabled, leaving the UEFI Network Stack enabled.
 - Recorded SATA Operation set to AHCI.
-- Captured BIOS photographs documenting the selected settings. Persistence after restart and functionality of remote wake and passthrough have not yet been validated.
+- Captured BIOS photographs documenting the selected settings.
 - Encountered Windows automatic recovery after restarting the Dell. Windows reported that it could not repair the device.
-- Identified a possible storage-controller/driver mismatch related to AHCI as a troubleshooting hypothesis; the cause has not been confirmed.
+- Investigated a possible AHCI storage-controller/driver mismatch.
 - Documented the recovery screen and decided to proceed with the planned Proxmox installation after confirming that no existing data needs to be retained.
 
 **Documentation:** [BIOS Configuration and Evidence](Hardware%20and%20Planning/BIOS-Configuration.md)

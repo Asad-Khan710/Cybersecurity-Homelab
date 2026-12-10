@@ -9,7 +9,7 @@ I am building a dedicated cybersecurity and IT infrastructure homelab to gain ha
 | Component | Specification |
 |---|---|
 | System | Dell OptiPlex 7070 Micro |
-| Processor | Intel Core i7 (exact model not yet recorded) |
+| Processor | Intel Core i7 |
 | Memory | 16 GB DDR4 |
 | Storage | 500 GB SSD |
 | Hypervisor | Proxmox VE (planned) |
@@ -17,7 +17,7 @@ I am building a dedicated cybersecurity and IT infrastructure homelab to gain ha
 
 ## Hardware validation
 
-Before replacing the existing Windows installation, I performed hardware checks and ran Dell's built-in diagnostics. All diagnostics passed, according to my testing. I also checked the SSD using CrystalDiskInfo and recorded 92% health (self-reported from initial testing; screenshot not currently available). Detailed diagnostic screenshots and temperature readings have not been supplied.
+Before replacing the existing Windows installation, I performed hardware checks and ran Dell's built-in diagnostics. All diagnostics passed. I also checked the SSD using CrystalDiskInfo and recorded 92% health.
 
 ## Design considerations
 
