@@ -76,6 +76,10 @@ The Dell detected the USB in its BIOS boot sequence as UEFI: Imation Classic PMA
 
 **Result: PASS.** No need to disable Secure Boot for the installer boot. Installation to the SSD has not started.
 
+## 4. Installer hardware detection
+
+The graphical installer detected the internal Samsung MZALQ512HBLU-00BL2 NVMe SSD as `/dev/nvme0n1` (476.94 GiB, nominal 512 GB). Filesystem and storage allocation will be recorded after configuration is confirmed. No disk installation has been performed at this stage.
+
 ## Troubleshooting and lessons learned
 
 - An ISOHybrid warning is informational in this case, not an installation failure.

@@ -11,7 +11,7 @@ I am building a dedicated cybersecurity and IT infrastructure homelab to gain ha
 | System | Dell OptiPlex 7070 Micro |
 | Processor | Intel Core i7 |
 | Memory | 16 GB DDR4 |
-| Storage | 500 GB SSD |
+| Storage | Samsung MZALQ512HBLU-00BL2 NVMe SSD, 512 GB (476.94 GiB) |
 | Hypervisor | Proxmox VE (planned) |
 | Future memory upgrade | 32 GB if needed |
 

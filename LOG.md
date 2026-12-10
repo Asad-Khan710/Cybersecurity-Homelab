@@ -6,7 +6,7 @@ A chronological record of the work I have completed while building my cybersecur
 
 ## Initial hardware setup — December 2026
 
-- Acquired a Dell OptiPlex 7070 Micro as a dedicated homelab server with an Intel Core i7, 16 GB DDR4 RAM and a 500 GB SSD.
+- Acquired a Dell OptiPlex 7070 Micro as a dedicated homelab server with an Intel Core i7, 16 GB DDR4 RAM and a 512 GB SSD.
 - Checked SSD health using CrystalDiskInfo — **92% health**.
 - Ran Dell's built-in hardware diagnostics — all tests passed.
 - Selected Proxmox VE as the bare-metal hypervisor and planned wired Ethernet management from my ASUS laptop.
@@ -58,6 +58,11 @@ A chronological record of the work I have completed while building my cybersecur
 - Successfully reached the Proxmox VE 9.3 installer menu — boot validation passed.
 
 **Documentation:** [Proxmox Installation Media](Proxmox%20Installation/Installation-Media.md)
+
+## December 10, 2026 — Installer hardware detection
+
+- Loaded the graphical Proxmox installer.
+- Confirmed the internal Samsung MZALQ512HBLU-00BL2 NVMe SSD was detected as `/dev/nvme0n1` with 476.94 GiB capacity.
 
 ## Current status
 
