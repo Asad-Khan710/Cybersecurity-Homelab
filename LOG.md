@@ -182,8 +182,18 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [System Updates](Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
 
+## December 11, 2026 — System upgrade and reboot validation
+
+- Confirmed the real `apt-get dist-upgrade` transaction matched the simulation: 43 upgrades, one new kernel, no removals.
+- Completed the upgrade; exit status 0, package audit and dependency checks passed, no upgradable packages listed.
+- Investigated skipped ESP synchronization; EFI boot entry confirmed Proxmox first with signed shim. No bootloader repair performed.
+- Rebooted into kernel 7.0.14-33-pve; Secure Boot enabled, remote access restored and zero failed systemd units listed.
+- Rechecked CPU mitigation status: the unresolved finding remains; microcode assessment is next.
+
+**Documentation:** [System Updates](Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
+
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved; package index refresh passed. Package upgrades, microcode assessment and security hardening are next.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved; package index refresh passed. System upgrades and reboot validation passed. CPU microcode assessment and security hardening are next.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.

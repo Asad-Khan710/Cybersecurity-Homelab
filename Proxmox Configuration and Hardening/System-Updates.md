@@ -1,7 +1,7 @@
 # System Updates
 
 **Date:** December 11, 2026  
-**Status:** Proposed upgrade reviewed from simulation summary; execution pending.
+**Status:** System upgrade completed and new kernel boot verified. CPU mitigation follow-up pending.
 
 ## Objective
 
@@ -30,15 +30,50 @@ New package: `proxmox-kernel-7.0.14-33-pve-signed`. Previously running kernel: `
 
 `Inst` describes a simulated package installation or upgrade and `Conf` describes simulated configuration. No removal is proposed in the displayed summary. The screenshot ends partway through the detailed transaction list; full completion is not visible.
 
-## 2. Planned execution and checks
+## 2. Review and perform upgrade
 
-Confirm simulation completion and review the actual interactive transaction before accepting it. Ensure reliable power, local console access and a protected recovery copy of important configuration before making changes. No guest workloads have been created.
+```bash
+apt-get dist-upgrade
+```
 
-After successful upgrades, verify package status, reboot into the updated kernel, verify Secure Boot and remote management, and reassess the CPU mitigation status. Firmware and CPU microcode are separate from the kernel package; do not assume the unresolved CPU finding is fixed.
+The real transaction matched the simulation: 43 upgrades, one new signed kernel package, no removals and no packages held back. APT reported 437 MB download and 1,044 MB additional disk usage. The transaction was confirmed interactively, without the automatic `-y` flag. No guests were running. Stable power, console access and a protected configuration recovery copy were advised; the recovery copy was not independently verified.
+
+The final output showed package configuration, trigger processing and generation of `/boot/initrd.img-7.0.14-33-pve`. The full installation log was not captured; the exit status and follow-up checks were used to validate the result.
+
+## 3. Package integrity checks
+
+| Command | Name, arguments and purpose | Observed result |
+| --- | --- | --- |
+| `echo $?` | Shell echo builtin; $? expands to the preceding command's exit status | 0, assuming no intervening command |
+| `dpkg --audit` | Debian package management utility; audit checks incomplete installations and inconsistent package states | No output |
+| `apt-get check` | Advanced Package Tool; check verifies package dependencies | No errors displayed |
+| `apt list --upgradable` | Advanced Package Tool; list filters to packages with available upgrades | No packages listed in current indexes |
+
+These checks do not install or remove packages. Together they provide evidence of a successful package transaction, not a comprehensive security audit.
+
+## 4. Bootloader observation
+
+The kernel hook reported that /etc/kernel/proxmox-boot-uuids was absent and skipped ESP synchronization. `proxmox-boot-tool status` (Proxmox Boot Tool, status report) confirmed the absent file. This does not by itself establish a bootloader fault.
+
+`efibootmgr -v` was attempted but the capture was incomplete; `efibootmgr` (EFI Boot Manager, default boot-entry report) showed BootCurrent 0002, BootOrder 0002,0000 and the Proxmox signed shim path. The Windows Boot Manager entry remains in firmware but does not establish that Windows is still installed. No EFI entry or bootloader configuration was modified. Device identifiers are redacted in the public evidence.
+
+## 5. Reboot and validate
+
+`reboot` requests a system restart; the management connection temporarily disconnects. The host successfully returned online and remote shell access was restored.
+
+| Command | Name / argument and purpose | Observed result |
+| --- | --- | --- |
+| `uname -r` | Unix name utility; -r reports running kernel release | 7.0.14-33-pve |
+| `pveversion` | Proxmox VE version report | pve-manager 9.3.1, running kernel 7.0.14-33-pve |
+| `mokutil --sb-state` | Machine Owner Key utility; reports Secure Boot state | SecureBoot enabled |
+| `systemctl --failed` | systemd service manager; filters failed units | 0 loaded units listed |
+| CPU vulnerability sysfs check using `cat` | Read kernel-reported mitigation status for the previously identified finding | Still vulnerable; specific unresolved finding withheld from public evidence |
+
+These are read-only checks. The system upgrade and new kernel activation passed; the CPU finding requires separate microcode assessment. Do not confuse updated software with verified mitigation of hardware vulnerabilities.
 
 ## Evidence
 
-Simulation screenshot captured; upload pending.
+Ten captures prepared for upload, covering simulation, transaction approval, completion, exit status, package audits, boot inspection and post-reboot checks. EFI device identifiers and the unresolved CPU finding are redacted. The incomplete verbose EFI capture was omitted in favor of the complete boot-entry capture. Image links will be added once upload is verified.
 
 ## References
 

@@ -80,7 +80,7 @@ Proxmox was installed on the dedicated SSD after verifying the ISO checksum and 
 
 The initial dashboard recorded one online node, 15.40 GiB of host-visible memory, 441.83 GiB of aggregate configured storage and no virtual machines or containers.
 
-Phase 2 is underway: CPU topology and storage configuration verified. Initial networking verification also passed. The enterprise repository authorization errors have been resolved and package index refresh now passes. Next: review and apply package updates, check CPU microcode and harden administrative access before deploying workloads.
+Phase 2 is underway: CPU topology and storage configuration verified. Initial networking verification also passed. The enterprise repository authorization errors have been resolved and package index refresh now passes. System updates completed and the host rebooted into kernel 7.0.14-33-pve with Secure Boot enabled. Next: assess CPU microcode and harden administrative access before deploying workloads.
 
 ## Documentation principles
 
