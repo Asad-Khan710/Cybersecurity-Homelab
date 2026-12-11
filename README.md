@@ -1,6 +1,8 @@
 # Cybersecurity Homelab
 
-A dedicated learning environment for virtualization, enterprise IT infrastructure and cybersecurity. The project starts with a Dell OptiPlex 7070 Micro and will expand as resource requirements grow.
+A dedicated infrastructure platform for hands-on enterprise IT and cybersecurity projects. This repository documents the shared homelab itself: hardware, Proxmox deployment, host configuration and hardening, network architecture, monitoring, dashboards, maintenance, backups and future expansion. The lab starts with a Dell OptiPlex 7070 Micro.
+
+Individual hands-on projects will have their own repositories, with focused objectives, configurations, testing evidence and lessons learned. They will reference this infrastructure baseline rather than duplicate its setup.
 
 ## Documentation
 
@@ -12,6 +14,21 @@ A dedicated learning environment for virtualization, enterprise IT infrastructur
 - [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
 - [Management Network Troubleshooting](Proxmox%20Installation/Network-Troubleshooting.md)
 - [Phase 1 Checkpoint](Proxmox%20Installation/Phase-1-Checkpoint.md)
+
+## Project portfolio
+
+The following are planned standalone projects hosted on this infrastructure. Repository links will be added when the projects are started and have meaningful content.
+
+| Planned project | Focus |
+| --- | --- |
+| IT Service Desk Lab | Ticket lifecycle, troubleshooting, escalation, service requests and knowledge base |
+| Active Directory Lab | Domain services, user and group management, Group Policy and access control |
+| Home SOC Lab | SIEM, log collection, detection rules, alert triage and incident investigation |
+| Vulnerability Management Lab | Authorized scanning, remediation, patch validation and reporting |
+| Penetration Testing Lab | Isolated, authorized security testing and remediation verification |
+| Self-Hosted Services Lab | Application deployment, access controls, monitoring and service validation |
+
+Shared host configuration, network isolation, infrastructure monitoring, dashboard customization and platform maintenance remain in this repository. Project-specific deployments, experiments and results belong in their respective project repositories.
 
 ## Current status
 
