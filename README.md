@@ -9,7 +9,7 @@ This repository documents the shared infrastructure: hardware, virtualization, h
 | Component | Specification |
 | --- | --- |
 | Server | Dell OptiPlex 7070 Micro |
-| Processor | Intel Core i7, 8 logical CPUs |
+| Processor | Intel Core i7-9700T, 8 logical CPUs |
 | Memory | 16 GB DDR4 (15.40 GiB visible to host) |
 | Storage | Samsung 512 GB NVMe SSD |
 | SSD health | 92% at initial hardware check |
@@ -38,7 +38,7 @@ The management connection has been verified. The firewall, isolated lab networks
 | --- | --- |
 | Hardware selection, diagnostics and BIOS configuration | Complete |
 | Proxmox installation and remote access | Complete |
-| Host verification, updates and security hardening | Next |
+| Host verification, updates and security hardening | In progress |
 | Network architecture and isolation | Planned |
 | Infrastructure monitoring and dashboard customization | Planned |
 | Backup, recovery and ongoing maintenance | Planned |
@@ -53,6 +53,7 @@ The management connection has been verified. The firewall, isolated lab networks
 - [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
 - [Management Network Troubleshooting](Proxmox%20Installation/Network-Troubleshooting.md)
 - [Phase 1 Checkpoint](Proxmox%20Installation/Phase-1-Checkpoint.md)
+- [Host System Baseline](Proxmox%20Configuration%20and%20Hardening/System-Baseline.md)
 
 ## Project portfolio
 

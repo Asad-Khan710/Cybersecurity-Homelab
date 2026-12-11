@@ -2,7 +2,7 @@
 
 A chronological record of the work I have completed while building my cybersecurity and enterprise IT homelab. This log records actual configurations, tests, results and troubleshooting. Detailed procedures and screenshots are linked under each phase.
 
-**Last updated:** December 10, 2026
+**Last updated:** December 11, 2026
 
 ## Initial hardware setup — December 2026
 
@@ -126,8 +126,17 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [Installation baseline and handoff](Proxmox%20Installation/Phase-1-Checkpoint.md)
 
+## December 11, 2026 — Host system baseline
+
+- Verified the node Summary after startup: Intel Core i7-9700T, eight logical CPUs, kernel 7.0.14-30-pve and EFI Secure Boot.
+- Recorded host-visible RAM, root filesystem capacity, swap and initial utilization.
+- Observed an enabled enterprise repository and missing subscription warning; the failed update task still requires investigation.
+- Started Phase 2 without changing system configuration.
+
+**Documentation:** [Host System Baseline](Proxmox%20Configuration%20and%20Hardening/System-Baseline.md)
+
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Hardware and storage verification, package updates and security hardening are next.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary verification is complete. Detailed storage and network checks, package updates and security hardening are next.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.
