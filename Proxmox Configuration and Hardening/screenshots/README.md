@@ -47,3 +47,14 @@
 | [43-auditor-authorization-denied.webp](43-auditor-authorization-denied.webp) | HTTP 403 authorization denial |
 | [44-mfa-methods.webp](44-mfa-methods.webp) | Available MFA methods |
 | [45-totp-and-recovery-enrollment.webp](45-totp-and-recovery-enrollment.webp) | TOTP and recovery factor enrollment |
+| [46-hostname-lookup-failure.webp](46-hostname-lookup-failure.webp) | Initial hostname lookup failure |
+| [47-hostname-connectivity.webp](47-hostname-connectivity.webp) | Local hostname resolution and TCP connectivity |
+| [48-certificate-inspection.webp](48-certificate-inspection.webp) | Node certificate and CA inspection |
+| [49-certificate-conversion-error.webp](49-certificate-conversion-error.webp) | Certificate conversion destination already exists |
+| [50-revocation-check-error.webp](50-revocation-check-error.webp) | Schannel revocation checking error |
+| [51-live-tls-verification.webp](51-live-tls-verification.webp) | Live TLS certificate chain and hostname verification |
+| [52-tls-client-retest.webp](52-tls-client-retest.webp) | Windows client TLS retest with best-effort revocation checking |
+| [53-webauthn-settings.webp](53-webauthn-settings.webp) | WebAuthn relying-party configuration |
+| [54-webauthn-registration-error.webp](54-webauthn-registration-error.webp) | Initial WebAuthn registration error |
+| [55-webauthn-domain-error.webp](55-webauthn-domain-error.webp) | WebAuthn invalid-domain error |
+| [56-windows-hello-unavailable.webp](56-windows-hello-unavailable.webp) | Windows Hello PIN unavailable |

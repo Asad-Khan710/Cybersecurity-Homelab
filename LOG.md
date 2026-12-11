@@ -239,8 +239,15 @@ A chronological record of the work I have completed while building my cybersecur
 - Chrome reported a secure connection after browser restart. Exact cause of the earlier persistent browser warning was not established.
 - Configured WebAuthn relying-party settings and attempted enrollment; registration did not complete. Windows Hello was unavailable and its PIN recovery redirected to organizational authentication.
 - Deferred WebAuthn to avoid disrupting personal workstation access; retained working TOTP and privileged-account recovery keys. No SSH or firewall changes yet.
+- Uploaded and embedded eleven TLS and WebAuthn troubleshooting screenshots.
 
 **Documentation:** [Management TLS and WebAuthn](Proxmox%20Configuration%20and%20Hardening/Management-TLS-and-WebAuthn.md)
+
+## December 11, 2026 — SSH baseline assessment
+
+- Ran `systemctl is-active ssh`, `ss -lntp | grep ':22'` and filtered `sshd -T` output.
+- SSH active on TCP 22, listening on IPv4 and IPv6 wildcard addresses. Effective configuration reports root login, public-key and password authentication enabled; keyboard-interactive authentication disabled.
+- Plan: establish and test a dedicated client SSH key before disabling password authentication. No SSH configuration changes yet.
 
 ## Current status
 

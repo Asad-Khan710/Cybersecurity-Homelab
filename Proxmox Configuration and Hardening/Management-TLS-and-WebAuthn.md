@@ -94,7 +94,51 @@ Registration returned a generic error and later SecurityError: This is an invali
 
 ## Evidence
 
-Eleven sanitized captures (46–56) prepared for upload, including name resolution, certificate inspection, conversion error, revocation and TLS diagnostics, WebAuthn settings and registration errors, and Windows Hello availability. Personal account screenshots are excluded. Browser secure status and fingerprint matching were reported by the operator; no corresponding screenshot was provided. Image embedding pending upload.
+Eleven sanitized captures (46–56) uploaded and indexed. Personal account screenshots are excluded. Browser secure status and fingerprint matching were reported by the operator; no corresponding screenshot was provided.
+
+![Initial hostname lookup failure](screenshots/46-hostname-lookup-failure.webp)
+
+*Initial hostname lookup failure.*
+
+![Local hostname resolution and TCP connectivity](screenshots/47-hostname-connectivity.webp)
+
+*Local hostname resolution and TCP connectivity.*
+
+![Node certificate and CA inspection](screenshots/48-certificate-inspection.webp)
+
+*Node certificate and CA inspection.*
+
+![Certificate conversion destination already exists](screenshots/49-certificate-conversion-error.webp)
+
+*Certificate conversion destination already exists.*
+
+![Schannel revocation checking error](screenshots/50-revocation-check-error.webp)
+
+*Schannel revocation checking error.*
+
+![Live TLS certificate chain and hostname verification](screenshots/51-live-tls-verification.webp)
+
+*Live TLS certificate chain and hostname verification.*
+
+![Windows client TLS retest with best-effort revocation checking](screenshots/52-tls-client-retest.webp)
+
+*Windows client TLS retest with best-effort revocation checking.*
+
+![WebAuthn relying-party configuration](screenshots/53-webauthn-settings.webp)
+
+*WebAuthn relying-party configuration.*
+
+![Initial WebAuthn registration error](screenshots/54-webauthn-registration-error.webp)
+
+*Initial WebAuthn registration error.*
+
+![WebAuthn invalid-domain error](screenshots/55-webauthn-domain-error.webp)
+
+*WebAuthn invalid-domain error.*
+
+![Windows Hello PIN unavailable](screenshots/56-windows-hello-unavailable.webp)
+
+*Windows Hello PIN unavailable.*
 
 ## References
 
