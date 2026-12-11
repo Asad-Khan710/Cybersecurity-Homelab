@@ -142,7 +142,7 @@ Public documentation omits actual IP addresses, MAC addresses, private hostname 
 
 The final installer summary confirmed ext4, the NVMe target, regional settings, administrator email, management interface and node name. Automatic reboot after successful installation was selected. This option reduces manual intervention; the USB must be removed after installation finishes so the host can boot from its internal disk.
 
-The installation will erase the existing Windows partitions and data. Confirm the data-retention decision before starting. The installed system subsequently reached the Proxmox console login prompt.
+The installation replaced the existing Windows installation on the selected SSD. The installed system subsequently reached the Proxmox console login prompt. Repartitioning is not equivalent to a verified secure erase.
 
 ![Installer configuration summary](screenshots/14-installation-summary.webp)
 
@@ -167,7 +167,13 @@ I accessed the HTTPS management endpoint from my laptop and signed in using the 
 
 The browser displayed an untrusted certificate indication. Certificate trust and administrative access hardening remain future tasks. A failed package database update was also visible in the task history; its cause has not yet been established.
 
-## 9. Post-installation validation plan
+## 9. Installation baseline
+
+The Datacenter Summary confirmed one standalone online node with eight logical CPUs, 15.40 GiB host-visible memory and 441.83 GiB aggregate configured storage. No virtual machines or containers have been created. The exact CPU model, physical core count, kernel version and individual LVM allocations will be checked from the node Summary and shell during the next phase.
+
+See [Phase 1 Checkpoint](Phase-1-Checkpoint.md) for the baseline, open issues and safe shutdown procedure.
+
+## 10. Post-installation validation plan
 
 - Verify the system boots from the NVMe SSD with the USB removed.
 - Verify remote HTTPS access and authentication — passed.

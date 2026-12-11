@@ -115,6 +115,16 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
 
+## December 10, 2026 — Installation baseline and phase checkpoint
+
+- Verified the Datacenter Summary — one standalone node online, eight logical CPUs and 15.40 GiB host-visible RAM.
+- Recorded 1.77 GiB memory usage and 4.22 GiB used of 441.83 GiB aggregate configured storage.
+- Confirmed zero virtual machines and zero LXC containers.
+- Confirmed no paid subscription is assigned; package database update failure remains open.
+- Completed installation and remote management access; scheduled further verification and hardening as the next phase.
+
+**Documentation:** [Installation baseline and handoff](Proxmox%20Installation/Phase-1-Checkpoint.md)
+
 ## Current status
 
 Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Hardware and storage verification, package updates and security hardening are next.
