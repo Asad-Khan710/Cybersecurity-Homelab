@@ -106,8 +106,17 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [Management Network Troubleshooting](Proxmox%20Installation/Network-Troubleshooting.md)
 
+## December 10, 2026 — First remote management login
+
+- Accessed the Proxmox web interface from the ASUS laptop over HTTPS.
+- Successfully authenticated using Linux PAM and the initial root account.
+- Confirmed the node was online and Proxmox VE 9.3.1 displayed both local and local-lvm storage.
+- Observed a failed package database update task; investigation pending.
+
+**Documentation:** [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
+
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Web login, storage verification and security hardening are next.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Hardware and storage verification, package updates and security hardening are next.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.

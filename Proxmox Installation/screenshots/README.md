@@ -20,3 +20,6 @@ The following evidence was supplied and reviewed on December 10, 2026. Installat
 | [14-installation-summary.webp](14-installation-summary.webp) | Final summary, redacted |
 | [15-proxmox-first-boot.webp](15-proxmox-first-boot.webp) | First console boot, management URL redacted |
 | [16-router-dhcp-configuration.webp](16-router-dhcp-configuration.webp) | Router DHCP configuration, network prefix redacted |
+| [17-initial-connectivity-failure.webp](17-initial-connectivity-failure.webp) | Initial ICMP and TCP failure |
+| [18-ping-success.webp](18-ping-success.webp) | Successful ICMP test |
+| [19-tcp-8006-success.webp](19-tcp-8006-success.webp) | Successful TCP port 8006 test |

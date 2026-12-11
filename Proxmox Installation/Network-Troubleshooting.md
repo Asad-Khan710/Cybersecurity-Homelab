@@ -27,7 +27,7 @@ The initial ping returned unreachable messages from the laptop itself. The displ
 
 The server was configured to use its wired network interface but the Ethernet cable had not been connected to the router. I connected the Dell's RJ45 interface to a router LAN port and repeated both tests from the laptop over Wi-Fi.
 
-Both tests passed after connecting the cable. No firewall, router DHCP, or Proxmox IP changes were needed. TCP reachability verifies the management port is accessible, but web authentication is a separate validation step.
+Both tests passed after connecting the cable. No firewall, router DHCP, or Proxmox IP changes were needed. TCP reachability verified the management port was accessible. Subsequent browser access and authentication also succeeded.
 
 ## Lessons learned
 
@@ -38,7 +38,19 @@ Both tests passed after connecting the cable. No firewall, router DHCP, or Proxm
 
 ## Evidence
 
-The initial failure and successful ICMP/TCP tests were captured. Public copies have IP addresses redacted; image upload is pending.
+The initial failure and successful ICMP/TCP tests were captured. Public copies have IP addresses redacted.
+
+![Initial connectivity failure](screenshots/17-initial-connectivity-failure.webp)
+
+*Initial ICMP and TCP failure.*
+
+![Successful ping](screenshots/18-ping-success.webp)
+
+*Successful ICMP replies after connecting Ethernet.*
+
+![Successful TCP test](screenshots/19-tcp-8006-success.webp)
+
+*TCP port 8006 connectivity verified.*
 
 ## Interview talking point
 

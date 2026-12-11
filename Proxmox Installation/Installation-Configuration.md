@@ -1,7 +1,7 @@
 # Proxmox VE — Installation Configuration
 
 **Date:** December 10, 2026  
-**Status:** Installation completed and first console boot observed; ICMP and TCP management connectivity verified; web login and further validation pending.
+**Status:** Installation completed and first console boot observed; ICMP, TCP management connectivity and remote web login verified; further validation pending.
 
 ## 1. Installation method and firmware
 
@@ -150,7 +150,7 @@ The installation will erase the existing Windows partitions and data. Confirm th
 
 ## 6. First boot
 
-The installed Proxmox system displayed the welcome banner and node login prompt, along with the HTTPS management URL. This confirms the local console is available after installation. Remote web access and boot with the installer USB removed will be validated separately.
+The installed Proxmox system displayed the welcome banner and node login prompt, along with the HTTPS management URL. This confirms the local console is available after installation. Remote web access was subsequently verified; boot with the installer USB removed will be validated separately.
 
 ![First Proxmox console boot](screenshots/15-proxmox-first-boot.webp)
 
@@ -159,12 +159,18 @@ The installed Proxmox system displayed the welcome banner and node login prompt,
 
 ## 7. Management connectivity
 
-Initial ICMP and TCP tests failed because the Ethernet cable was disconnected. Connecting the server to the router LAN restored reachability; ICMP replies and TCP port 8006 passed. See [Management Network Troubleshooting](Network-Troubleshooting.md) for the full incident record. Web authentication has not yet been tested.
+Initial ICMP and TCP tests failed because the Ethernet cable was disconnected. Connecting the server to the router LAN restored reachability; ICMP replies and TCP port 8006 passed. See [Management Network Troubleshooting](Network-Troubleshooting.md) for the full incident record. Subsequent browser access and Linux PAM authentication both succeeded.
 
-## 8. Post-installation validation plan
+## 8. First remote web login
+
+I accessed the HTTPS management endpoint from my laptop and signed in using the initial root account with Linux PAM authentication. The dashboard showed Proxmox VE 9.3.1, an online node and both local and local-lvm storage. At the time of capture, CPU usage was 0.2%, memory usage 11.4%, local storage usage 4.5% and local-lvm usage 0%. These are point-in-time observations, not performance benchmarks.
+
+The browser displayed an untrusted certificate indication. Certificate trust and administrative access hardening remain future tasks. A failed package database update was also visible in the task history; its cause has not yet been established.
+
+## 9. Post-installation validation plan
 
 - Verify the system boots from the NVMe SSD with the USB removed.
-- Access the web interface over HTTPS on port 8006 from the management laptop.
+- Verify remote HTTPS access and authentication — passed.
 - Verify hostname, interface, gateway, DNS and time synchronization.
 - Check actual storage allocation, RAM and CPU availability.
 - Review update repositories and apply security updates.
