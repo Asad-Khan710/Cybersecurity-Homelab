@@ -1,15 +1,54 @@
-# Cybersecurity Homelab
+# Homelab
 
-A dedicated infrastructure platform for hands-on enterprise IT and cybersecurity projects. This repository documents the shared homelab itself: hardware, Proxmox deployment, host configuration and hardening, network architecture, monitoring, dashboards, maintenance, backups and future expansion. The lab starts with a Dell OptiPlex 7070 Micro.
+A hands-on infrastructure platform for enterprise IT, system administration, networking and cybersecurity projects. Built on a dedicated Dell OptiPlex 7070 Micro running Proxmox VE, the lab is designed to grow into a multi-node environment.
 
-Individual hands-on projects will have their own repositories, with focused objectives, configurations, testing evidence and lessons learned. They will reference this infrastructure baseline rather than duplicate its setup.
+This repository documents the shared infrastructure: hardware, virtualization, host configuration, security hardening, networking, monitoring, dashboards, maintenance and disaster recovery. Individual projects use this environment but are documented in their own repositories.
+
+## Current infrastructure
+
+| Component | Specification |
+| --- | --- |
+| Server | Dell OptiPlex 7070 Micro |
+| Processor | Intel Core i7, 8 logical CPUs |
+| Memory | 16 GB DDR4 (15.40 GiB visible to host) |
+| Storage | Samsung 512 GB NVMe SSD |
+| SSD health | 92% at initial hardware check |
+| Hypervisor | Proxmox VE 9.3.1 at installation |
+| Storage layout | ext4 and LVM-thin |
+| Firmware | UEFI with Secure Boot enabled at installation |
+| Management | Web interface over HTTPS, wired server connection |
+| Deployment | One standalone node |
+
+## Architecture
+
+```mermaid
+flowchart TD
+    R["Home router / LAN"] -->|Wi-Fi| L["Management laptop"]
+    R -->|Ethernet| P["Dell OptiPlex — Proxmox VE"]
+    L -. "HTTPS management" .-> P
+    P -.-> F["Lab firewall and isolated networks — planned"]
+    F -.-> W["Project workloads — planned"]
+```
+
+The management connection has been verified. The firewall, isolated lab networks and workloads are planned, not yet deployed.
+
+## Infrastructure roadmap
+
+| Phase | Status |
+| --- | --- |
+| Hardware selection, diagnostics and BIOS configuration | Complete |
+| Proxmox installation and remote access | Complete |
+| Host verification, updates and security hardening | Next |
+| Network architecture and isolation | Planned |
+| Infrastructure monitoring and dashboard customization | Planned |
+| Backup, recovery and ongoing maintenance | Planned |
+| Additional nodes and clustering | Planned |
 
 ## Documentation
 
-- [Homelab Activity Log](LOG.md) — chronological record of completed work, tests and troubleshooting
-
+- [Activity Log](LOG.md) — chronological record of configurations, tests and troubleshooting
 - [Hardware Selection and Validation](Hardware%20and%20Planning/HardwareAndPlanning.md)
-- [BIOS Configuration and Evidence](Hardware%20and%20Planning/BIOS-Configuration.md)
+- [BIOS Configuration](Hardware%20and%20Planning/BIOS-Configuration.md)
 - [Proxmox Installation Media](Proxmox%20Installation/Installation-Media.md)
 - [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
 - [Management Network Troubleshooting](Proxmox%20Installation/Network-Troubleshooting.md)
@@ -17,33 +56,27 @@ Individual hands-on projects will have their own repositories, with focused obje
 
 ## Project portfolio
 
-The following are planned standalone projects hosted on this infrastructure. Repository links will be added when the projects are started and have meaningful content.
+Each project will have its own repository containing objectives, deployment details, practical exercises, testing results and lessons learned. Links will be added as projects are started.
 
 | Planned project | Focus |
 | --- | --- |
-| IT Service Desk Lab | Ticket lifecycle, troubleshooting, escalation, service requests and knowledge base |
-| Active Directory Lab | Domain services, user and group management, Group Policy and access control |
-| Home SOC Lab | SIEM, log collection, detection rules, alert triage and incident investigation |
-| Vulnerability Management Lab | Authorized scanning, remediation, patch validation and reporting |
-| Penetration Testing Lab | Isolated, authorized security testing and remediation verification |
-| Self-Hosted Services Lab | Application deployment, access controls, monitoring and service validation |
+| IT Service Desk Lab | Ticketing, incident management, escalation and troubleshooting |
+| Active Directory Lab | Domain services, identity management and Group Policy |
+| Home SOC Lab | SIEM, detection engineering and incident investigation |
+| Vulnerability Management Lab | Scanning, remediation and patch validation |
+| Penetration Testing Lab | Authorized, isolated security testing and remediation |
+| Self-Hosted Services Lab | Application deployment, access controls and service validation |
 
-Shared host configuration, network isolation, infrastructure monitoring, dashboard customization and platform maintenance remain in this repository. Project-specific deployments, experiments and results belong in their respective project repositories.
+The shared platform configuration and maintenance stay here; project-specific work belongs in the corresponding project repository.
 
-## Current status
+## Latest milestone — Phase 1 complete
 
-**Phase 1 — Installation and remote access: complete.**
+Proxmox was installed on the dedicated SSD after verifying the ISO checksum and booting the installer in UEFI mode. The management address was configured outside the router's DHCP pool. An initial connectivity failure was resolved by connecting Ethernet, followed by successful ICMP, TCP port 8006 and authenticated web access tests.
 
-| Baseline | Observed value |
-| --- | --- |
-| Hypervisor | Proxmox VE 9.3.1 |
-| Nodes | 1 standalone node, online |
-| Logical CPUs | 8 |
-| Memory visible to host | 15.40 GiB |
-| Aggregate configured storage | 441.83 GiB |
-| Guests | 0 VMs, 0 containers |
+The initial dashboard recorded one online node, 15.40 GiB of host-visible memory, 441.83 GiB of aggregate configured storage and no virtual machines or containers.
 
-**Next phase:** Hardware and storage validation, repository troubleshooting, system updates and security hardening. No guest workloads or network isolation have been deployed.
+Next: verify the detailed hardware and storage configuration, investigate the failed package database update, apply security updates and harden administrative access before deploying workloads.
 
+## Documentation principles
 
-Hardware acquired and diagnostics passed. BIOS settings photographed. On December 10, 2026, the Proxmox VE 9.3-1 ISO SHA-256 checksum was verified and a 16 GB installation USB was written using Rufus in DD mode. The Dell successfully booted the Proxmox installer in UEFI mode with Secure Boot enabled. Storage, system and management network settings have been selected. Proxmox has been installed and reached the local console login prompt. The static management address is outside the router's DHCP pool. Initial network connectivity was restored by connecting Ethernet; ICMP and TCP port 8006 tests passed. Remote web login to Proxmox VE 9.3.1 succeeded. Hardware and storage verification, updates and hardening are next. Network isolation, virtual machines and future clustering are not yet implemented.
+Record actual configurations and validation results, explain technical decisions and alternatives, preserve troubleshooting evidence, and redact credentials and identifying network details from public documentation.
