@@ -164,7 +164,23 @@ Diagram omits internal metadata spare and other overhead; values are rounded.
 
 ## Evidence
 
-The four command captures are prepared for upload; image links will be added after upload verification. See [System Baseline](System-Baseline.md) for CPU verification.
+![Block device layout](screenshots/03-lsblk.webp)
+
+*Output of `lsblk`.*
+
+![Volume group capacity](screenshots/04-vgs.webp)
+
+*Output of `vgs`, confirming 16 GiB unallocated.*
+
+![Logical volume utilization](screenshots/05-lvs.webp)
+
+*Output of `lvs`, including thin-pool data and metadata utilization.*
+
+![Proxmox storage status](screenshots/06-pvesm-status.webp)
+
+*Output of `pvesm status`, confirming both storage pools are active.*
+
+See [System Baseline](System-Baseline.md) for CPU verification.
 
 ## References
 

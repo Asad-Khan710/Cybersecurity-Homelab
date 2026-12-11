@@ -143,8 +143,17 @@ A chronological record of the work I have completed while building my cybersecur
 - Ran `lvs` — confirmed active thin pool with 0.00% data and 0.49% metadata utilization.
 - Ran `pvesm status` — confirmed both local and local-lvm active; no storage changes needed.
 - Documented command meanings, output fields, alternatives, observed values and storage architecture.
+- Uploaded and embedded six node, CPU and storage verification screenshots.
 
 **Documentation:** [System Baseline](Proxmox%20Configuration%20and%20Hardening/System-Baseline.md) · [Storage Verification](Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md)
+
+## December 11, 2026 — Network interface verification
+
+- Ran `ip -br addr` to inspect interface states and addresses.
+- Confirmed the wired interface and management bridge are up, wireless is down, and the configured static IPv4 address is assigned to the bridge.
+- Prepared a redacted screenshot; bridge membership and routing verification pending.
+
+**Documentation:** [Network Verification](Proxmox%20Configuration%20and%20Hardening/Network-Verification.md)
 
 ## Current status
 

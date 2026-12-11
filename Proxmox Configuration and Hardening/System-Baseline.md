@@ -66,4 +66,10 @@ See [Storage Verification](Storage-Verification.md) for the completed storage ch
 
 ## Evidence
 
-Node Summary and CPU topology captures prepared for upload. The public CPU capture excludes the vulnerability section; the unmodified original is retained privately. No image links are added until the files are uploaded.
+![Node Summary](screenshots/01-node-summary.webp)
+
+*Initial node resources, firmware boot mode and repository status.*
+
+![CPU topology](screenshots/02-lscpu.webp)
+
+*CPU architecture and virtualization capabilities. The public capture excludes the unresolved vulnerability section.*

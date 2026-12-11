@@ -55,6 +55,7 @@ The management connection has been verified. The firewall, isolated lab networks
 - [Phase 1 Checkpoint](Proxmox%20Installation/Phase-1-Checkpoint.md)
 - [Host System Baseline](Proxmox%20Configuration%20and%20Hardening/System-Baseline.md)
 - [Storage Verification](Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md)
+- [Network Verification](Proxmox%20Configuration%20and%20Hardening/Network-Verification.md)
 
 ## Project portfolio
 
