@@ -37,3 +37,4 @@
 | [33-grub-after.webp](33-grub-after.webp) | GRUB configuration after adding GDS parameter |
 | [34-update-grub.webp](34-update-grub.webp) | GRUB configuration regeneration |
 | [35-gds-mitigation-verified.webp](35-gds-mitigation-verified.webp) | Validated microcode mitigation, AVX/AVX2 and Secure Boot |
+| [36-time-synchronization.webp](36-time-synchronization.webp) | Chrony and system time synchronization |

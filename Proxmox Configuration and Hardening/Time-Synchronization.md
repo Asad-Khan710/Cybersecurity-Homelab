@@ -48,7 +48,9 @@ Retain Chrony and the existing sources because synchronization is working. Switc
 
 ## Evidence
 
-One combined screenshot prepared for upload, with local time, time zone, reference ID and source names redacted. Image embedding pending.
+![Time synchronization](screenshots/36-time-synchronization.webp)
+
+*Combined time synchronization checks with local time, time zone, reference ID and source names redacted.*
 
 ## References
 

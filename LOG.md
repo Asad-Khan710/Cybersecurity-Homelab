@@ -210,12 +210,23 @@ A chronological record of the work I have completed while building my cybersecur
 - Ran `timedatectl`, `chronyc tracking` and `chronyc sources -v`.
 - Confirmed correct local time zone, UTC hardware clock, synchronized system clock and active NTP service.
 - Chrony reported stratum 2, normal leap status, four reachable sources and approximately 76.19 microseconds fast relative to NTP time.
-- Retained existing configuration; no change needed. Prepared redacted evidence.
+- Retained existing configuration; no change needed. Uploaded and embedded redacted evidence.
 
 **Documentation:** [Time Synchronization](Proxmox%20Configuration%20and%20Hardening/Time-Synchronization.md)
 
+## December 11, 2026 — Access control and TOTP
+
+- Created separate native PVE administrative and auditing accounts and associated groups; retained root in the Linux PAM realm.
+- Corrected the administrator group ACL from PVEVMAdmin to PVEAdmin at / with propagation.
+- Tested auditor authorization: an attempted administrator removal was denied with HTTP 403 (Realm.AllocateUser), despite the visible GUI button.
+- Enrolled and successfully tested TOTP for all three accounts, as reported during login testing.
+- Generated recovery keys for root and the administrator; auditor recovery remains administrator-managed. Recovery-key login has not been tested.
+- Planned WebAuthn as the preferred second factor, with TOTP fallback, after establishing hostname resolution and trusted HTTPS.
+
+**Documentation:** [Access Control and MFA](Proxmox%20Configuration%20and%20Hardening/Access-Control-and-MFA.md)
+
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved; package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Administrative access hardening is next.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved; package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Group-based access control and TOTP implemented; trusted TLS, WebAuthn, SSH and firewall hardening remain.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.
