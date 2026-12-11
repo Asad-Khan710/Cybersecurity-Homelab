@@ -46,23 +46,25 @@ The management connection has been verified. The firewall, isolated lab networks
 
 ## Documentation
 
+Follow the numbered folders in order: [01 — Hardware and Planning](01%20-%20Hardware%20and%20Planning/), [02 — Proxmox Installation](02%20-%20Proxmox%20Installation/), then [03 — Proxmox Configuration and Hardening](03%20-%20Proxmox%20Configuration%20and%20Hardening/).
+
 - [Activity Log](LOG.md) — chronological record of configurations, tests and troubleshooting
-- [Hardware Selection and Validation](Hardware%20and%20Planning/HardwareAndPlanning.md)
-- [BIOS Configuration](Hardware%20and%20Planning/BIOS-Configuration.md)
-- [Proxmox Installation Media](Proxmox%20Installation/Installation-Media.md)
-- [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
-- [Management Network Troubleshooting](Proxmox%20Installation/Network-Troubleshooting.md)
-- [Phase 1 Checkpoint](Proxmox%20Installation/Phase-1-Checkpoint.md)
-- [Host System Baseline](Proxmox%20Configuration%20and%20Hardening/System-Baseline.md)
-- [Storage Verification](Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md)
-- [Network Verification](Proxmox%20Configuration%20and%20Hardening/Network-Verification.md)
-- [Package Repository Configuration](Proxmox%20Configuration%20and%20Hardening/Package-Repository-Configuration.md)
-- [System Updates](Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
-- [CPU Vulnerability Remediation](Proxmox%20Configuration%20and%20Hardening/CPU-Vulnerability-Remediation.md)
-- [Time Synchronization](Proxmox%20Configuration%20and%20Hardening/Time-Synchronization.md)
-- [Access Control and MFA](Proxmox%20Configuration%20and%20Hardening/Access-Control-and-MFA.md)
-- [Management TLS and WebAuthn](Proxmox%20Configuration%20and%20Hardening/Management-TLS-and-WebAuthn.md)
-- [SSH Hardening](Proxmox%20Configuration%20and%20Hardening/SSH-Hardening.md)
+- [Hardware Selection and Validation](01%20-%20Hardware%20and%20Planning/HardwareAndPlanning.md)
+- [BIOS Configuration](01%20-%20Hardware%20and%20Planning/BIOS-Configuration.md)
+- [Proxmox Installation Media](02%20-%20Proxmox%20Installation/Installation-Media.md)
+- [Proxmox Installation Configuration](02%20-%20Proxmox%20Installation/Installation-Configuration.md)
+- [Management Network Troubleshooting](02%20-%20Proxmox%20Installation/Network-Troubleshooting.md)
+- [Phase 1 Checkpoint](02%20-%20Proxmox%20Installation/Phase-1-Checkpoint.md)
+- [Host System Baseline](03%20-%20Proxmox%20Configuration%20and%20Hardening/System-Baseline.md)
+- [Storage Verification](03%20-%20Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md)
+- [Network Verification](03%20-%20Proxmox%20Configuration%20and%20Hardening/Network-Verification.md)
+- [Package Repository Configuration](03%20-%20Proxmox%20Configuration%20and%20Hardening/Package-Repository-Configuration.md)
+- [System Updates](03%20-%20Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
+- [CPU Vulnerability Remediation](03%20-%20Proxmox%20Configuration%20and%20Hardening/CPU-Vulnerability-Remediation.md)
+- [Time Synchronization](03%20-%20Proxmox%20Configuration%20and%20Hardening/Time-Synchronization.md)
+- [Access Control and MFA](03%20-%20Proxmox%20Configuration%20and%20Hardening/Access-Control-and-MFA.md)
+- [Management TLS and WebAuthn](03%20-%20Proxmox%20Configuration%20and%20Hardening/Management-TLS-and-WebAuthn.md)
+- [SSH Hardening](03%20-%20Proxmox%20Configuration%20and%20Hardening/SSH-Hardening.md)
 
 ## Project portfolio
 

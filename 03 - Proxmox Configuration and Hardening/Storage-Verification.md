@@ -5,7 +5,7 @@
 
 ## Objective
 
-Validate the physical SSD layout, reserved LVM capacity, thin-pool utilization and storage recognition by Proxmox before deploying guests. Compare actual allocations with the [installation configuration](../Proxmox%20Installation/Installation-Configuration.md).
+Validate the physical SSD layout, reserved LVM capacity, thin-pool utilization and storage recognition by Proxmox before deploying guests. Compare actual allocations with the [installation configuration](../02%20-%20Proxmox%20Installation/Installation-Configuration.md).
 
 All commands below were executed in the Proxmox node shell. They are reporting commands, not disk modification commands.
 

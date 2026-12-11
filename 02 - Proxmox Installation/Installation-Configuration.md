@@ -16,7 +16,7 @@ I chose Proxmox VE as a dedicated bare-metal hypervisor rather than running the 
 | Graphical installer | Selected for straightforward configuration and visual review. |
 | Terminal UI / serial console | Not required for a directly attached monitor and keyboard; useful for troubleshooting or headless deployments. |
 
-See [Installation Media](Installation-Media.md) and [BIOS Configuration](../Hardware%20and%20Planning/BIOS-Configuration.md) for earlier preparation.
+See [Installation Media](Installation-Media.md) and [BIOS Configuration](../01%20-%20Hardware%20and%20Planning/BIOS-Configuration.md) for earlier preparation.
 
 ## 2. Storage configuration
 
@@ -67,7 +67,7 @@ flowchart TD
     DATA --> GUEST["local-lvm: VM disks and container volumes"]
 ```
 
-The guest pool is expected to be roughly 356 GiB before boot partitions, thin-pool metadata and other overhead. Actual allocations were subsequently verified: approximately 347.90 GiB thin-pool data, 96 GiB root, 8 GiB swap and 16 GiB free VG space. See [Storage Verification](../Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md).
+The guest pool is expected to be roughly 356 GiB before boot partitions, thin-pool metadata and other overhead. Actual allocations were subsequently verified: approximately 347.90 GiB thin-pool data, 96 GiB root, 8 GiB swap and 16 GiB free VG space. See [Storage Verification](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md).
 
 LVM-thin supports snapshots and thin provisioning, but overprovisioning can exhaust the physical pool. I will monitor data and metadata utilization and store backups separately. Snapshots on the same SSD do not protect against drive failure.
 

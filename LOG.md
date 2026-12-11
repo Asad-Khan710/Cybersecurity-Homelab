@@ -12,7 +12,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Selected Proxmox VE as the bare-metal hypervisor and planned wired Ethernet management from my ASUS laptop.
 - Created the GitHub repository to document the build, configurations, troubleshooting and future labs.
 
-**Documentation:** [Hardware Selection and Validation](Hardware%20and%20Planning/HardwareAndPlanning.md)
+**Documentation:** [Hardware Selection and Validation](01%20-%20Hardware%20and%20Planning/HardwareAndPlanning.md)
 
 ## December 9, 2026 — BIOS configuration and troubleshooting
 
@@ -27,7 +27,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Investigated a possible AHCI storage-controller/driver mismatch.
 - Documented the recovery screen and decided to proceed with the planned Proxmox installation after confirming that no existing data needs to be retained.
 
-**Documentation:** [BIOS Configuration and Evidence](Hardware%20and%20Planning/BIOS-Configuration.md)
+**Documentation:** [BIOS Configuration and Evidence](01%20-%20Hardware%20and%20Planning/BIOS-Configuration.md)
 
 ## December 10, 2026 — Proxmox installation media
 
@@ -40,7 +40,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Captured four screenshots covering checksum verification, Rufus configuration, DD mode and completed imaging.
 - Uploaded the screenshots to GitHub and embedded them in the installation-media documentation.
 
-**Documentation:** [Proxmox Installation Media](Proxmox%20Installation/Installation-Media.md) · [Screenshots](Proxmox%20Installation/screenshots/README.md)
+**Documentation:** [Proxmox Installation Media](02%20-%20Proxmox%20Installation/Installation-Media.md) · [Screenshots](02%20-%20Proxmox%20Installation/screenshots/README.md)
 
 ## December 10, 2026 — Physical hardware documentation
 
@@ -48,7 +48,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Documented the available USB, Ethernet, DisplayPort and power connections.
 - Uploaded and embedded the front and rear hardware photographs in the hardware documentation.
 
-**Documentation:** [Hardware Selection and Validation](Hardware%20and%20Planning/HardwareAndPlanning.md)
+**Documentation:** [Hardware Selection and Validation](01%20-%20Hardware%20and%20Planning/HardwareAndPlanning.md)
 
 ## December 10, 2026 — UEFI boot validation
 
@@ -57,7 +57,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Selected the USB from the F12 one-time boot menu.
 - Successfully reached the Proxmox VE 9.3 installer menu — boot validation passed.
 
-**Documentation:** [Proxmox Installation Media](Proxmox%20Installation/Installation-Media.md)
+**Documentation:** [Proxmox Installation Media](02%20-%20Proxmox%20Installation/Installation-Media.md)
 
 ## December 10, 2026 — Installer hardware detection
 
@@ -76,7 +76,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Reviewed the final installation summary and enabled automatic reboot.
 - Prepared public screenshots with identifying details redacted.
 
-**Documentation:** [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
+**Documentation:** [Proxmox Installation Configuration](02%20-%20Proxmox%20Installation/Installation-Configuration.md)
 
 ## December 10, 2026 — Proxmox installation and first boot
 
@@ -85,7 +85,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Uploaded and embedded ten installation photographs covering firmware, storage, system and network settings.
 - Planned router-side DHCP exclusion/reservation verification before remote management testing.
 
-**Documentation:** [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
+**Documentation:** [Proxmox Installation Configuration](02%20-%20Proxmox%20Installation/Installation-Configuration.md)
 
 ## December 10, 2026 — Router DHCP verification
 
@@ -93,7 +93,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Verified the static Proxmox management address is outside the dynamic DHCP allocation pool.
 - Retained the existing DHCP settings to avoid disrupting other devices.
 
-**Documentation:** [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
+**Documentation:** [Proxmox Installation Configuration](02%20-%20Proxmox%20Installation/Installation-Configuration.md)
 
 ## December 10, 2026 — Management connectivity troubleshooting
 
@@ -104,7 +104,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Received successful ICMP replies with 3–6 ms observed latency; TCP port 8006 passed.
 - Resolved the connectivity issue without changing the IP configuration or firewall.
 
-**Documentation:** [Management Network Troubleshooting](Proxmox%20Installation/Network-Troubleshooting.md)
+**Documentation:** [Management Network Troubleshooting](02%20-%20Proxmox%20Installation/Network-Troubleshooting.md)
 
 ## December 10, 2026 — First remote management login
 
@@ -113,7 +113,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Confirmed the node was online and Proxmox VE 9.3.1 displayed both local and local-lvm storage.
 - Observed a failed package database update task; investigation pending.
 
-**Documentation:** [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
+**Documentation:** [Proxmox Installation Configuration](02%20-%20Proxmox%20Installation/Installation-Configuration.md)
 
 ## December 10, 2026 — Installation baseline and phase checkpoint
 
@@ -124,7 +124,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Completed installation and remote management access; scheduled further verification and hardening as the next phase.
 - Uploaded and embedded the final login, dashboard and Datacenter Summary screenshots.
 
-**Documentation:** [Installation baseline and handoff](Proxmox%20Installation/Phase-1-Checkpoint.md)
+**Documentation:** [Installation baseline and handoff](02%20-%20Proxmox%20Installation/Phase-1-Checkpoint.md)
 
 ## December 11, 2026 — Host system baseline
 
@@ -133,7 +133,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Observed an enabled enterprise repository and missing subscription warning; the failed update task still requires investigation.
 - Started Phase 2 without changing system configuration.
 
-**Documentation:** [Host System Baseline](Proxmox%20Configuration%20and%20Hardening/System-Baseline.md)
+**Documentation:** [Host System Baseline](03%20-%20Proxmox%20Configuration%20and%20Hardening/System-Baseline.md)
 
 ## December 11, 2026 — CPU and storage verification
 
@@ -145,7 +145,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Documented command meanings, output fields, alternatives, observed values and storage architecture.
 - Uploaded and embedded six node, CPU and storage verification screenshots.
 
-**Documentation:** [System Baseline](Proxmox%20Configuration%20and%20Hardening/System-Baseline.md) · [Storage Verification](Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md)
+**Documentation:** [System Baseline](03%20-%20Proxmox%20Configuration%20and%20Hardening/System-Baseline.md) · [Storage Verification](03%20-%20Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md)
 
 ## December 11, 2026 — Network interface verification
 
@@ -160,7 +160,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Completed initial network verification without configuration changes; repository-specific access remains unverified.
 - Uploaded and embedded eight redacted network verification command screenshots.
 
-**Documentation:** [Network Verification](Proxmox%20Configuration%20and%20Hardening/Network-Verification.md)
+**Documentation:** [Network Verification](03%20-%20Proxmox%20Configuration%20and%20Hardening/Network-Verification.md)
 
 ## December 11, 2026 — Package repository troubleshooting and remediation
 
@@ -172,7 +172,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Recorded repository choices, authentication behavior, GUI changes and before/after test results. Package upgrades have not yet been performed.
 - Uploaded and embedded five repository troubleshooting screenshots.
 
-**Documentation:** [Package Repository Configuration](Proxmox%20Configuration%20and%20Hardening/Package-Repository-Configuration.md)
+**Documentation:** [Package Repository Configuration](03%20-%20Proxmox%20Configuration%20and%20Hardening/Package-Repository-Configuration.md)
 
 ## December 11, 2026 — System upgrade planning
 
@@ -180,7 +180,7 @@ A chronological record of the work I have completed while building my cybersecur
 - APT proposed 43 upgrades, one newly installed signed Proxmox kernel, zero removals and zero packages not upgraded.
 - The visible output includes Debian security updates. Full command completion and actual upgrade remain to be validated.
 
-**Documentation:** [System Updates](Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
+**Documentation:** [System Updates](03%20-%20Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
 
 ## December 11, 2026 — System upgrade and reboot validation
 
@@ -191,7 +191,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Rechecked CPU mitigation status: the unresolved finding remains; microcode assessment is next.
 - Uploaded and embedded ten system update and reboot validation screenshots.
 
-**Documentation:** [System Updates](Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
+**Documentation:** [System Updates](03%20-%20Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
 
 ## December 11, 2026 — CPU vulnerability remediation
 
@@ -203,7 +203,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Recorded before/after evidence, command explanations, decision rationale and rollback procedure.
 - Uploaded and embedded six CPU remediation screenshots.
 
-**Documentation:** [CPU Vulnerability Remediation](Proxmox%20Configuration%20and%20Hardening/CPU-Vulnerability-Remediation.md)
+**Documentation:** [CPU Vulnerability Remediation](03%20-%20Proxmox%20Configuration%20and%20Hardening/CPU-Vulnerability-Remediation.md)
 
 ## December 11, 2026 — Time synchronization verification
 
@@ -212,7 +212,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Chrony reported stratum 2, normal leap status, four reachable sources and approximately 76.19 microseconds fast relative to NTP time.
 - Retained existing configuration; no change needed. Uploaded and embedded redacted evidence.
 
-**Documentation:** [Time Synchronization](Proxmox%20Configuration%20and%20Hardening/Time-Synchronization.md)
+**Documentation:** [Time Synchronization](03%20-%20Proxmox%20Configuration%20and%20Hardening/Time-Synchronization.md)
 
 ## December 11, 2026 — Access control and TOTP
 
@@ -224,7 +224,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Planned WebAuthn as the preferred second factor, with TOTP fallback, after establishing hostname resolution and trusted HTTPS.
 - Uploaded and embedded nine RBAC and MFA screenshots.
 
-**Documentation:** [Access Control and MFA](Proxmox%20Configuration%20and%20Hardening/Access-Control-and-MFA.md)
+**Documentation:** [Access Control and MFA](03%20-%20Proxmox%20Configuration%20and%20Hardening/Access-Control-and-MFA.md)
 
 ## December 11, 2026 — Management hostname resolution
 
@@ -241,7 +241,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Deferred WebAuthn to avoid disrupting personal workstation access; retained working TOTP and privileged-account recovery keys. No SSH or firewall changes yet.
 - Uploaded and embedded eleven TLS and WebAuthn troubleshooting screenshots.
 
-**Documentation:** [Management TLS and WebAuthn](Proxmox%20Configuration%20and%20Hardening/Management-TLS-and-WebAuthn.md)
+**Documentation:** [Management TLS and WebAuthn](03%20-%20Proxmox%20Configuration%20and%20Hardening/Management-TLS-and-WebAuthn.md)
 
 ## December 11, 2026 — SSH baseline assessment
 
@@ -259,7 +259,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Fresh positive key-only login succeeded; negative password-only login returned Permission denied (publickey).
 - Separate syntax/effective configuration/reload capture not supplied. Uploaded and embedded six SSH baseline, troubleshooting and authentication-test screenshots.
 
-**Documentation:** [SSH Hardening](Proxmox%20Configuration%20and%20Hardening/SSH-Hardening.md)
+**Documentation:** [SSH Hardening](03%20-%20Proxmox%20Configuration%20and%20Hardening/SSH-Hardening.md)
 
 ## Current status
 
