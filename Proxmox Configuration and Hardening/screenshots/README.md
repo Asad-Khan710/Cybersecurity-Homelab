@@ -16,3 +16,8 @@
 | [12-gateway-ping.webp](12-gateway-ping.webp) | Gateway reachability |
 | [13-external-ping.webp](13-external-ping.webp) | External IPv4 reachability |
 | [14-getent-hosts.webp](14-getent-hosts.webp) | Hostname resolution |
+| [15-update-interrupted.webp](15-update-interrupted.webp) | Original interrupted update task |
+| [16-apt-update-before.webp](16-apt-update-before.webp) | HTTP 401 repository errors |
+| [17-repositories-before.webp](17-repositories-before.webp) | Original repository configuration |
+| [18-repositories-after.webp](18-repositories-after.webp) | Corrected repository configuration |
+| [19-apt-update-success.webp](19-apt-update-success.webp) | Successful package index refresh |

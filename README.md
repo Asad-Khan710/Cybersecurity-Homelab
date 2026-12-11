@@ -57,6 +57,7 @@ The management connection has been verified. The firewall, isolated lab networks
 - [Storage Verification](Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md)
 - [Network Verification](Proxmox%20Configuration%20and%20Hardening/Network-Verification.md)
 - [Package Repository Configuration](Proxmox%20Configuration%20and%20Hardening/Package-Repository-Configuration.md)
+- [System Updates](Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
 
 ## Project portfolio
 

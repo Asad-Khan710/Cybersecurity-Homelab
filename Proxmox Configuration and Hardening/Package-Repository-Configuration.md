@@ -122,7 +122,27 @@ Review the proposed package upgrade before applying it, then validate installed 
 
 ## Evidence
 
-Five screenshots (original task, failing shell test, before/after repository configuration, successful shell retest) are prepared for upload. Public repository server addresses are not private host addresses. Image embedding is pending upload.
+Five screenshots uploaded and indexed. Public repository server addresses are not private host addresses.
+
+![Original interrupted update task](screenshots/15-update-interrupted.webp)
+
+*Original interrupted update task.*
+
+![HTTP 401 repository errors](screenshots/16-apt-update-before.webp)
+
+*HTTP 401 repository errors.*
+
+![Original repository configuration](screenshots/17-repositories-before.webp)
+
+*Original repository configuration.*
+
+![Corrected repository configuration](screenshots/18-repositories-after.webp)
+
+*Corrected repository configuration.*
+
+![Successful package index refresh](screenshots/19-apt-update-success.webp)
+
+*Successful package index refresh.*
 
 ## References
 

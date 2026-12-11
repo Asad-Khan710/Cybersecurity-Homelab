@@ -170,8 +170,17 @@ A chronological record of the work I have completed while building my cybersecur
 - Used the Proxmox repository GUI to disable both enterprise entries and add the official PVE no-subscription repository; retained the Debian sources.
 - Repeated `apt-get update` — Debian indexes current, PVE index retrieved, 484 kB fetched, no authorization or signature errors displayed.
 - Recorded repository choices, authentication behavior, GUI changes and before/after test results. Package upgrades have not yet been performed.
+- Uploaded and embedded five repository troubleshooting screenshots.
 
 **Documentation:** [Package Repository Configuration](Proxmox%20Configuration%20and%20Hardening/Package-Repository-Configuration.md)
+
+## December 11, 2026 — System upgrade planning
+
+- Ran `apt-get -s dist-upgrade` to simulate the proposed changes before modifying packages.
+- APT proposed 43 upgrades, one newly installed signed Proxmox kernel, zero removals and zero packages not upgraded.
+- The visible output includes Debian security updates. Full command completion and actual upgrade remain to be validated.
+
+**Documentation:** [System Updates](Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
 
 ## Current status
 
