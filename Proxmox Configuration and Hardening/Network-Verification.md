@@ -30,7 +30,7 @@ The bridge IPv4 address matches the installation configuration. The link-local I
 
 **Alternative:** `ip addr show` provides more detailed address information; `ip -br link` summarizes link states. Neither alternative has been executed as part of this check.
 
-**Evidence:** Redacted interface screenshot prepared; upload pending. Actual management addresses are omitted from public documentation.
+**Evidence:** See the screenshot below and the evidence section. Actual management addresses are omitted from public documentation.
 
 ## 2. Bridge membership
 
@@ -193,7 +193,39 @@ Initial network verification passed without changing settings. The active enterp
 
 ## Evidence
 
-Eight command screenshots prepared for upload. Private IPv4, link-local IPv6 and internal DNS suffix are redacted. Public test destinations remain visible. Images will be embedded after upload verification.
+Eight command screenshots uploaded. Private IPv4, link-local IPv6 and internal DNS suffix are redacted. Public test destinations remain visible.
+
+![Interface states and addresses](screenshots/07-ip-brief-address.webp)
+
+*Interface states and addresses.*
+
+![Bridge membership and forwarding](screenshots/08-bridge-link.webp)
+
+*Bridge membership and forwarding.*
+
+![Persistent network configuration](screenshots/09-network-interfaces.webp)
+
+*Persistent network configuration.*
+
+![IPv4 routing table](screenshots/10-ip-route.webp)
+
+*IPv4 routing table.*
+
+![DNS resolver configuration](screenshots/11-resolv-conf.webp)
+
+*DNS resolver configuration.*
+
+![Gateway reachability](screenshots/12-gateway-ping.webp)
+
+*Gateway reachability.*
+
+![External IPv4 reachability](screenshots/13-external-ping.webp)
+
+*External IPv4 reachability.*
+
+![Hostname resolution](screenshots/14-getent-hosts.webp)
+
+*Hostname resolution.*
 
 ## References
 

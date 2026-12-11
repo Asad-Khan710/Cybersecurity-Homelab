@@ -158,7 +158,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Tested external IPv4 reachability with `ping -c 4 1.1.1.1` — 0% loss, 17.193 ms average.
 - Resolved the Proxmox download hostname using `getent hosts download.proxmox.com` — IPv6 address returned.
 - Completed initial network verification without configuration changes; repository-specific access remains unverified.
-- Prepared eight redacted command screenshots for upload.
+- Uploaded and embedded eight redacted network verification command screenshots.
 
 **Documentation:** [Network Verification](Proxmox%20Configuration%20and%20Hardening/Network-Verification.md)
 
