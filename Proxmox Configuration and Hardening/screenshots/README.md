@@ -58,3 +58,9 @@
 | [54-webauthn-registration-error.webp](54-webauthn-registration-error.webp) | Initial WebAuthn registration error |
 | [55-webauthn-domain-error.webp](55-webauthn-domain-error.webp) | WebAuthn invalid-domain error |
 | [56-windows-hello-unavailable.webp](56-windows-hello-unavailable.webp) | Windows Hello PIN unavailable |
+| [57-ssh-baseline.webp](57-ssh-baseline.webp) | Initial SSH service, listening sockets and authentication baseline |
+| [58-ssh-keygen-directory-error.webp](58-ssh-keygen-directory-error.webp) | Initial key generation failed because the destination directory did not exist |
+| [59-ssh-directory-created.webp](59-ssh-directory-created.webp) | Created the missing Windows .ssh directory |
+| [60-ssh-host-key-fingerprint.webp](60-ssh-host-key-fingerprint.webp) | Retrieved the server Ed25519 host-key fingerprint |
+| [61-ssh-password-denied.webp](61-ssh-password-denied.webp) | Negative test: password-only authentication rejected |
+| [62-ssh-key-login-success.webp](62-ssh-key-login-success.webp) | Positive test: passphrase-protected key authentication succeeded |

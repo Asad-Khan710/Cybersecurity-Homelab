@@ -257,7 +257,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Established SSH access and verified key-only authentication before configuration changes.
 - Created a dedicated SSH hardening drop-in to disable password and keyboard-interactive authentication and retain root key access.
 - Fresh positive key-only login succeeded; negative password-only login returned Permission denied (publickey).
-- Separate syntax/effective configuration/reload capture not supplied. Prepared six redacted screenshots for upload.
+- Separate syntax/effective configuration/reload capture not supplied. Uploaded and embedded six SSH baseline, troubleshooting and authentication-test screenshots.
 
 **Documentation:** [SSH Hardening](Proxmox%20Configuration%20and%20Hardening/SSH-Hardening.md)
 
