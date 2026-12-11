@@ -1,7 +1,7 @@
 # Host System Baseline
 
 **Date:** December 11, 2026  
-**Status:** Initial node Summary verified; detailed read-only checks pending.
+**Status:** CPU topology, storage layout and Proxmox storage availability verified. Network and security validation pending.
 
 ## Purpose
 
@@ -34,10 +34,36 @@ The node reports an enabled enterprise repository that requires a valid subscrip
 
 No repository changes or updates were performed during this baseline check.
 
+## Command 1 — `lscpu`
+
+**Name:** List CPU architecture information.  
+**Purpose:** Report processor architecture, topology, feature flags and kernel-reported vulnerability status.  
+**Syntax executed:** `lscpu` (no arguments; default report).  
+**Impact:** Read-only.  
+**Reason:** Confirm the CPU model, actual core count and virtualization capabilities before allocating guest vCPUs.
+
+| Field | Observed result | Meaning |
+| --- | --- | --- |
+| Architecture | x86_64 | 64-bit x86 architecture |
+| CPU op-modes | 32-bit, 64-bit | Supported operating modes |
+| CPU(s) / online list | 8 / 0–7 | All eight logical CPUs online |
+| Model name | Intel Core i7-9700T @ 2.00 GHz | Exact processor model and nominal base frequency |
+| Thread(s) per core | 1 | One hardware thread per physical core |
+| Core(s) per socket / sockets | 8 / 1 | Eight physical cores |
+| CPU min / max MHz | 800 / 4300 | Reported frequency limits, not sustained operating speed |
+| Virtualization | VT-x | Hardware-assisted virtualization capability |
+| Flags | vmx, ept, aes | Intel virtualization extensions, extended page tables and AES instruction support |
+| L3 cache | 12 MiB | Shared last-level cache |
+| NUMA nodes | 1 | One reported NUMA memory locality domain |
+
+**Result:** Matches hardware expectations. VT-x and EPT capabilities are visible; an actual KVM guest test and IOMMU validation are separate tasks. The complete private capture also records kernel-reported CPU vulnerability status, including one unresolved finding. Specific unresolved details are withheld from the public evidence until remediation and retesting. This report is not a comprehensive vulnerability scan.
+
+**Alternative:** The node Summary provides a quick graphical overview; `lscpu` provides topology and CPU features in more detail.
+
 ## Next validation
 
-Read-only checks of CPU topology, partition layout, LVM allocation and Proxmox storage status. Then validate the network configuration and investigate the package update error.
+See [Storage Verification](Storage-Verification.md) for the completed storage checks. Next validate the network configuration and investigate the failed package database update. Record the microcode and CPU mitigation status before and after appropriate updates.
 
 ## Evidence
 
-Node Summary screenshot captured; repository upload pending.
+Node Summary and CPU topology captures prepared for upload. The public CPU capture excludes the vulnerability section; the unmodified original is retained privately. No image links are added until the files are uploaded.

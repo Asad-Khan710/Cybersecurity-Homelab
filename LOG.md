@@ -135,8 +135,19 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [Host System Baseline](Proxmox%20Configuration%20and%20Hardening/System-Baseline.md)
 
+## December 11, 2026 — CPU and storage verification
+
+- Ran `lscpu` — confirmed eight physical cores, eight logical CPUs, VT-x and EPT support; recorded a CPU security finding for remediation.
+- Ran `lsblk` — confirmed the NVMe partition layout, 96 GiB root LV, 8 GiB swap and approximately 347.9 GiB thin-pool data.
+- Ran `vgs` — verified 16 GiB unallocated VG capacity.
+- Ran `lvs` — confirmed active thin pool with 0.00% data and 0.49% metadata utilization.
+- Ran `pvesm status` — confirmed both local and local-lvm active; no storage changes needed.
+- Documented command meanings, output fields, alternatives, observed values and storage architecture.
+
+**Documentation:** [System Baseline](Proxmox%20Configuration%20and%20Hardening/System-Baseline.md) · [Storage Verification](Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md)
+
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary verification is complete. Detailed storage and network checks, package updates and security hardening are next.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Network checks, package updates and security hardening are next.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.

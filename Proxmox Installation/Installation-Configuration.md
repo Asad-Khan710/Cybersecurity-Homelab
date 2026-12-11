@@ -67,7 +67,7 @@ flowchart TD
     DATA --> GUEST["local-lvm: VM disks and container volumes"]
 ```
 
-The guest pool is expected to be roughly 356 GiB before boot partitions, thin-pool metadata and other overhead. Actual allocations will be checked after installation using `lsblk`, `lvs`, `vgs` and `pvesm status`.
+The guest pool is expected to be roughly 356 GiB before boot partitions, thin-pool metadata and other overhead. Actual allocations were subsequently verified: approximately 347.90 GiB thin-pool data, 96 GiB root, 8 GiB swap and 16 GiB free VG space. See [Storage Verification](../Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md).
 
 LVM-thin supports snapshots and thin provisioning, but overprovisioning can exhaust the physical pool. I will monitor data and metadata utilization and store backups separately. Snapshots on the same SSD do not protect against drive failure.
 
@@ -186,7 +186,7 @@ See [Phase 1 Checkpoint](Phase-1-Checkpoint.md) for the baseline, open issues an
 - Verify the system boots from the NVMe SSD with the USB removed.
 - Verify remote HTTPS access and authentication — passed.
 - Verify hostname, interface, gateway, DNS and time synchronization.
-- Check actual storage allocation, RAM and CPU availability.
+- Check actual storage allocation, RAM and CPU availability — initial verification passed.
 - Review update repositories and apply security updates.
 - Configure administrator access, firewall policies, notifications and network isolation.
 - Validate backup and recovery separately.
