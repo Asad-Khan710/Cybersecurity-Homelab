@@ -17,6 +17,10 @@ TASK ERROR: command 'apt-get update' failed: received interrupt
 
 The process was interrupted. The source of the interrupt was not established, so this task alone does not prove a repository authorization error. Earlier [network verification](Network-Verification.md) established local and external IPv4 reachability and hostname resolution.
 
+![Original interrupted update task](screenshots/15-update-interrupted.webp)
+
+*Original interrupted update task.*
+
 ## 2. Reproduce the failure
 
 ```bash
@@ -43,6 +47,10 @@ The initial shell attempt retrieved Debian Trixie, Trixie Updates and Security m
 
 APT also reported that it could not use the repositories securely. Failure to retrieve signed InRelease metadata does not prove the repositories are inherently unsigned. APT's signature checks were not disabled.
 
+![HTTP 401 repository errors](screenshots/16-apt-update-before.webp)
+
+*HTTP 401 repository errors.*
+
 ## 3. Root cause and repository inspection
 
 The node's Updates > Repositories panel showed the two enterprise sources enabled without a valid subscription.
@@ -56,6 +64,10 @@ The node's Updates > Repositories panel showed the two enterprise sources enable
 | proxmox.sources | PVE No-Subscription | Not present |
 
 All files are under /etc/apt/sources.list.d/. The .sources format uses Deb822 stanzas. Types indicates binary packages (deb); URIs identifies servers; Suites selects releases; Components selects package categories; Signed-By identifies the trusted keyring.
+
+![Original repository configuration](screenshots/17-repositories-before.webp)
+
+*Original repository configuration.*
 
 ## 4. Decisions and alternatives
 
@@ -80,6 +92,10 @@ The no-subscription channel has less extensive package validation than the enter
 6. Verify both enterprise entries show Enabled: false and the new PVE entry is enabled.
 
 Using the GUI reduces manual syntax mistakes and retains the disabled entries for potential reversal. No signing-key replacement, authentication bypass, or manual source-file edits were performed.
+
+![Corrected repository configuration](screenshots/18-repositories-after.webp)
+
+*Corrected repository configuration.*
 
 ### Equivalent configuration reference (not executed)
 
@@ -116,33 +132,17 @@ Observed 484 kB fetched in 1 second at 730 kB/s. The command displayed Reading p
 
 **Result:** Repository authorization issue resolved. This validates metadata retrieval, not installation of security patches.
 
+![Successful package index refresh](screenshots/19-apt-update-success.webp)
+
+*Successful package index refresh.*
+
 ## 7. Next action
 
 Review the proposed package upgrade before applying it, then validate installed versions, reboot requirements, CPU microcode and kernel mitigation status. Do not treat a successful index refresh as proof that the host is patched.
 
-## Evidence
+## Screenshot notes
 
 Five screenshots uploaded and indexed. Public repository server addresses are not private host addresses.
-
-![Original interrupted update task](screenshots/15-update-interrupted.webp)
-
-*Original interrupted update task.*
-
-![HTTP 401 repository errors](screenshots/16-apt-update-before.webp)
-
-*HTTP 401 repository errors.*
-
-![Original repository configuration](screenshots/17-repositories-before.webp)
-
-*Original repository configuration.*
-
-![Corrected repository configuration](screenshots/18-repositories-after.webp)
-
-*Corrected repository configuration.*
-
-![Successful package index refresh](screenshots/19-apt-update-success.webp)
-
-*Successful package index refresh.*
 
 ## References
 

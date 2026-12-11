@@ -89,4 +89,4 @@ Phase 2 is underway: CPU topology and storage configuration verified. Initial ne
 
 ## Documentation principles
 
-Record actual configurations and validation results, explain technical decisions and alternatives, preserve troubleshooting evidence, and redact credentials and identifying network details from public documentation.
+Record actual configurations and validation results, explain technical decisions and alternatives, preserve troubleshooting evidence, embed each screenshot and caption directly beside the relevant configuration step or verification result (rather than collecting them in an end-of-page gallery), and redact credentials and identifying network details from public documentation.

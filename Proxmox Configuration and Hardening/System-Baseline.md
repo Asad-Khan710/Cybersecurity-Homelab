@@ -28,6 +28,10 @@ Capture the running system's configuration before applying updates or security c
 
 Resource usage is a point-in-time reading, not a benchmark. Root filesystem capacity is not total SSD capacity or guest storage capacity.
 
+![Node Summary](screenshots/01-node-summary.webp)
+
+*Initial node resources, firmware boot mode and repository status.*
+
 ## Repository warning
 
 The node reports an enabled enterprise repository that requires a valid subscription. This may explain the failed package database update observed in Phase 1, but the actual task error must be reviewed before attributing the failure to the repository.
@@ -60,16 +64,10 @@ No repository changes or updates were performed during this baseline check. Late
 
 **Alternative:** The node Summary provides a quick graphical overview; `lscpu` provides topology and CPU features in more detail.
 
-## Next validation
-
-See [Storage Verification](Storage-Verification.md) for the completed storage checks. Initial network verification and repository troubleshooting were subsequently completed; see [Network Verification](Network-Verification.md) and [Package Repository Configuration](Package-Repository-Configuration.md). Microcode assessment and GDS remediation were subsequently completed; see [CPU Vulnerability Remediation](CPU-Vulnerability-Remediation.md).
-
-## Evidence
-
-![Node Summary](screenshots/01-node-summary.webp)
-
-*Initial node resources, firmware boot mode and repository status.*
-
 ![CPU topology](screenshots/02-lscpu.webp)
 
 *CPU architecture and virtualization capabilities. The public baseline capture was cropped while the finding was unresolved; the remediation report now documents the finding and validated outcome.*
+
+## Next validation
+
+See [Storage Verification](Storage-Verification.md) for the completed storage checks. Initial network verification and repository troubleshooting were subsequently completed; see [Network Verification](Network-Verification.md) and [Package Repository Configuration](Package-Repository-Configuration.md). Microcode assessment and GDS remediation were subsequently completed; see [CPU Vulnerability Remediation](CPU-Vulnerability-Remediation.md).

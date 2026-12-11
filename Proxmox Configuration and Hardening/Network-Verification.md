@@ -32,6 +32,10 @@ The bridge IPv4 address matches the installation configuration. The link-local I
 
 **Evidence:** See the screenshot below and the evidence section. Actual management addresses are omitted from public documentation.
 
+![Interface states and addresses](screenshots/07-ip-brief-address.webp)
+
+*Interface states and addresses.*
+
 ## 2. Bridge membership
 
 ```bash
@@ -54,6 +58,10 @@ bridge link
 | priority / cost | 32 / 5 | Bridge port priority and path cost; do not establish that STP is enabled |
 
 **Result:** Bridge membership and forwarding verified. Standard MTU retained; jumbo frames would require compatible end-to-end equipment and are unnecessary for the present workloads.
+
+![Bridge membership and forwarding](screenshots/08-bridge-link.webp)
+
+*Bridge membership and forwarding.*
 
 ## 3. Persistent network configuration
 
@@ -82,6 +90,10 @@ cat /etc/network/interfaces
 
 **Alternative:** Proxmox node System → Network provides a graphical view. It does not replace inspection of the running state.
 
+![Persistent network configuration](screenshots/09-network-interfaces.webp)
+
+*Persistent network configuration.*
+
 ## 4. IPv4 routing table
 
 ```bash
@@ -104,6 +116,10 @@ ip route
 
 **Result:** Expected default and connected routes present. Routing-table presence alone does not prove external connectivity.
 
+![IPv4 routing table](screenshots/10-ip-route.webp)
+
+*IPv4 routing table.*
+
 ## 5. DNS resolver configuration
 
 ```bash
@@ -116,6 +132,10 @@ cat /etc/resolv.conf
 **Impact:** Read-only.
 
 The `search` directive contains the internal search suffix under home.arpa (full suffix withheld); `nameserver` points to the home router. The home.arpa namespace is reserved for residential networks (RFC 8375); .local is used by multicast DNS, and arbitrary public or unofficial suffixes may introduce conflicts. A search suffix does not create a DNS record. Retain router DNS for initial simplicity; dedicated internal DNS is a future option.
+
+![DNS resolver configuration](screenshots/11-resolv-conf.webp)
+
+*DNS resolver configuration.*
 
 ## 6. Gateway reachability
 
@@ -139,6 +159,10 @@ The placeholder replaces the actual private gateway address in the executed comm
 
 `icmp_seq` identifies echo requests; TTL is remaining time to live; `time` is round-trip time; mdev is the reported RTT standard deviation. **Result:** Passed. Short sample, not a performance benchmark.
 
+![Gateway reachability](screenshots/12-gateway-ping.webp)
+
+*Gateway reachability.*
+
 ## 7. External IPv4 reachability
 
 ```bash
@@ -159,6 +183,10 @@ ping -c 4 1.1.1.1
 
 **Result:** Passed. Current external IPv4 reachability confirmed to this destination, not every service or protocol. Failure would not alone prove an outage because ICMP can be filtered.
 
+![External IPv4 reachability](screenshots/13-external-ping.webp)
+
+*External IPv4 reachability.*
+
 ## 8. Hostname resolution
 
 ```bash
@@ -173,6 +201,10 @@ getent hosts download.proxmox.com
 The output returned public IPv6 address `2a0b:7140:8:100::90` and the hostname `na2.cdn.proxmox.com`, with aliases `download.proxmox.com`, `download.cdn.proxmox.com` and `ca.na.cdn.proxmox.com`. CDN means Content Delivery Network.
 
 **Result:** Hostname resolution succeeded. This does not establish external IPv6 connectivity, an IPv4 DNS answer, or successful HTTP/HTTPS access. `getent` was preferred because it uses NSS and requires no extra packages. `dig` and `nslookup` are alternatives for DNS-specific investigation. No DNS configuration changes were made.
+
+![Hostname resolution](screenshots/14-getent-hosts.webp)
+
+*Hostname resolution.*
 
 ## Verified topology
 
@@ -191,41 +223,9 @@ flowchart TD
 
 Initial network verification passed without changing settings. At this checkpoint, ICMP and hostname tests did not establish repository HTTP/HTTPS access. Subsequent testing confirmed HTTP 401 errors on the subscription-only sources; the repository configuration was corrected and index refresh passed. See [Package Repository Configuration](Package-Repository-Configuration.md). The unused nic1 stanza remains an open observation, not a confirmed fault. Network isolation and firewall hardening are future tasks.
 
-## Evidence
+## Screenshot notes
 
 Eight command screenshots uploaded. Private IPv4, link-local IPv6 and internal DNS suffix are redacted. Public test destinations remain visible.
-
-![Interface states and addresses](screenshots/07-ip-brief-address.webp)
-
-*Interface states and addresses.*
-
-![Bridge membership and forwarding](screenshots/08-bridge-link.webp)
-
-*Bridge membership and forwarding.*
-
-![Persistent network configuration](screenshots/09-network-interfaces.webp)
-
-*Persistent network configuration.*
-
-![IPv4 routing table](screenshots/10-ip-route.webp)
-
-*IPv4 routing table.*
-
-![DNS resolver configuration](screenshots/11-resolv-conf.webp)
-
-*DNS resolver configuration.*
-
-![Gateway reachability](screenshots/12-gateway-ping.webp)
-
-*Gateway reachability.*
-
-![External IPv4 reachability](screenshots/13-external-ping.webp)
-
-*External IPv4 reachability.*
-
-![Hostname resolution](screenshots/14-getent-hosts.webp)
-
-*Hostname resolution.*
 
 ## References
 

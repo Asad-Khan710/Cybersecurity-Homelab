@@ -47,6 +47,10 @@ lsblk
 
 **Alternative:** `lsblk -f` can show filesystem types and identifiers; `findmnt` shows mounted filesystems. These alternatives were not executed in this check.
 
+![Block device layout](screenshots/03-lsblk.webp)
+
+*Output of `lsblk`.*
+
 ## 2. LVM volume group
 
 ```bash
@@ -72,6 +76,10 @@ vgs
 **Result:** The intended 16 GiB reservation is present. Keeping unused extents makes later LVM expansion possible; this is not a backup.
 
 **Alternative:** `vgdisplay` provides a detailed volume group report. It was not executed.
+
+![Volume group capacity](screenshots/04-vgs.webp)
+
+*Output of `vgs`, confirming 16 GiB unallocated.*
 
 ## 3. Logical volumes and thin provisioning
 
@@ -106,6 +114,10 @@ lvs
 
 **Alternative:** `lvdisplay` reports detailed LV information; `lvs -a` includes internal volumes. These were not executed.
 
+![Logical volume utilization](screenshots/05-lvs.webp)
+
+*Output of `lvs`, including thin-pool data and metadata utilization.*
+
 ## 4. Proxmox storage status
 
 ```bash
@@ -136,6 +148,10 @@ Conversion: KiB divided by 1,048,576 equals GiB. The directory filesystem's avai
 
 **Alternative:** Datacenter Storage and node storage Summary views provide GUI verification. They do not replace the lower-layer LVM checks.
 
+![Proxmox storage status](screenshots/06-pvesm-status.webp)
+
+*Output of `pvesm status`, confirming both storage pools are active.*
+
 ## Verified storage architecture
 
 ```mermaid
@@ -162,23 +178,7 @@ Diagram omits internal metadata spare and other overhead; values are rounded.
 - Thin provisioning allocates data blocks as needed and supports snapshots; overprovisioning can exhaust the pool. Monitor both data and metadata utilization.
 - A snapshot or backup on the same SSD is not protection against drive failure. Separate backup storage and restore testing are future tasks.
 
-## Evidence
-
-![Block device layout](screenshots/03-lsblk.webp)
-
-*Output of `lsblk`.*
-
-![Volume group capacity](screenshots/04-vgs.webp)
-
-*Output of `vgs`, confirming 16 GiB unallocated.*
-
-![Logical volume utilization](screenshots/05-lvs.webp)
-
-*Output of `lvs`, including thin-pool data and metadata utilization.*
-
-![Proxmox storage status](screenshots/06-pvesm-status.webp)
-
-*Output of `pvesm status`, confirming both storage pools are active.*
+## Screenshot notes
 
 See [System Baseline](System-Baseline.md) for CPU verification.
 

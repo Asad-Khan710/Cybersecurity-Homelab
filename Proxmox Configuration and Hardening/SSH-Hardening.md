@@ -23,6 +23,10 @@ sshd -T | grep -E '^(port|permitrootlogin|passwordauthentication|pubkeyauthentic
 
 Baseline: port 22, PermitRootLogin yes, PasswordAuthentication yes, PubkeyAuthentication yes, KbdInteractiveAuthentication no.
 
+![Initial SSH service, listening sockets and authentication baseline](screenshots/57-ssh-baseline.webp)
+
+*Initial SSH service, listening sockets and authentication baseline.*
+
 ## 2. Generate a dedicated client key
 
 Windows PowerShell:
@@ -45,6 +49,14 @@ nano /root/.ssh/authorized_keys
 
 Append the complete single-line output of Get-Content on a new line. Save with Ctrl+O, Enter, and exit with Ctrl+X. The file authorizes public keys for the root account; it does not store the client's private key. Never overwrite Proxmox-managed authorized keys, export private key contents, or publish passwords or passphrases.
 
+![Initial key generation failed because the destination directory did not exist](screenshots/58-ssh-keygen-directory-error.webp)
+
+*Initial key generation failed because the destination directory did not exist.*
+
+![Created the missing Windows .ssh directory](screenshots/59-ssh-directory-created.webp)
+
+*Created the missing Windows .ssh directory.*
+
 ## 3. Verify host identity and establish access
 
 ```bash
@@ -52,6 +64,10 @@ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
 -l displays the fingerprint and -f selects the existing server public key. The SHA-256 fingerprint was retrieved through the Proxmox shell before first connection. The operator was instructed to compare it exactly before accepting the host; a separate matching client fingerprint capture was not supplied.
+
+![Retrieved the server Ed25519 host-key fingerprint](screenshots/60-ssh-host-key-fingerprint.webp)
+
+*Retrieved the server Ed25519 host-key fingerprint.*
 
 ```powershell
 ssh -i "$env:USERPROFILE\.ssh\id_ed25519_homelab" -o HostKeyAlgorithms=ssh-ed25519 root@<management-hostname>
@@ -114,6 +130,14 @@ ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password root@<manage
 
 The negative test disables client public-key authentication and requests password authentication. The server rejected the attempt and advertised publickey as the remaining method. This verifies the practical restriction for root from the management workstation; global effective configuration output is still a separate evidence item.
 
+![Negative test: password-only authentication rejected](screenshots/61-ssh-password-denied.webp)
+
+*Negative test: password-only authentication rejected.*
+
+![Positive test: passphrase-protected key authentication succeeded](screenshots/62-ssh-key-login-success.webp)
+
+*Positive test: passphrase-protected key authentication succeeded.*
+
 ## 6. Decisions, alternatives and limitations
 
 - Retained SSH as a secondary management and troubleshooting path; GUI remains primary.
@@ -128,33 +152,9 @@ The negative test disables client public-key authentication and requests passwor
 
 If a configuration error prevents a fresh login, use the retained web shell or physical console to edit or remove only the dedicated drop-in, validate with sshd -t and reload SSH. Re-test access before closing the recovery session. Do not restore password authentication indefinitely as a workaround. If the client key is lost or compromised, generate a replacement on a trusted client, authorize and test it, then remove the affected public key from authorized_keys without disturbing other entries. These recovery steps are reference procedures, not actions performed during this build.
 
-## Evidence
+## Screenshot notes
 
 Six screenshot files are present in the repository. Separate configuration-validation and reload output is not captured. Hostname placeholders in the commands must be replaced with the actual local hostname when reproducing the steps.
-
-![Initial SSH service, listening sockets and authentication baseline](screenshots/57-ssh-baseline.webp)
-
-*Initial SSH service, listening sockets and authentication baseline.*
-
-![Initial key generation failed because the destination directory did not exist](screenshots/58-ssh-keygen-directory-error.webp)
-
-*Initial key generation failed because the destination directory did not exist.*
-
-![Created the missing Windows .ssh directory](screenshots/59-ssh-directory-created.webp)
-
-*Created the missing Windows .ssh directory.*
-
-![Retrieved the server Ed25519 host-key fingerprint](screenshots/60-ssh-host-key-fingerprint.webp)
-
-*Retrieved the server Ed25519 host-key fingerprint.*
-
-![Negative test: password-only authentication rejected](screenshots/61-ssh-password-denied.webp)
-
-*Negative test: password-only authentication rejected.*
-
-![Positive test: passphrase-protected key authentication succeeded](screenshots/62-ssh-key-login-success.webp)
-
-*Positive test: passphrase-protected key authentication succeeded.*
 
 ## References
 

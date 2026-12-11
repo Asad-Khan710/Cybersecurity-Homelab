@@ -29,6 +29,10 @@
 
 These are initial dashboard observations, not performance benchmarks. The Datacenter Summary does not establish the exact processor model, physical core count, kernel version or actual individual storage pool sizes. These will be verified using the node Summary and read-only shell commands.
 
+![Initial Datacenter Summary](screenshots/22-proxmox-datacenter-summary.webp)
+
+*Initial resource and node health baseline following successful installation.*
+
 ## Open issues and next phase
 
 1. Capture node Summary and verify CPU, RAM, storage, firmware and boot configuration.
@@ -44,13 +48,11 @@ These are initial dashboard observations, not performance benchmarks. The Datace
 
 The host is reachable from the shared home LAN and has not yet been hardened. I will avoid leaving the initial deployment running unattended until the exposure and update checks are complete. Graceful shutdown is available from the node toolbar or through `shutdown -h now`. The actual shutdown is not recorded as completed until confirmed.
 
-## Evidence
+## Screenshot notes
 
 The login, dashboard and Datacenter Summary captures are included in the [installation screenshot index](screenshots/README.md), with identifying network information omitted.
 
-![Initial Datacenter Summary](screenshots/22-proxmox-datacenter-summary.webp)
 
-*Initial resource and node health baseline following successful installation.*
 
 See [Installation Configuration](Installation-Configuration.md#8-first-remote-web-login) for the login and first dashboard evidence.
 

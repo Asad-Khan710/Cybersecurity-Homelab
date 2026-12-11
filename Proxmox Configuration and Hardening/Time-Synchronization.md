@@ -42,15 +42,13 @@ chronyc sources -v
 
 The system time offset corresponds to 76.19 microseconds, and RMS offset to 99.845 microseconds. These are point-in-time estimates, not guarantees of sustained clock accuracy. In the sources report, ^ identifies an NTP server, * the selected source and + a source combined with the selected one. Reach 377 indicates successful responses in the last eight polling attempts.
 
-## Decision
-
-Retain Chrony and the existing sources because synchronization is working. Switching NTP clients, setting the clock manually or changing time sources would add unnecessary configuration risk. The hardware clock remains in UTC. Accurate time supports TOTP and future log correlation; the authenticator device must also have accurate time.
-
-## Evidence
-
 ![Time synchronization](screenshots/36-time-synchronization.webp)
 
 *Combined time synchronization checks with local time, time zone, reference ID and source names redacted.*
+
+## Decision
+
+Retain Chrony and the existing sources because synchronization is working. Switching NTP clients, setting the clock manually or changing time sources would add unnecessary configuration risk. The hardware clock remains in UTC. Accurate time supports TOTP and future log correlation; the authenticator device must also have accurate time.
 
 ## References
 
