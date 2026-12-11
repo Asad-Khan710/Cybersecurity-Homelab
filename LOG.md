@@ -151,12 +151,19 @@ A chronological record of the work I have completed while building my cybersecur
 
 - Ran `ip -br addr` to inspect interface states and addresses.
 - Confirmed the wired interface and management bridge are up, wireless is down, and the configured static IPv4 address is assigned to the bridge.
-- Prepared a redacted screenshot; bridge membership and routing verification pending.
+- Confirmed bridge membership and forwarding using `bridge link`.
+- Compared persistent settings with live configuration using `cat /etc/network/interfaces` and `ip route`.
+- Verified the router DNS and search suffix using `cat /etc/resolv.conf`.
+- Tested gateway reachability with `ping -c 4` to the router — 0% loss, 1.347 ms average.
+- Tested external IPv4 reachability with `ping -c 4 1.1.1.1` — 0% loss, 17.193 ms average.
+- Resolved the Proxmox download hostname using `getent hosts download.proxmox.com` — IPv6 address returned.
+- Completed initial network verification without configuration changes; repository-specific access remains unverified.
+- Prepared eight redacted command screenshots for upload.
 
 **Documentation:** [Network Verification](Proxmox%20Configuration%20and%20Hardening/Network-Verification.md)
 
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Network checks, package updates and security hardening are next.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository troubleshooting, package updates and security hardening are next.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.
