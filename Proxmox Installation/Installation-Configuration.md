@@ -167,6 +167,14 @@ I accessed the HTTPS management endpoint from my laptop and signed in using the 
 
 The browser displayed an untrusted certificate indication. Certificate trust and administrative access hardening remain future tasks. A failed package database update was also visible in the task history; its cause has not yet been established.
 
+![Proxmox web login](screenshots/20-proxmox-web-login.webp)
+
+*Web management login page reached after resolving the network connectivity issue.*
+
+![First authenticated Proxmox dashboard](screenshots/21-proxmox-first-dashboard.webp)
+
+*Successful remote authentication and initial dashboard.*
+
 ## 9. Installation baseline
 
 The Datacenter Summary confirmed one standalone online node with eight logical CPUs, 15.40 GiB host-visible memory and 441.83 GiB aggregate configured storage. No virtual machines or containers have been created. The exact CPU model, physical core count, kernel version and individual LVM allocations will be checked from the node Summary and shell during the next phase.

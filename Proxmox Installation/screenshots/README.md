@@ -23,3 +23,6 @@ The following evidence was supplied and reviewed on December 10, 2026. Installat
 | [17-initial-connectivity-failure.webp](17-initial-connectivity-failure.webp) | Initial ICMP and TCP failure |
 | [18-ping-success.webp](18-ping-success.webp) | Successful ICMP test |
 | [19-tcp-8006-success.webp](19-tcp-8006-success.webp) | Successful TCP port 8006 test |
+| [20-proxmox-web-login.webp](20-proxmox-web-login.webp) | Remote web login page |
+| [21-proxmox-first-dashboard.webp](21-proxmox-first-dashboard.webp) | First authenticated dashboard |
+| [22-proxmox-datacenter-summary.webp](22-proxmox-datacenter-summary.webp) | Initial Datacenter resource baseline |

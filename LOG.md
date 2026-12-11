@@ -122,6 +122,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Confirmed zero virtual machines and zero LXC containers.
 - Confirmed no paid subscription is assigned; package database update failure remains open.
 - Completed installation and remote management access; scheduled further verification and hardening as the next phase.
+- Uploaded and embedded the final login, dashboard and Datacenter Summary screenshots.
 
 **Documentation:** [Installation baseline and handoff](Proxmox%20Installation/Phase-1-Checkpoint.md)
 

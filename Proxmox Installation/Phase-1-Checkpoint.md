@@ -46,7 +46,13 @@ The host is reachable from the shared home LAN and has not yet been hardened. I 
 
 ## Evidence
 
-See [installation screenshot index](screenshots/README.md) for existing evidence. The login, dashboard and Datacenter Summary captures have been reviewed and are being prepared for repository upload with identifying network information omitted.
+The login, dashboard and Datacenter Summary captures are included in the [installation screenshot index](screenshots/README.md), with identifying network information omitted.
+
+![Initial Datacenter Summary](screenshots/22-proxmox-datacenter-summary.webp)
+
+*Initial resource and node health baseline following successful installation.*
+
+See [Installation Configuration](Installation-Configuration.md#8-first-remote-web-login) for the login and first dashboard evidence.
 
 ## Documentation
 
