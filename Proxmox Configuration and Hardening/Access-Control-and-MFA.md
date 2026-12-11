@@ -62,7 +62,43 @@ Proxmox web MFA does not itself secure Linux SSH or console authentication; SSH 
 
 ## Evidence
 
-Nine redacted screenshots prepared for upload, documenting original users, groups, initial and corrected role assignment, account membership, auditor-visible controls, HTTP 403, available MFA methods and completed enrollment. Personal usernames and enrollment timestamps are omitted where visible. Image embedding pending.
+Nine redacted screenshots uploaded and indexed. Personal usernames and enrollment timestamps are omitted where visible.
+
+![Initial account state](screenshots/37-initial-users.webp)
+
+*Initial account state.*
+
+![Administrative and auditing groups](screenshots/38-security-groups.webp)
+
+*Administrative and auditing groups.*
+
+![Initial PVEVMAdmin assignment](screenshots/39-initial-role-assignment.webp)
+
+*Initial PVEVMAdmin assignment.*
+
+![Corrected PVEAdmin assignment](screenshots/40-corrected-admin-role.webp)
+
+*Corrected PVEAdmin assignment.*
+
+![Account and group membership](screenshots/41-users-and-groups.webp)
+
+*Account and group membership.*
+
+![Auditor-visible user controls](screenshots/42-auditor-visible-controls.webp)
+
+*Auditor-visible user controls.*
+
+![HTTP 403 authorization denial](screenshots/43-auditor-authorization-denied.webp)
+
+*HTTP 403 authorization denial.*
+
+![Available MFA methods](screenshots/44-mfa-methods.webp)
+
+*Available MFA methods.*
+
+![TOTP and recovery factor enrollment](screenshots/45-totp-and-recovery-enrollment.webp)
+
+*TOTP and recovery factor enrollment.*
 
 ## References
 

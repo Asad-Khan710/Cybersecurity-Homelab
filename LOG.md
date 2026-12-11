@@ -222,8 +222,14 @@ A chronological record of the work I have completed while building my cybersecur
 - Enrolled and successfully tested TOTP for all three accounts, as reported during login testing.
 - Generated recovery keys for root and the administrator; auditor recovery remains administrator-managed. Recovery-key login has not been tested.
 - Planned WebAuthn as the preferred second factor, with TOTP fallback, after establishing hostname resolution and trusted HTTPS.
+- Uploaded and embedded nine RBAC and MFA screenshots.
 
 **Documentation:** [Access Control and MFA](Proxmox%20Configuration%20and%20Hardening/Access-Control-and-MFA.md)
+
+## December 11, 2026 — Management hostname resolution
+
+- Ran Windows PowerShell `Resolve-DnsName` against the internal Proxmox hostname; the lookup returned DNS_ERROR_RCODE_NAME_ERROR.
+- Selected a local Windows hosts-file mapping as the initial resolution method to avoid modifying shared router settings. Configuration and validation pending.
 
 ## Current status
 

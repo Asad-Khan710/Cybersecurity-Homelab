@@ -38,3 +38,12 @@
 | [34-update-grub.webp](34-update-grub.webp) | GRUB configuration regeneration |
 | [35-gds-mitigation-verified.webp](35-gds-mitigation-verified.webp) | Validated microcode mitigation, AVX/AVX2 and Secure Boot |
 | [36-time-synchronization.webp](36-time-synchronization.webp) | Chrony and system time synchronization |
+| [37-initial-users.webp](37-initial-users.webp) | Initial account state |
+| [38-security-groups.webp](38-security-groups.webp) | Administrative and auditing groups |
+| [39-initial-role-assignment.webp](39-initial-role-assignment.webp) | Initial PVEVMAdmin assignment |
+| [40-corrected-admin-role.webp](40-corrected-admin-role.webp) | Corrected PVEAdmin assignment |
+| [41-users-and-groups.webp](41-users-and-groups.webp) | Account and group membership |
+| [42-auditor-visible-controls.webp](42-auditor-visible-controls.webp) | Auditor-visible user controls |
+| [43-auditor-authorization-denied.webp](43-auditor-authorization-denied.webp) | HTTP 403 authorization denial |
+| [44-mfa-methods.webp](44-mfa-methods.webp) | Available MFA methods |
+| [45-totp-and-recovery-enrollment.webp](45-totp-and-recovery-enrollment.webp) | TOTP and recovery factor enrollment |
