@@ -1,7 +1,7 @@
 # Proxmox VE — Installation Configuration
 
 **Date:** December 10, 2026  
-**Status:** Installation completed and first console boot observed; remote access and post-installation validation pending.
+**Status:** Installation completed and first console boot observed; ICMP and TCP management connectivity verified; web login and further validation pending.
 
 ## 1. Installation method and firmware
 
@@ -104,13 +104,17 @@ Time synchronization will be validated after installation to support reliable ev
 | Gateway | Existing home router | Provides outbound connectivity for updates. |
 | DNS | Existing router resolver | Simple initial name resolution; internal DNS will be configured later. |
 
-A static address was selected outside the DHCP allocation range, subsequently confirmed in the router's DHCP settings. The router owner reported no manually configured devices. Actual address availability and connectivity still need to be validated; a router client list alone cannot prove an address is unused. An explicit DHCP exclusion or reservation is preferable where needed.
+A static address was selected outside the DHCP allocation range, subsequently confirmed in the router's DHCP settings. The router owner reported no manually configured devices. Subsequent ICMP and TCP tests passed. A router client list alone cannot prove an address is unused.
 
 DHCP-only addressing was not selected because a stable management endpoint is useful for administration and future clustering. A separate management VLAN or physical network would offer stronger separation, but was deferred until the lab network architecture is configured. Wi-Fi was not selected for the host management link.
 
 ### Router-side address management
 
-Proxmox uses a manually configured static address outside the reported DHCP pool. A DHCP reservation is a router-side mapping for DHCP clients, not a requirement for a statically configured host. The router's DHCP settings confirmed that DHCP is enabled, the subnet uses a /24 prefix, and the dynamic pool contains 245 addresses with a three-day lease. The server's static management address is outside this pool. No change to the DHCP range is necessary. The lease table will be reviewed for any explicit reservation capability; no router settings have been changed and no reservation has been created.
+Proxmox uses a manually configured static address outside the reported DHCP pool. A DHCP reservation is a router-side mapping for DHCP clients, not a requirement for a statically configured host. The router's DHCP settings confirmed that DHCP is enabled, the subnet uses a /24 prefix, and the dynamic pool contains 245 addresses with a three-day lease. The server's static management address is outside this pool. No change to the DHCP range is necessary. The lease table was reviewed; it displays connected devices and their identifiers. No reservation was required because the static address was already outside the dynamic pool. No router settings were changed, and other household device details were not collected.
+
+![Router DHCP configuration](screenshots/16-router-dhcp-configuration.webp)
+
+*DHCP pool and lease settings; network prefix redacted.*
 
 
 
@@ -153,7 +157,11 @@ The installed Proxmox system displayed the welcome banner and node login prompt,
 *First console boot; management URL redacted.*
 
 
-## 7. Post-installation validation plan
+## 7. Management connectivity
+
+Initial ICMP and TCP tests failed because the Ethernet cable was disconnected. Connecting the server to the router LAN restored reachability; ICMP replies and TCP port 8006 passed. See [Management Network Troubleshooting](Network-Troubleshooting.md) for the full incident record. Web authentication has not yet been tested.
+
+## 8. Post-installation validation plan
 
 - Verify the system boots from the NVMe SSD with the USB removed.
 - Access the web interface over HTTPS on port 8006 from the management laptop.

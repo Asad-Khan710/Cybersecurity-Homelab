@@ -19,3 +19,4 @@ The following evidence was supplied and reviewed on December 10, 2026. Installat
 | [13-management-network.webp](13-management-network.webp) | Management settings, redacted |
 | [14-installation-summary.webp](14-installation-summary.webp) | Final summary, redacted |
 | [15-proxmox-first-boot.webp](15-proxmox-first-boot.webp) | First console boot, management URL redacted |
+| [16-router-dhcp-configuration.webp](16-router-dhcp-configuration.webp) | Router DHCP configuration, network prefix redacted |

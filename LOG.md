@@ -95,8 +95,19 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
 
+## December 10, 2026 — Management connectivity troubleshooting
+
+- Reviewed the router DHCP lease table without collecting household device identifiers; retained the existing DHCP pool and static address.
+- Tested connectivity from the management laptop — ICMP destination host unreachable and TCP port 8006 failed.
+- Identified that the server's Ethernet cable was disconnected.
+- Connected the Dell to the router LAN and repeated the connectivity tests.
+- Received successful ICMP replies with 3–6 ms observed latency; TCP port 8006 passed.
+- Resolved the connectivity issue without changing the IP configuration or firewall.
+
+**Documentation:** [Management Network Troubleshooting](Proxmox%20Installation/Network-Troubleshooting.md)
+
 ## Current status
 
-Proxmox is installed and the first local console boot has been observed. Router address management, remote web access, storage verification and security hardening are next.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Web login, storage verification and security hardening are next.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.

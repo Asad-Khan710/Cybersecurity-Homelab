@@ -10,7 +10,8 @@ A dedicated learning environment for virtualization, enterprise IT infrastructur
 - [BIOS Configuration and Evidence](Hardware%20and%20Planning/BIOS-Configuration.md)
 - [Proxmox Installation Media](Proxmox%20Installation/Installation-Media.md)
 - [Proxmox Installation Configuration](Proxmox%20Installation/Installation-Configuration.md)
+- [Management Network Troubleshooting](Proxmox%20Installation/Network-Troubleshooting.md)
 
 ## Current status
 
-Hardware acquired and diagnostics passed. BIOS settings photographed. On December 10, 2026, the Proxmox VE 9.3-1 ISO SHA-256 checksum was verified and a 16 GB installation USB was written using Rufus in DD mode. The Dell successfully booted the Proxmox installer in UEFI mode with Secure Boot enabled. Storage, system and management network settings have been selected. Proxmox has been installed and reached the local console login prompt. Router-side address management, remote access and post-installation validation are next. Network isolation, virtual machines and future clustering are not yet implemented.
+Hardware acquired and diagnostics passed. BIOS settings photographed. On December 10, 2026, the Proxmox VE 9.3-1 ISO SHA-256 checksum was verified and a 16 GB installation USB was written using Rufus in DD mode. The Dell successfully booted the Proxmox installer in UEFI mode with Secure Boot enabled. Storage, system and management network settings have been selected. Proxmox has been installed and reached the local console login prompt. The static management address is outside the router's DHCP pool. Initial network connectivity was restored by connecting Ethernet; ICMP and TCP port 8006 tests passed. Web login and further post-installation validation are next. Network isolation, virtual machines and future clustering are not yet implemented.
