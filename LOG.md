@@ -229,10 +229,21 @@ A chronological record of the work I have completed while building my cybersecur
 ## December 11, 2026 — Management hostname resolution
 
 - Ran Windows PowerShell `Resolve-DnsName` against the internal Proxmox hostname; the lookup returned DNS_ERROR_RCODE_NAME_ERROR.
-- Selected a local Windows hosts-file mapping as the initial resolution method to avoid modifying shared router settings. Configuration and validation pending.
+- Selected a local Windows hosts-file mapping as the initial resolution method to avoid modifying shared router settings. Configured and validated the local mapping; TCP 8006 reachable.
+
+## December 11, 2026 — Trusted HTTPS and WebAuthn troubleshooting
+
+- Inspected the existing node certificate and cluster CA using OpenSSL. The node certificate covers the management hostname.
+- Exported only the public CA certificate, converted PEM to DER, compared SHA-256 fingerprints, and imported into the Windows current-user trusted root store.
+- Resolved certificate conversion file-exists error. Investigated Schannel revocation-check failure with a request-scoped best-effort option; live OpenSSL certificate and hostname verification passed.
+- Chrome reported a secure connection after browser restart. Exact cause of the earlier persistent browser warning was not established.
+- Configured WebAuthn relying-party settings and attempted enrollment; registration did not complete. Windows Hello was unavailable and its PIN recovery redirected to organizational authentication.
+- Deferred WebAuthn to avoid disrupting personal workstation access; retained working TOTP and privileged-account recovery keys. No SSH or firewall changes yet.
+
+**Documentation:** [Management TLS and WebAuthn](Proxmox%20Configuration%20and%20Hardening/Management-TLS-and-WebAuthn.md)
 
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved; package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Group-based access control and TOTP implemented; trusted TLS, WebAuthn, SSH and firewall hardening remain.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved; package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Group-based access control and TOTP implemented; trusted HTTPS verified, WebAuthn deferred, and SSH and firewall hardening remain.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.

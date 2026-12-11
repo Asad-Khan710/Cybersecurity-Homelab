@@ -54,9 +54,9 @@ Enrolled TOTP through Datacenter > Permissions > Two Factor > Add > TOTP for eac
 
 Recovery keys are single-use emergency factors. The user elected to keep recovery keys only for the two privileged accounts. The auditor is a testing account and its factor can be reset by authorized administration. Recovery-key login was not tested; secret storage is private and not independently verified. No QR codes, secrets, OTP values or recovery keys are collected in this repository.
 
-## Next: WebAuthn
+## WebAuthn — deferred
 
-Preferred future login method is password plus WebAuthn (Windows Hello if supported), with TOTP as an alternative second factor and recovery keys for emergency access on the privileged accounts. WebAuthn is origin-bound and provides phishing resistance. Establish stable internal hostname resolution and trusted HTTPS first, then configure WebAuthn and test enrollment and login. Yubico OTP is not required for the current setup. Do not enforce realm-wide MFA or remove working fallback factors prematurely.
+Preferred future login method is password plus WebAuthn (Windows Hello if supported), with TOTP as an alternative second factor and recovery keys for emergency access on the privileged accounts. WebAuthn is origin-bound and provides phishing resistance. Local hostname resolution and trusted HTTPS were subsequently established. WebAuthn configuration was attempted, but enrollment did not complete and was deferred. See [Management TLS and WebAuthn](Management-TLS-and-WebAuthn.md). Yubico OTP is not required for the current setup. Do not enforce realm-wide MFA or remove working fallback factors prematurely.
 
 Proxmox web MFA does not itself secure Linux SSH or console authentication; SSH and firewall controls remain separate tasks.
 
