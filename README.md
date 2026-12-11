@@ -59,6 +59,7 @@ The management connection has been verified. The firewall, isolated lab networks
 - [Package Repository Configuration](Proxmox%20Configuration%20and%20Hardening/Package-Repository-Configuration.md)
 - [System Updates](Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
 - [CPU Vulnerability Remediation](Proxmox%20Configuration%20and%20Hardening/CPU-Vulnerability-Remediation.md)
+- [Time Synchronization](Proxmox%20Configuration%20and%20Hardening/Time-Synchronization.md)
 
 ## Project portfolio
 
@@ -81,7 +82,7 @@ Proxmox was installed on the dedicated SSD after verifying the ISO checksum and 
 
 The initial dashboard recorded one online node, 15.40 GiB of host-visible memory, 441.83 GiB of aggregate configured storage and no virtual machines or containers.
 
-Phase 2 is underway: CPU topology and storage configuration verified. Initial networking verification also passed. The enterprise repository authorization errors have been resolved and package index refresh now passes. System updates completed and the host rebooted into kernel 7.0.14-33-pve with Secure Boot enabled. Gather Data Sampling (CVE-2022-40982) was subsequently mitigated through a targeted kernel boot parameter, preserving AVX/AVX2 and Secure Boot. Next: time synchronization and administrative access hardening before deploying workloads.
+Phase 2 is underway: CPU topology and storage configuration verified. Initial networking verification also passed. The enterprise repository authorization errors have been resolved and package index refresh now passes. System updates completed and the host rebooted into kernel 7.0.14-33-pve with Secure Boot enabled. Gather Data Sampling (CVE-2022-40982) was subsequently mitigated through a targeted kernel boot parameter, preserving AVX/AVX2 and Secure Boot. Chrony time synchronization verified. Next: administrative access hardening before deploying workloads.
 
 ## Documentation principles
 

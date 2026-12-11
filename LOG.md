@@ -201,11 +201,21 @@ A chronological record of the work I have completed while building my cybersecur
 - Added `gather_data_sampling=force` to GRUB kernel parameters and regenerated the boot configuration.
 - Rebooted and verified the parameter was active, GDS reported Mitigation: Microcode, AVX/AVX2 remained available and Secure Boot remained enabled.
 - Recorded before/after evidence, command explanations, decision rationale and rollback procedure.
+- Uploaded and embedded six CPU remediation screenshots.
 
 **Documentation:** [CPU Vulnerability Remediation](Proxmox%20Configuration%20and%20Hardening/CPU-Vulnerability-Remediation.md)
 
+## December 11, 2026 — Time synchronization verification
+
+- Ran `timedatectl`, `chronyc tracking` and `chronyc sources -v`.
+- Confirmed correct local time zone, UTC hardware clock, synchronized system clock and active NTP service.
+- Chrony reported stratum 2, normal leap status, four reachable sources and approximately 76.19 microseconds fast relative to NTP time.
+- Retained existing configuration; no change needed. Prepared redacted evidence.
+
+**Documentation:** [Time Synchronization](Proxmox%20Configuration%20and%20Hardening/Time-Synchronization.md)
+
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved; package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization and administrative access hardening are next.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved; package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Administrative access hardening is next.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.

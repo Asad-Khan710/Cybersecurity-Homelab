@@ -31,3 +31,9 @@
 | [27-proxmox-boot-tool-status.webp](27-proxmox-boot-tool-status.webp) | ESP synchronization configuration investigation |
 | [28-efi-boot-entries.webp](28-efi-boot-entries.webp) | EFI boot entry verification, identifiers redacted |
 | [29-post-reboot-validation.webp](29-post-reboot-validation.webp) | Updated kernel, Secure Boot and service status, unresolved finding omitted |
+| [30-microcode-policy.webp](30-microcode-policy.webp) | Installed and candidate microcode, loaded revision and boot parameters |
+| [31-gds-kernel-diagnosis.webp](31-gds-kernel-diagnosis.webp) | Kernel GDS defaults and boot messages |
+| [32-grub-before.webp](32-grub-before.webp) | GRUB configuration before remediation |
+| [33-grub-after.webp](33-grub-after.webp) | GRUB configuration after adding GDS parameter |
+| [34-update-grub.webp](34-update-grub.webp) | GRUB configuration regeneration |
+| [35-gds-mitigation-verified.webp](35-gds-mitigation-verified.webp) | Validated microcode mitigation, AVX/AVX2 and Secure Boot |
