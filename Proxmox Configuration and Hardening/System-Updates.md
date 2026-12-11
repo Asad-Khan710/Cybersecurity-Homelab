@@ -73,7 +73,47 @@ These are read-only checks. The system upgrade and new kernel activation passed;
 
 ## Evidence
 
-Ten captures prepared for upload, covering simulation, transaction approval, completion, exit status, package audits, boot inspection and post-reboot checks. EFI device identifiers and the unresolved CPU finding are redacted. The incomplete verbose EFI capture was omitted in favor of the complete boot-entry capture. Image links will be added once upload is verified.
+Ten captures uploaded and indexed, covering simulation, transaction approval, completion, exit status, package audits, boot inspection and post-reboot checks. EFI device identifiers and the unresolved CPU finding are redacted. The incomplete verbose EFI capture was omitted in favor of the complete boot-entry capture.
+
+![Simulated package upgrade](screenshots/20-dist-upgrade-simulation.webp)
+
+*Simulated package upgrade.*
+
+![Actual transaction review before approval](screenshots/21-dist-upgrade-review.webp)
+
+*Actual transaction review before approval.*
+
+![Upgrade completion and kernel boot image generation](screenshots/22-dist-upgrade-completion.webp)
+
+*Upgrade completion and kernel boot image generation.*
+
+![Successful upgrade exit status](screenshots/23-upgrade-exit-status.webp)
+
+*Successful upgrade exit status.*
+
+![Package installation audit](screenshots/24-dpkg-audit.webp)
+
+*Package installation audit.*
+
+![Package dependency check](screenshots/25-apt-check.webp)
+
+*Package dependency check.*
+
+![Remaining upgrades check](screenshots/26-upgradable-packages.webp)
+
+*Remaining upgrades check.*
+
+![ESP synchronization configuration investigation](screenshots/27-proxmox-boot-tool-status.webp)
+
+*ESP synchronization configuration investigation.*
+
+![EFI boot entry verification, identifiers redacted](screenshots/28-efi-boot-entries.webp)
+
+*EFI boot entry verification, identifiers redacted.*
+
+![Updated kernel, Secure Boot and service status, unresolved finding omitted](screenshots/29-post-reboot-validation.webp)
+
+*Updated kernel, Secure Boot and service status, unresolved finding omitted.*
 
 ## References
 

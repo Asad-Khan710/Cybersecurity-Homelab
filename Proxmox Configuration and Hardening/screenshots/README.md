@@ -21,3 +21,13 @@
 | [17-repositories-before.webp](17-repositories-before.webp) | Original repository configuration |
 | [18-repositories-after.webp](18-repositories-after.webp) | Corrected repository configuration |
 | [19-apt-update-success.webp](19-apt-update-success.webp) | Successful package index refresh |
+| [20-dist-upgrade-simulation.webp](20-dist-upgrade-simulation.webp) | Simulated package upgrade |
+| [21-dist-upgrade-review.webp](21-dist-upgrade-review.webp) | Actual transaction review before approval |
+| [22-dist-upgrade-completion.webp](22-dist-upgrade-completion.webp) | Upgrade completion and kernel boot image generation |
+| [23-upgrade-exit-status.webp](23-upgrade-exit-status.webp) | Successful upgrade exit status |
+| [24-dpkg-audit.webp](24-dpkg-audit.webp) | Package installation audit |
+| [25-apt-check.webp](25-apt-check.webp) | Package dependency check |
+| [26-upgradable-packages.webp](26-upgradable-packages.webp) | Remaining upgrades check |
+| [27-proxmox-boot-tool-status.webp](27-proxmox-boot-tool-status.webp) | ESP synchronization configuration investigation |
+| [28-efi-boot-entries.webp](28-efi-boot-entries.webp) | EFI boot entry verification, identifiers redacted |
+| [29-post-reboot-validation.webp](29-post-reboot-validation.webp) | Updated kernel, Secure Boot and service status, unresolved finding omitted |

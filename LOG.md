@@ -189,6 +189,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Investigated skipped ESP synchronization; EFI boot entry confirmed Proxmox first with signed shim. No bootloader repair performed.
 - Rebooted into kernel 7.0.14-33-pve; Secure Boot enabled, remote access restored and zero failed systemd units listed.
 - Rechecked CPU mitigation status: the unresolved finding remains; microcode assessment is next.
+- Uploaded and embedded ten system update and reboot validation screenshots.
 
 **Documentation:** [System Updates](Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
 
