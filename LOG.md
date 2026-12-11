@@ -249,8 +249,20 @@ A chronological record of the work I have completed while building my cybersecur
 - SSH active on TCP 22, listening on IPv4 and IPv6 wildcard addresses. Effective configuration reports root login, public-key and password authentication enabled; keyboard-interactive authentication disabled.
 - Plan: establish and test a dedicated client SSH key before disabling password authentication. No SSH configuration changes yet.
 
+## December 11, 2026 — SSH hardening and authentication validation
+
+- Resolved initial SSH key generation failure by creating the missing Windows .ssh directory.
+- Generated a dedicated passphrase-protected Ed25519 key pair and appended its public key to the root authorized_keys file without intentionally replacing existing entries.
+- Retrieved the server host-key SHA-256 fingerprint; advised comparison before accepting first connection. Separate client fingerprint comparison evidence not supplied.
+- Established SSH access and verified key-only authentication before configuration changes.
+- Created a dedicated SSH hardening drop-in to disable password and keyboard-interactive authentication and retain root key access.
+- Fresh positive key-only login succeeded; negative password-only login returned Permission denied (publickey).
+- Separate syntax/effective configuration/reload capture not supplied. Prepared six redacted screenshots for upload.
+
+**Documentation:** [SSH Hardening](Proxmox%20Configuration%20and%20Hardening/SSH-Hardening.md)
+
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved; package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Group-based access control and TOTP implemented; trusted HTTPS verified, WebAuthn deferred, and SSH and firewall hardening remain.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved; package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Group-based access control and TOTP implemented; trusted HTTPS verified, WebAuthn deferred, and SSH key-only access and password rejection verified; host firewall hardening remains.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.

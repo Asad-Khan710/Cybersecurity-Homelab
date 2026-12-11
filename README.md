@@ -62,6 +62,7 @@ The management connection has been verified. The firewall, isolated lab networks
 - [Time Synchronization](Proxmox%20Configuration%20and%20Hardening/Time-Synchronization.md)
 - [Access Control and MFA](Proxmox%20Configuration%20and%20Hardening/Access-Control-and-MFA.md)
 - [Management TLS and WebAuthn](Proxmox%20Configuration%20and%20Hardening/Management-TLS-and-WebAuthn.md)
+- [SSH Hardening](Proxmox%20Configuration%20and%20Hardening/SSH-Hardening.md)
 
 ## Project portfolio
 
@@ -84,7 +85,7 @@ Proxmox was installed on the dedicated SSD after verifying the ISO checksum and 
 
 The initial dashboard recorded one online node, 15.40 GiB of host-visible memory, 441.83 GiB of aggregate configured storage and no virtual machines or containers.
 
-Phase 2 is underway: CPU topology and storage configuration verified. Initial networking verification also passed. The enterprise repository authorization errors have been resolved and package index refresh now passes. System updates completed and the host rebooted into kernel 7.0.14-33-pve with Secure Boot enabled. Gather Data Sampling (CVE-2022-40982) was subsequently mitigated through a targeted kernel boot parameter, preserving AVX/AVX2 and Secure Boot. Chrony time synchronization verified. Group-based RBAC configured, an unauthorized account-deletion attempt denied with HTTP 403, and TOTP login tested on all three accounts. Recovery keys enrolled for root and the named administrator. Local hostname resolution and trusted HTTPS verified. WebAuthn enrollment deferred after client-side troubleshooting; TOTP remains operational. Next: SSH and firewall hardening.
+Phase 2 is underway: CPU topology and storage configuration verified. Initial networking verification also passed. The enterprise repository authorization errors have been resolved and package index refresh now passes. System updates completed and the host rebooted into kernel 7.0.14-33-pve with Secure Boot enabled. Gather Data Sampling (CVE-2022-40982) was subsequently mitigated through a targeted kernel boot parameter, preserving AVX/AVX2 and Secure Boot. Chrony time synchronization verified. Group-based RBAC configured, an unauthorized account-deletion attempt denied with HTTP 403, and TOTP login tested on all three accounts. Recovery keys enrolled for root and the named administrator. Local hostname resolution and trusted HTTPS verified. WebAuthn enrollment deferred after client-side troubleshooting; TOTP remains operational. Dedicated passphrase-protected Ed25519 SSH access established; fresh key-only login and password-only rejection verified. Next: host firewall configuration.
 
 ## Documentation principles
 

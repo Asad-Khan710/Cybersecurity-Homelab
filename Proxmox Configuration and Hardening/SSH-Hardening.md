@@ -1,0 +1,115 @@
+# SSH Hardening
+
+**Date:** December 11, 2026  
+**Status:** Key-only access and password rejection verified through fresh SSH sessions.
+
+## 1. Baseline and threat model
+
+SSH (Secure Shell) was active on TCP 22, listening on both IPv4 and IPv6 wildcard addresses. The management network is a shared household LAN. Any reachable client could attempt SSH authentication; the Proxmox web interface's TOTP protection does not protect Linux SSH login.
+
+```bash
+systemctl is-active ssh
+ss -lntp | grep ':22'
+sshd -T | grep -E '^(port|permitrootlogin|passwordauthentication|pubkeyauthentication|kbdinteractiveauthentication) '
+```
+
+- systemctl is-active checks the service state.
+- ss displays socket information: -l listening, -n numeric, -t TCP, -p process.
+- sshd -T prints effective server configuration; grep -E uses an extended regular expression to select settings.
+
+Baseline: port 22, PermitRootLogin yes, PasswordAuthentication yes, PubkeyAuthentication yes, KbdInteractiveAuthentication no.
+
+## 2. Generate a dedicated client key
+
+Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.ssh"
+ssh-keygen -t ed25519 -C "homelab-management" -f "$env:USERPROFILE\.ssh\id_ed25519_homelab"
+Get-Content "$env:USERPROFILE\.ssh\id_ed25519_homelab.pub"
+```
+
+The first interactive generation attempt failed because the destination directory did not exist. New-Item created the directory; -Force tolerates an existing directory. The second attempt succeeded as reported by the operator. ssh-keygen -t selects Ed25519, -C adds an identifying comment, and -f sets a dedicated output path. The utility creates both a private key and a .pub public key. A passphrase encrypts the private key at rest and is not transmitted to the server.
+
+The public key was copied into /root/.ssh/authorized_keys using nano, preserving existing entries. Never overwrite Proxmox-managed authorized keys, export private key contents, or publish passwords or passphrases.
+
+## 3. Verify host identity and establish access
+
+```bash
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+```
+
+-l displays the fingerprint and -f selects the existing server public key. The SHA-256 fingerprint was retrieved through the Proxmox shell before first connection. The operator was instructed to compare it exactly before accepting the host; a separate matching client fingerprint capture was not supplied.
+
+```powershell
+ssh -i "$env:USERPROFILE\.ssh\id_ed25519_homelab" -o HostKeyAlgorithms=ssh-ed25519 root@<management-hostname>
+ssh -i "$env:USERPROFILE\.ssh\id_ed25519_homelab" -o IdentitiesOnly=yes -o PreferredAuthentications=publickey root@<management-hostname>
+```
+
+-i selects the private identity file; -o sets an SSH client option. HostKeyAlgorithms selects the host-key algorithm for comparison. IdentitiesOnly restricts offered keys to configured identities; PreferredAuthentications=publickey limits authentication attempts to public-key authentication. Initial connection and key-only login succeeded as reported.
+
+Host authentication uses the server host key, while user authentication uses the client key. The client proves possession of its private key with a digital signature; the private key itself is not sent to the server. A trusted host key is recorded in known_hosts on first acceptance.
+
+## 4. Configure SSH hardening
+
+Created /etc/ssh/sshd_config.d/00-homelab-hardening.conf:
+
+```text
+PermitRootLogin prohibit-password
+PasswordAuthentication no
+PubkeyAuthentication yes
+KbdInteractiveAuthentication no
+```
+
+A dedicated drop-in is easier to review and reverse than editing the packaged main configuration. The early filename is intended to give the file precedence where the standard Include is processed first. Effective settings must be checked rather than assuming filename precedence.
+
+| Control | Before | Intended after |
+| --- | --- | --- |
+| Root SSH login | yes | prohibit-password |
+| Password authentication | yes | no |
+| Public-key authentication | yes | yes |
+| Keyboard-interactive authentication | no | no |
+
+Validation and activation procedure:
+
+```bash
+sshd -t
+sshd -T | grep -E '^(permitrootlogin|passwordauthentication|pubkeyauthentication|kbdinteractiveauthentication) '
+systemctl reload ssh
+```
+
+sshd -t checks syntax, sshd -T prints effective settings, and systemctl reload instructs the service to reread configuration. Keep a working SSH session and web/local console access available. The operator confirmed creating the drop-in and supplied the post-change login tests below. Separate syntax-check, effective-configuration and reload output was not supplied; do not claim it was independently observed.
+
+## 5. Functional validation
+
+```powershell
+ssh -i "$env:USERPROFILE\.ssh\id_ed25519_homelab" -o IdentitiesOnly=yes -o PreferredAuthentications=publickey root@<management-hostname>
+ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password root@<management-hostname>
+```
+
+| Test | Observed result | Status |
+| --- | --- | --- |
+| Fresh public-key login | Passphrase prompt, Linux banner and root shell | PASS |
+| Password-only login | Permission denied (publickey); no password prompt | PASS |
+
+The negative test disables client public-key authentication and requests password authentication. The server rejected the attempt and advertised publickey as the remaining method. This verifies the practical restriction for root from the management workstation; global effective configuration output is still a separate evidence item.
+
+## 6. Decisions, alternatives and limitations
+
+- Retained SSH as a secondary management and troubleshooting path; GUI remains primary.
+- Selected Ed25519 and a passphrase-protected dedicated key rather than reusable password authentication.
+- Retained root key access rather than PermitRootLogin no, to preserve the current maintenance path and future Proxmox infrastructure needs. A separate privileged Linux account could be considered later.
+- Did not change port 22: a nonstandard port is not an authentication control.
+- SSH keys authenticate key possession, not a particular laptop. A stolen, unlocked private key or compromised client remains a risk. Keep the key protected and revoke it if lost.
+- Web login passwords, TOTP and physical console authentication are not changed by these SSH settings.
+- Firewall network restrictions are next; no firewall changes are claimed. Future isolated lab networks and guest firewall policies remain separate.
+
+## Evidence
+
+Six sanitized screenshots prepared for upload: initial SSH baseline, key-generation directory failure, directory creation, host fingerprint retrieval, rejected password-only login, successful key-only login. Screenshot links will be added after the files are present in the repository. No private key or passphrase is included.
+
+## References
+
+- [OpenSSH sshd_config manual](https://man.openbsd.org/sshd_config)
+- [OpenSSH ssh-keygen manual](https://man.openbsd.org/ssh-keygen)
+- [OpenSSH ssh manual](https://man.openbsd.org/ssh)
