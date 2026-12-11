@@ -162,8 +162,19 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [Network Verification](Proxmox%20Configuration%20and%20Hardening/Network-Verification.md)
 
+## December 11, 2026 — Package repository troubleshooting and remediation
+
+- Inspected the original failed task: `apt-get update` received an interrupt; the source of the interrupt was not established.
+- Repeated `apt-get update` in the shell: Debian repositories responded, while PVE Enterprise and Ceph Tentacle Enterprise returned HTTP 401 Unauthorized.
+- Verified both enterprise sources were enabled without an active subscription.
+- Used the Proxmox repository GUI to disable both enterprise entries and add the official PVE no-subscription repository; retained the Debian sources.
+- Repeated `apt-get update` — Debian indexes current, PVE index retrieved, 484 kB fetched, no authorization or signature errors displayed.
+- Recorded repository choices, authentication behavior, GUI changes and before/after test results. Package upgrades have not yet been performed.
+
+**Documentation:** [Package Repository Configuration](Proxmox%20Configuration%20and%20Hardening/Package-Repository-Configuration.md)
+
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository troubleshooting, package updates and security hardening are next.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved; package index refresh passed. Package upgrades, microcode assessment and security hardening are next.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.

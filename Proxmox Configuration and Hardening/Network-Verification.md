@@ -189,7 +189,7 @@ flowchart TD
 
 ## Conclusion and next checks
 
-Initial network verification passed without changing settings. The active enterprise repository warning and failed package database task remain open. Inspect the actual task error before changing repositories; current ICMP and hostname tests do not prove repository HTTP/HTTPS access. The unused nic1 stanza remains an open observation, not a confirmed fault. Network isolation and firewall hardening are future tasks.
+Initial network verification passed without changing settings. At this checkpoint, ICMP and hostname tests did not establish repository HTTP/HTTPS access. Subsequent testing confirmed HTTP 401 errors on the subscription-only sources; the repository configuration was corrected and index refresh passed. See [Package Repository Configuration](Package-Repository-Configuration.md). The unused nic1 stanza remains an open observation, not a confirmed fault. Network isolation and firewall hardening are future tasks.
 
 ## Evidence
 

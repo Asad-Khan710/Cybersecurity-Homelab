@@ -32,7 +32,7 @@ Resource usage is a point-in-time reading, not a benchmark. Root filesystem capa
 
 The node reports an enabled enterprise repository that requires a valid subscription. This may explain the failed package database update observed in Phase 1, but the actual task error must be reviewed before attributing the failure to the repository.
 
-No repository changes or updates were performed during this baseline check.
+No repository changes or updates were performed during this baseline check. Later troubleshooting confirmed an interrupted original task and separate HTTP 401 errors, which were resolved by configuring the no-subscription channel.
 
 ## Command 1 — `lscpu`
 
@@ -62,7 +62,7 @@ No repository changes or updates were performed during this baseline check.
 
 ## Next validation
 
-See [Storage Verification](Storage-Verification.md) for the completed storage checks. Next validate the network configuration and investigate the failed package database update. Record the microcode and CPU mitigation status before and after appropriate updates.
+See [Storage Verification](Storage-Verification.md) for the completed storage checks. Initial network verification and repository troubleshooting were subsequently completed; see [Network Verification](Network-Verification.md) and [Package Repository Configuration](Package-Repository-Configuration.md). Record the microcode and CPU mitigation status before and after appropriate updates.
 
 ## Evidence
 
