@@ -1,7 +1,7 @@
 # System Updates
 
 **Date:** December 11, 2026  
-**Status:** System upgrade completed and new kernel boot verified. CPU mitigation follow-up pending.
+**Status:** System upgrade completed and new kernel boot verified. Subsequent GDS mitigation validated separately.
 
 ## Objective
 
@@ -67,9 +67,9 @@ The kernel hook reported that /etc/kernel/proxmox-boot-uuids was absent and skip
 | `pveversion` | Proxmox VE version report | pve-manager 9.3.1, running kernel 7.0.14-33-pve |
 | `mokutil --sb-state` | Machine Owner Key utility; reports Secure Boot state | SecureBoot enabled |
 | `systemctl --failed` | systemd service manager; filters failed units | 0 loaded units listed |
-| CPU vulnerability sysfs check using `cat` | Read kernel-reported mitigation status for the previously identified finding | Still vulnerable; specific unresolved finding withheld from public evidence |
+| CPU vulnerability sysfs check using `cat` | Read kernel-reported mitigation status for the previously identified finding | Still vulnerable at this checkpoint; subsequently mitigated (see linked report) |
 
-These are read-only checks. The system upgrade and new kernel activation passed; the CPU finding requires separate microcode assessment. Do not confuse updated software with verified mitigation of hardware vulnerabilities.
+These are read-only checks. The system upgrade and new kernel activation passed; the CPU finding required separate microcode assessment and was subsequently mitigated. See [CPU Vulnerability Remediation](CPU-Vulnerability-Remediation.md). Do not confuse updated software with verified mitigation of hardware vulnerabilities.
 
 ## Evidence
 

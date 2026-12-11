@@ -56,13 +56,13 @@ No repository changes or updates were performed during this baseline check. Late
 | L3 cache | 12 MiB | Shared last-level cache |
 | NUMA nodes | 1 | One reported NUMA memory locality domain |
 
-**Result:** Matches hardware expectations. VT-x and EPT capabilities are visible; an actual KVM guest test and IOMMU validation are separate tasks. The complete private capture also records kernel-reported CPU vulnerability status, including one unresolved finding. Specific unresolved details are withheld from the public evidence until remediation and retesting. This report is not a comprehensive vulnerability scan.
+**Result:** Matches hardware expectations. VT-x and EPT capabilities are visible; an actual KVM guest test and IOMMU validation are separate tasks. The complete private capture also records kernel-reported CPU vulnerability status, including one unresolved finding. The finding was subsequently identified as Gather Data Sampling (GDS) and mitigated; see [CPU Vulnerability Remediation](CPU-Vulnerability-Remediation.md) for before/after results. This report is not a comprehensive vulnerability scan.
 
 **Alternative:** The node Summary provides a quick graphical overview; `lscpu` provides topology and CPU features in more detail.
 
 ## Next validation
 
-See [Storage Verification](Storage-Verification.md) for the completed storage checks. Initial network verification and repository troubleshooting were subsequently completed; see [Network Verification](Network-Verification.md) and [Package Repository Configuration](Package-Repository-Configuration.md). Record the microcode and CPU mitigation status before and after appropriate updates.
+See [Storage Verification](Storage-Verification.md) for the completed storage checks. Initial network verification and repository troubleshooting were subsequently completed; see [Network Verification](Network-Verification.md) and [Package Repository Configuration](Package-Repository-Configuration.md). Microcode assessment and GDS remediation were subsequently completed; see [CPU Vulnerability Remediation](CPU-Vulnerability-Remediation.md).
 
 ## Evidence
 
@@ -72,4 +72,4 @@ See [Storage Verification](Storage-Verification.md) for the completed storage ch
 
 ![CPU topology](screenshots/02-lscpu.webp)
 
-*CPU architecture and virtualization capabilities. The public capture excludes the unresolved vulnerability section.*
+*CPU architecture and virtualization capabilities. The public baseline capture was cropped while the finding was unresolved; the remediation report now documents the finding and validated outcome.*

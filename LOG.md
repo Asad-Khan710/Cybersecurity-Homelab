@@ -193,8 +193,19 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [System Updates](Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
 
+## December 11, 2026 — CPU vulnerability remediation
+
+- Investigated the persistent Gather Data Sampling (GDS / CVE-2022-40982) finding after package updates.
+- Verified the installed Intel microcode package matched the APT candidate and the loaded revision was 0x104; no mitigation-disabling boot parameter was visible.
+- Checked running kernel configuration and boot messages; GDS mitigation was not enabled by default.
+- Added `gather_data_sampling=force` to GRUB kernel parameters and regenerated the boot configuration.
+- Rebooted and verified the parameter was active, GDS reported Mitigation: Microcode, AVX/AVX2 remained available and Secure Boot remained enabled.
+- Recorded before/after evidence, command explanations, decision rationale and rollback procedure.
+
+**Documentation:** [CPU Vulnerability Remediation](Proxmox%20Configuration%20and%20Hardening/CPU-Vulnerability-Remediation.md)
+
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved; package index refresh passed. System upgrades and reboot validation passed. CPU microcode assessment and security hardening are next.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved; package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization and administrative access hardening are next.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.
