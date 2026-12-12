@@ -1,7 +1,7 @@
-# Proxmox VE — Installation Configuration
+# Proxmox VE - Installation Configuration
 
 **Date:** December 10, 2026  
-**Status:** Installation completed and first console boot observed; ICMP, TCP management connectivity and remote web login verified; further validation pending.
+**Status:** Installation completed and first console boot observed. ICMP, TCP management connectivity and remote web login were verified, with further validation pending.
 
 ## 1. Installation method and firmware
 
@@ -9,12 +9,12 @@ I chose Proxmox VE as a dedicated bare-metal hypervisor rather than running the 
 
 | Option | Decision and rationale |
 | --- | --- |
-| UEFI boot | Retained; modern firmware boot method compatible with the installer. |
-| Legacy boot | Not selected; unnecessary for this UEFI-capable hardware. |
-| Secure Boot | Left enabled; the installer booted successfully without weakening the firmware boot policy. |
+| UEFI boot | Retained because it is a modern firmware boot method compatible with the installer. |
+| Legacy boot | Not selected, as it is unnecessary for this UEFI-capable hardware. |
+| Secure Boot | Left enabled because the installer booted successfully without weakening the firmware boot policy. |
 | F12 one-time boot | Used to select the USB without needing a permanent boot-priority change. |
 | Graphical installer | Selected for straightforward configuration and visual review. |
-| Terminal UI / serial console | Not required for a directly attached monitor and keyboard; useful for troubleshooting or headless deployments. |
+| Terminal UI / serial console | Not required for a directly attached monitor and keyboard, but useful for troubleshooting or headless deployments. |
 
 See [Installation Media](Installation-Media.md) and [BIOS Configuration](../01%20-%20Hardware%20and%20Planning/BIOS-Configuration.md) for earlier preparation.
 
@@ -24,9 +24,9 @@ The internal Samsung 512 GB NVMe SSD was detected as `/dev/nvme0n1` (476.94 GiB)
 
 | Setting | Selected value | Reason |
 | --- | --- | --- |
-| Filesystem | ext4 | Familiar Linux filesystem; standard LVM-thin guest storage with a straightforward single-disk layout. |
+| Filesystem | ext4 | Familiar Linux filesystem, with standard LVM-thin guest storage with a straightforward single-disk layout. |
 | hdsize | 476 GB | Use almost all available disk space. |
-| swapsize | 8 GB | Provide a fallback for memory pressure; swap does not replace adequate RAM. |
+| swapsize | 8 GB | Provide a fallback for memory pressure, although swap does not replace adequate RAM. |
 | maxroot | 96 GB | Cap the host root volume while leaving space for the OS, logs, ISO images and templates. |
 | minfree | 16 GB | Keep unallocated LVM volume-group capacity for later adjustments. |
 | maxvz | Automatic | Allow the installer to use the remaining available capacity for the guest data volume. |
@@ -42,10 +42,10 @@ The internal Samsung 512 GB NVMe SSD was detected as `/dev/nvme0n1` (476.94 GiB)
 | Option considered | Why it was not selected |
 | --- | --- |
 | XFS | Also compatible with LVM and a reasonable choice for large-file or parallel workloads. No workload-specific need justified choosing it over ext4 here. |
-| ZFS on one drive | Offers checksumming, compression and snapshots but adds storage-management complexity and memory overhead; a single drive cannot provide disk-failure redundancy. |
-| ZFS RAID1 / RAID10 / RAIDZ | Redundant layouts require multiple drives; this node has only one SSD. |
-| Btrfs | Provides copy-on-write, checksums and snapshots; deferred to a future storage-focused experiment to keep the first deployment simple. |
-| RAID0 | No disk-failure redundancy; striping across drives is not useful for this single-drive system. |
+| ZFS on one drive | Offers checksumming, compression and snapshots but adds storage-management complexity and memory overhead, and a single drive cannot provide disk-failure redundancy. |
+| ZFS RAID1 / RAID10 / RAIDZ | Redundant layouts require multiple drives, but this node has only one SSD. |
+| Btrfs | Provides copy-on-write, checksums and snapshots, but it was deferred to a future storage-focused experiment to keep the first deployment simple. |
+| RAID0 | No disk-failure redundancy, and striping across drives is not useful for this single-drive system. |
 
 
 
@@ -57,12 +57,12 @@ The internal Samsung 512 GB NVMe SSD was detected as `/dev/nvme0n1` (476.94 GiB)
 
 ```mermaid
 flowchart TD
-    SSD["Samsung NVMe — 512 GB"] --> VG["LVM volume group: pve"]
+    SSD["Samsung NVMe - 512 GB"] --> VG["LVM volume group: pve"]
     SSD --> BOOT["Boot partitions"]
-    VG --> ROOT["root / ext4 — up to 96 GiB"]
-    VG --> DATA["data / LVM-thin — remaining capacity"]
-    VG --> SWAP["swap — 8 GiB"]
-    VG --> FREE["Unallocated VG space — 16 GiB target"]
+    VG --> ROOT["root / ext4 - up to 96 GiB"]
+    VG --> DATA["data / LVM-thin - remaining capacity"]
+    VG --> SWAP["swap - 8 GiB"]
+    VG --> FREE["Unallocated VG space - 16 GiB target"]
     ROOT --> LOCAL["local: ISOs, templates, host files"]
     DATA --> GUEST["local-lvm: VM disks and container volumes"]
 ```
@@ -86,7 +86,7 @@ Time synchronization will be validated after installation to support reliable ev
 
 ![Regional settings](screenshots/11-region-settings.webp)
 
-*Regional configuration; location details omitted.*
+*Regional configuration, with location details omitted.*
 
 
 ![Administrator setup](screenshots/12-administration-setup.webp)
@@ -99,10 +99,10 @@ Time synchronization will be validated after installation to support reliable ev
 | --- | --- | --- |
 | Interface | Wired Intel NIC (nic0 / e1000e) | Reliable management connection without dependence on Wi-Fi. |
 | Hostname | Numbered node naming (pve01) under an internal home.arpa namespace | Consistent identification as additional nodes are added. |
-| IPv4 | Static address on the existing management LAN | Predictable web and SSH access; avoids unexpected address changes. |
+| IPv4 | Static address on the existing management LAN | Predictable web and SSH access and avoids unexpected address changes. |
 | Prefix | /24 | Matches the selected management subnet. |
 | Gateway | Existing home router | Provides outbound connectivity for updates. |
-| DNS | Existing router resolver | Simple initial name resolution; internal DNS will be configured later. |
+| DNS | Existing router resolver | Simple initial name resolution, with internal DNS to be configured later. |
 
 A static address was selected outside the DHCP allocation range, subsequently confirmed in the router's DHCP settings. The router owner reported no manually configured devices. Subsequent ICMP and TCP tests passed. A router client list alone cannot prove an address is unused.
 
@@ -110,17 +110,17 @@ DHCP-only addressing was not selected because a stable management endpoint is us
 
 ### Router-side address management
 
-Proxmox uses a manually configured static address outside the reported DHCP pool. A DHCP reservation is a router-side mapping for DHCP clients, not a requirement for a statically configured host. The router's DHCP settings confirmed that DHCP is enabled, the subnet uses a /24 prefix, and the dynamic pool contains 245 addresses with a three-day lease. The server's static management address is outside this pool. No change to the DHCP range is necessary. The lease table was reviewed; it displays connected devices and their identifiers. No reservation was required because the static address was already outside the dynamic pool. No router settings were changed, and other household device details were not collected.
+Proxmox uses a manually configured static address outside the reported DHCP pool. A DHCP reservation is a router-side mapping for DHCP clients, not a requirement for a statically configured host. The router's DHCP settings confirmed that DHCP is enabled, the subnet uses a /24 prefix, and the dynamic pool contains 245 addresses with a three-day lease. The server's static management address is outside this pool. No change to the DHCP range is necessary. The lease table was reviewed because it displays connected devices and their identifiers. No reservation was required because the static address was already outside the dynamic pool. No router settings were changed, and other household device details were not collected.
 
 ![Router DHCP configuration](screenshots/16-router-dhcp-configuration.webp)
 
-*DHCP pool and lease settings; network prefix redacted.*
+*DHCP pool and lease settings, with network prefix redacted.*
 
 
 
 ![Management network configuration](screenshots/13-management-network.webp)
 
-*Management interface and settings; identifying network values redacted.*
+*Management interface and settings, with identifying network values redacted.*
 
 ### Intended network design
 
@@ -128,10 +128,10 @@ Proxmox uses a manually configured static address outside the reported DHCP pool
 flowchart TD
     INTERNET["Internet"] --> ROUTER["Home router / existing LAN"]
     ROUTER --> ASUS["ASUS management laptop"]
-    ROUTER --> PVE["Proxmox node — wired management"]
+    ROUTER --> PVE["Proxmox node - wired management"]
     ASUS -. "HTTPS 8006" .-> PVE
-    PVE -. "Planned internal bridge" .-> FW["Virtual firewall — planned"]
-    FW -.-> LAB["Isolated lab networks — planned"]
+    PVE -. "Planned internal bridge" .-> FW["Virtual firewall - planned"]
+    FW -.-> LAB["Isolated lab networks - planned"]
 ```
 
 Initially the host management interface is on the home LAN. This does not isolate guests by itself. Before deploying intentionally vulnerable systems, I will implement separate internal bridges and firewall policies, deny unintended access to personal devices and test isolation. No internet port forwarding to the management interface is planned.
@@ -140,7 +140,7 @@ Public documentation omits actual IP addresses, MAC addresses, private hostname 
 
 ## 5. Installation summary
 
-The final installer summary confirmed ext4, the NVMe target, regional settings, administrator email, management interface and node name. Automatic reboot after successful installation was selected. This option reduces manual intervention; the USB must be removed after installation finishes so the host can boot from its internal disk.
+The final installer summary confirmed ext4, the NVMe target, regional settings, administrator email, management interface and node name. Automatic reboot after successful installation was selected. This option reduces manual intervention, but the USB must be removed after installation finishes so the host can boot from its internal disk.
 
 The installation replaced the existing Windows installation on the selected SSD. The installed system subsequently reached the Proxmox console login prompt. Repartitioning is not equivalent to a verified secure erase.
 
@@ -150,22 +150,22 @@ The installation replaced the existing Windows installation on the selected SSD.
 
 ## 6. First boot
 
-The installed Proxmox system displayed the welcome banner and node login prompt, along with the HTTPS management URL. This confirms the local console is available after installation. Remote web access was subsequently verified; boot with the installer USB removed will be validated separately.
+The installed Proxmox system displayed the welcome banner and node login prompt, along with the HTTPS management URL. This confirms the local console is available after installation. Remote web access was subsequently verified, and boot with the installer USB removed will be validated separately.
 
 ![First Proxmox console boot](screenshots/15-proxmox-first-boot.webp)
 
-*First console boot; management URL redacted.*
+*First console boot, with management URL redacted.*
 
 
 ## 7. Management connectivity
 
-Initial ICMP and TCP tests failed because the Ethernet cable was disconnected. Connecting the server to the router LAN restored reachability; ICMP replies and TCP port 8006 passed. See [Management Network Troubleshooting](Network-Troubleshooting.md) for the full incident record. Subsequent browser access and Linux PAM authentication both succeeded.
+Initial ICMP and TCP tests failed because the Ethernet cable was disconnected. Connecting the server to the router LAN restored reachability, and ICMP replies and TCP port 8006 passed. See [Management Network Troubleshooting](Network-Troubleshooting.md) for the full incident record. Subsequent browser access and Linux PAM authentication both succeeded.
 
 ## 8. First remote web login
 
 I accessed the HTTPS management endpoint from my laptop and signed in using the initial root account with Linux PAM authentication. The dashboard showed Proxmox VE 9.3.1, an online node and both local and local-lvm storage. At the time of capture, CPU usage was 0.2%, memory usage 11.4%, local storage usage 4.5% and local-lvm usage 0%. These are point-in-time observations, not performance benchmarks.
 
-The browser displayed an untrusted certificate indication. Certificate trust and administrative access hardening remain future tasks. A failed package database update was also visible in the task history; its cause has not yet been established.
+The browser displayed an untrusted certificate indication. Certificate trust and administrative access hardening remain future tasks. A failed package database update was also visible in the task history, but its cause has not yet been established.
 
 ![Proxmox web login](screenshots/20-proxmox-web-login.webp)
 
@@ -184,9 +184,9 @@ See [Phase 1 Checkpoint](Phase-1-Checkpoint.md) for the baseline, open issues an
 ## 10. Post-installation validation plan
 
 - Verify the system boots from the NVMe SSD with the USB removed.
-- Verify remote HTTPS access and authentication — passed.
+- Verify remote HTTPS access and authentication - passed.
 - Verify hostname, interface, gateway, DNS and time synchronization.
-- Check actual storage allocation, RAM and CPU availability — initial verification passed.
+- Check actual storage allocation, RAM and CPU availability - initial verification passed.
 - Review update repositories and apply security updates.
 - Configure administrator access, firewall policies, notifications and network isolation.
 - Validate backup and recovery separately.
@@ -199,4 +199,4 @@ I chose storage settings based on the available hardware and planned workloads r
 
 - [Proxmox VE installation documentation](https://pve.proxmox.com/pve-docs/chapter-pve-installation.html)
 - [Proxmox VE storage documentation](https://pve.proxmox.com/pve-docs/chapter-pvesm.html)
-- [RFC 8375 — home.arpa](https://www.rfc-editor.org/rfc/rfc8375.html)
+- [RFC 8375 - home.arpa](https://www.rfc-editor.org/rfc/rfc8375.html)

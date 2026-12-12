@@ -1,4 +1,4 @@
-# Proxmox VE — Installation Media
+# Proxmox VE - Installation Media
 
 **Date:** December 10, 2026  
 **Status:** ISO verified, USB written and UEFI boot validation passed.
@@ -39,11 +39,11 @@ Observed SHA-256:
 CC4FC97B9AC3A5712AD5B665195753571923A18E11F5C2EBB113FDC29A50BD36
 ```
 
-**Result: PASS.** The displayed hash matches the published reference, ignoring hexadecimal letter case. The command shown calculated the hash; the comparison was performed separately. This verifies integrity relative to the trusted checksum, not independent publisher-signature verification.
+**Result: PASS.** The displayed hash matches the published reference, ignoring hexadecimal letter case. The command shown calculated the hash, while the comparison was performed separately. This verifies integrity relative to the trusted checksum, not independent publisher-signature verification.
 
 ![SHA-256 verification in PowerShell](screenshots/01-iso-sha256-verification.webp)
 
-*Figure 1 — Calculated SHA-256 checksum; personal account path redacted.*
+*Figure 1 - Calculated SHA-256 checksum, with personal account path redacted.*
 
 ## 2. USB preparation
 
@@ -53,15 +53,15 @@ The 16 GB Imation USB and the Proxmox ISO were selected in Rufus. Rufus detected
 
 ![Rufus configuration](screenshots/02-rufus-configuration.webp)
 
-*Figure 2 — Proxmox ISO selected on the 16 GB USB drive.*
+*Figure 2 - Proxmox ISO selected on the 16 GB USB drive.*
 
 ![DD image mode notification](screenshots/03-dd-image-mode.webp)
 
-*Figure 3 — Rufus automatically enforces DD image writing mode.*
+*Figure 3 - Rufus automatically enforces DD image writing mode.*
 
 ![Completed USB imaging](screenshots/04-bootable-usb-completed.webp)
 
-*Figure 4 — Rufus reports READY after writing the installer.*
+*Figure 4 - Rufus reports READY after writing the installer.*
 
 ## 3. UEFI boot validation
 
@@ -105,7 +105,7 @@ The graphical installer detected the internal Samsung MZALQ512HBLU-00BL2 NVMe SS
 ## Troubleshooting and lessons learned
 
 - An ISOHybrid warning is informational in this case, not an installation failure.
-- DD mode writes the disk image directly; multiple partitions after imaging are expected. Do not reformat them when prompted by Windows.
+- DD mode writes the disk image directly, so multiple partitions after imaging are expected. Do not reformat them when prompted by Windows.
 - A successful USB write does not establish bootability. The subsequent UEFI boot test confirmed that the installer menu loads.
 - Confirm backups and the target disk before beginning the destructive installation.
 

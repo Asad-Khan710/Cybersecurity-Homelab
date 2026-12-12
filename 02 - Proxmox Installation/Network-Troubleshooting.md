@@ -1,7 +1,7 @@
 # Management Network Troubleshooting
 
 **Date:** December 10, 2026  
-**Status:** Resolved — management network connectivity restored.
+**Status:** Resolved - management network connectivity restored.
 
 ## Incident
 

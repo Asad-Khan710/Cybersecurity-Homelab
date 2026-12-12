@@ -17,7 +17,7 @@ lsblk
 
 **Name:** List block devices.  
 **Purpose:** Display block devices, partitions, device-mapper volumes and mount points in a tree.  
-**Arguments:** None; default columns and tree output.  
+**Arguments:** None, using default columns and tree output.  
 **Impact:** Read-only.  
 **Reason:** Confirm the disk layout produced by the installer.
 
@@ -34,7 +34,7 @@ lsblk
 | Device | Observed size | Interpretation |
 | --- | --- | --- |
 | nvme0n1 | 476.9 GiB | Physical 512 GB NVMe SSD |
-| nvme0n1p1 | 1007 KiB | Small installer boot partition; exact partition type not verified by default lsblk output |
+| nvme0n1p1 | 1007 KiB | Small installer boot partition, with the exact partition type not verified by default lsblk output |
 | nvme0n1p2 | 1 GiB | Mounted at /boot/efi |
 | nvme0n1p3 | 475 GiB | Parent partition for the LVM volumes |
 | pve-swap | 8 GiB | Active swap mapping |
@@ -43,9 +43,9 @@ lsblk
 | pve-data_tdata | 347.9 GiB | Thin-pool data device |
 | pve-data | 347.9 GiB | Logical thin pool, not an additional physical allocation |
 
-**Result:** The current disk layout contains the Proxmox boot and LVM volumes, with no separate Windows installation visible. This is not proof of secure erasure. The thin-pool mapping appears under both data and metadata devices because of its dependencies; it must not be counted twice.
+**Result:** The current disk layout contains the Proxmox boot and LVM volumes, with no separate Windows installation visible. This is not proof of secure erasure. The thin-pool mapping appears under both data and metadata devices because of its dependencies, so it must not be counted twice.
 
-**Alternative:** `lsblk -f` can show filesystem types and identifiers; `findmnt` shows mounted filesystems. These alternatives were not executed in this check.
+**Alternative:** `lsblk -f` can show filesystem types and identifiers, while `findmnt` shows mounted filesystems. These alternatives were not executed in this check.
 
 ![Block device layout](screenshots/03-lsblk.webp)
 
@@ -73,7 +73,7 @@ vgs
 | VSize | <475.00 GiB | Total VG capacity |
 | VFree | 16.00 GiB | Unallocated capacity |
 
-**Result:** The intended 16 GiB reservation is present. Keeping unused extents makes later LVM expansion possible; this is not a backup.
+**Result:** The intended 16 GiB reservation is present. Keeping unused extents makes later LVM expansion possible, but this is not a backup.
 
 **Alternative:** `vgdisplay` provides a detailed volume group report. It was not executed.
 
@@ -96,8 +96,8 @@ lvs
 | LV | VG | Attr | LSize | Data% | Meta% |
 | --- | --- | --- | --- | --- | --- |
 | data | pve | twi-a-tz-- | <347.90 GiB | 0.00 | 0.49 |
-| root | pve | -wi-ao---- | 96.00 GiB | — | — |
-| swap | pve | -wi-ao---- | 8.00 GiB | — | — |
+| root | pve | -wi-ao---- | 96.00 GiB | - | - |
+| swap | pve | -wi-ao---- | 8.00 GiB | - | - |
 
 | Field | Meaning |
 | --- | --- |
@@ -110,9 +110,9 @@ lvs
 | Move / Log | Migration or mirror log details where applicable |
 | Cpy%Sync / Convert | Copy, synchronization or conversion progress where applicable |
 
-**Result:** The intended 96 GiB root and 8 GiB swap are present. The thin pool is active, with 0.00% data usage and 0.49% metadata usage. The metadata stores block mappings and requires monitoring independently from data capacity. No capacity concern was observed at capture; this is not a disk integrity test.
+**Result:** The intended 96 GiB root and 8 GiB swap are present. The thin pool is active, with 0.00% data usage and 0.49% metadata usage. The metadata stores block mappings and requires monitoring independently from data capacity. No capacity concern was observed at capture, although this is not a disk integrity test.
 
-**Alternative:** `lvdisplay` reports detailed LV information; `lvs -a` includes internal volumes. These were not executed.
+**Alternative:** `lvdisplay` reports detailed LV information, while `lvs -a` includes internal volumes. These were not executed.
 
 ![Logical volume utilization](screenshots/05-lvs.webp)
 
@@ -135,16 +135,16 @@ pvesm status
 | local | dir | active | 98497780 | 4425060 | 89023172 | 4.49% |
 | local-lvm | lvmthin | active | 364797952 | 0 | 364797952 | 0.00% |
 
-Name is the storage identifier; Type is the backend; Status indicates availability; Total, Used and Available are reported in KiB; the final column is utilization.
+Name is the storage identifier, Type is the backend, and Status indicates availability. Total, Used and Available are reported in KiB, and the final column shows utilization.
 
 | Storage | Total | Used | Available |
 | --- | ---: | ---: | ---: |
 | local | 93.93 GiB | 4.22 GiB | 84.90 GiB |
 | local-lvm | 347.90 GiB | 0 GiB | 347.90 GiB |
 
-Conversion: KiB divided by 1,048,576 equals GiB. The directory filesystem's available space is less than total minus used because filesystem accounting can reserve space or exclude it from ordinary availability; the exact cause has not been separately checked. The 96 GiB root LV and 93.93 GiB reported filesystem capacity describe different layers.
+Conversion: KiB divided by 1,048,576 equals GiB. The directory filesystem's available space is less than total minus used because filesystem accounting can reserve space or exclude it from ordinary availability, but the exact cause has not been separately checked. The 96 GiB root LV and 93.93 GiB reported filesystem capacity describe different layers.
 
-**Result:** Both storage pools are active. Directory storage is intended for ISO images, templates and backup files; LVM-thin is intended for guest disks. Exact enabled content types will be verified separately. The same physical SSD backs both pools, so neither pool provides physical redundancy.
+**Result:** Both storage pools are active. Directory storage is intended for ISO images, templates and backup files, while LVM-thin is intended for guest disks. Exact enabled content types will be verified separately. The same physical SSD backs both pools, so neither pool provides physical redundancy.
 
 **Alternative:** Datacenter Storage and node storage Summary views provide GUI verification. They do not replace the lower-layer LVM checks.
 
@@ -156,26 +156,26 @@ Conversion: KiB divided by 1,048,576 equals GiB. The directory filesystem's avai
 
 ```mermaid
 flowchart TD
-    SSD["Samsung NVMe — 476.9 GiB"] --> BOOT["Boot partitions"]
-    SSD --> PV["LVM partition — 475 GiB"]
-    PV --> VG["pve volume group — under 475 GiB"]
-    VG --> ROOT["root LV — 96 GiB"]
-    VG --> SWAP["swap LV — 8 GiB"]
-    VG --> DATA["Thin-pool data — 347.9 GiB"]
-    VG --> META["Thin-pool metadata — 3.5 GiB"]
-    VG --> FREE["Unallocated VG space — 16 GiB"]
-    ROOT --> LOCAL["local — dir — 93.93 GiB"]
-    DATA --> THIN["local-lvm — 347.90 GiB"]
+    SSD["Samsung NVMe - 476.9 GiB"] --> BOOT["Boot partitions"]
+    SSD --> PV["LVM partition - 475 GiB"]
+    PV --> VG["pve volume group - under 475 GiB"]
+    VG --> ROOT["root LV - 96 GiB"]
+    VG --> SWAP["swap LV - 8 GiB"]
+    VG --> DATA["Thin-pool data - 347.9 GiB"]
+    VG --> META["Thin-pool metadata - 3.5 GiB"]
+    VG --> FREE["Unallocated VG space - 16 GiB"]
+    ROOT --> LOCAL["local - dir - 93.93 GiB"]
+    DATA --> THIN["local-lvm - 347.90 GiB"]
     META --> THIN
 ```
 
-Diagram omits internal metadata spare and other overhead; values are rounded.
+Diagram omits internal metadata spare and other overhead, with values are rounded.
 
 ## Configuration decisions and validation
 
 - ext4 with LVM-thin was selected for a straightforward single-drive setup. ZFS redundancy was not possible with one drive and would add complexity for this initial deployment.
 - Reserved VG space matches the installation target. No resizing is necessary at this stage.
-- Thin provisioning allocates data blocks as needed and supports snapshots; overprovisioning can exhaust the pool. Monitor both data and metadata utilization.
+- Thin provisioning allocates data blocks as needed and supports snapshots, but overprovisioning can exhaust the pool. Monitor both data and metadata utilization.
 - A snapshot or backup on the same SSD is not protection against drive failure. Separate backup storage and restore testing are future tasks.
 
 ## Screenshot notes

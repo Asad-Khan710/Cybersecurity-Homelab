@@ -38,11 +38,11 @@ The node reports an enabled enterprise repository that requires a valid subscrip
 
 No repository changes or updates were performed during this baseline check. Later troubleshooting confirmed an interrupted original task and separate HTTP 401 errors, which were resolved by configuring the no-subscription channel.
 
-## Command 1 — `lscpu`
+## Command 1 - `lscpu`
 
 **Name:** List CPU architecture information.  
 **Purpose:** Report processor architecture, topology, feature flags and kernel-reported vulnerability status.  
-**Syntax executed:** `lscpu` (no arguments; default report).  
+**Syntax executed:** `lscpu` (no arguments, using the default report).  
 **Impact:** Read-only.  
 **Reason:** Confirm the CPU model, actual core count and virtualization capabilities before allocating guest vCPUs.
 
@@ -60,14 +60,14 @@ No repository changes or updates were performed during this baseline check. Late
 | L3 cache | 12 MiB | Shared last-level cache |
 | NUMA nodes | 1 | One reported NUMA memory locality domain |
 
-**Result:** Matches hardware expectations. VT-x and EPT capabilities are visible; an actual KVM guest test and IOMMU validation are separate tasks. The complete private capture also records kernel-reported CPU vulnerability status, including one unresolved finding. The finding was subsequently identified as Gather Data Sampling (GDS) and mitigated; see [CPU Vulnerability Remediation](CPU-Vulnerability-Remediation.md) for before/after results. This report is not a comprehensive vulnerability scan.
+**Result:** Matches hardware expectations. VT-x and EPT capabilities are visible, although an actual KVM guest test and IOMMU validation are separate tasks. The complete private capture also records kernel-reported CPU vulnerability status, including one unresolved finding. The finding was subsequently identified as Gather Data Sampling (GDS) and mitigated, as documented in [CPU Vulnerability Remediation](CPU-Vulnerability-Remediation.md) with before/after results. This report is not a comprehensive vulnerability scan.
 
-**Alternative:** The node Summary provides a quick graphical overview; `lscpu` provides topology and CPU features in more detail.
+**Alternative:** The node Summary provides a quick graphical overview, while `lscpu` provides topology and CPU features in more detail.
 
 ![CPU topology](screenshots/02-lscpu.webp)
 
-*CPU architecture and virtualization capabilities. The public baseline capture was cropped while the finding was unresolved; the remediation report now documents the finding and validated outcome.*
+*CPU architecture and virtualization capabilities. The public baseline capture was cropped while the finding was unresolved, and the remediation report now documents the finding and validated outcome.*
 
 ## Next validation
 
-See [Storage Verification](Storage-Verification.md) for the completed storage checks. Initial network verification and repository troubleshooting were subsequently completed; see [Network Verification](Network-Verification.md) and [Package Repository Configuration](Package-Repository-Configuration.md). Microcode assessment and GDS remediation were subsequently completed; see [CPU Vulnerability Remediation](CPU-Vulnerability-Remediation.md).
+See [Storage Verification](Storage-Verification.md) for the completed storage checks. Initial network verification and repository troubleshooting were subsequently completed, as documented in [Network Verification](Network-Verification.md) and [Package Repository Configuration](Package-Repository-Configuration.md). Microcode assessment and GDS remediation were subsequently completed, as documented in [CPU Vulnerability Remediation](CPU-Vulnerability-Remediation.md).

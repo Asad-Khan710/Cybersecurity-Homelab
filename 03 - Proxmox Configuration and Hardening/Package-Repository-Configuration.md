@@ -1,7 +1,7 @@
 # Package Repository Configuration and Troubleshooting
 
 **Date:** December 11, 2026  
-**Status:** Repository authorization errors resolved; package index refresh validated. Software upgrades pending.
+**Status:** Repository authorization errors resolved and package index refresh validated. Software upgrades pending.
 
 ## Objective
 
@@ -30,7 +30,7 @@ apt-get update
 **Name:** Advanced Package Tool command-line utility (`apt-get`).  
 **Argument:** `update` refreshes package indexes from configured repositories.  
 **Purpose and reason:** Obtain detailed repository access diagnostics and current package metadata.  
-**Impact:** Changes local APT package indexes; does not install or upgrade packages.
+**Impact:** Changes local APT package indexes without installing or upgrading packages.
 
 | Output | Interpretation |
 | --- | --- |
@@ -63,7 +63,7 @@ The node's Updates > Repositories panel showed the two enterprise sources enable
 | pve-enterprise.sources | PVE Enterprise, trixie | Enabled |
 | proxmox.sources | PVE No-Subscription | Not present |
 
-All files are under /etc/apt/sources.list.d/. The .sources format uses Deb822 stanzas. Types indicates binary packages (deb); URIs identifies servers; Suites selects releases; Components selects package categories; Signed-By identifies the trusted keyring.
+All files are under /etc/apt/sources.list.d/. The .sources format uses Deb822 stanzas. Types indicates binary packages (deb), URIs identifies servers, Suites selects releases, Components selects package categories, and Signed-By identifies the trusted keyring.
 
 ![Original repository configuration](screenshots/17-repositories-before.webp)
 
@@ -73,16 +73,16 @@ All files are under /etc/apt/sources.list.d/. The .sources format uses Deb822 st
 
 | Channel | Decision | Reason |
 | --- | --- | --- |
-| PVE Enterprise | Disable | Subscription required; production-oriented channel |
+| PVE Enterprise | Disable | Production-oriented channel that requires a subscription |
 | PVE No-Subscription | Enable | Official channel appropriate for non-production lab use |
 | PVE Test | Do not enable | Intended for testing newer packages and fixes |
-| Ceph Enterprise | Disable | Subscription required; Ceph storage not deployed |
-| Ceph No-Subscription | Defer | No Ceph workload currently; reassess if adopted |
+| Ceph Enterprise | Disable | Subscription required, with Ceph storage not deployed |
+| Ceph No-Subscription | Defer | No Ceph workload currently, so reassess if adopted |
 | Debian base, updates and security | Keep | Operating system dependencies, fixes and security updates |
 
 The no-subscription channel has less extensive package validation than the enterprise channel. Its production-use warning is expected and retained. Ceph is not needed for the current single-SSD LVM-thin architecture.
 
-## 5. Corrective action — GUI method actually used
+## 5. Corrective action - GUI method actually used
 
 1. Select pve01 > Updates > Repositories.
 2. Select and disable the Ceph Enterprise entry.
@@ -111,7 +111,7 @@ Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
 
 For a Deb822 enterprise stanza, Enabled: no can disable the entry without deleting it. The UI performed the actual configuration in this lab. The full signing-key path was not visible in the screenshot and has not been independently read from the local file. The stanza above is a reference, not a claim of byte-for-byte verification.
 
-APT verifies signed release metadata and package hashes; the official HTTP repository transport does not replace or disable these authenticity checks. TLS and signed metadata serve different security purposes.
+APT verifies signed release metadata and package hashes, and the official HTTP repository transport does not replace or disable these authenticity checks. TLS and signed metadata serve different security purposes.
 
 ## 6. Post-change validation
 

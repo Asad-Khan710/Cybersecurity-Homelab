@@ -4,9 +4,9 @@ The following evidence was supplied and reviewed on December 10, 2026. Installat
 
 | Filename | Evidence |
 | --- | --- |
-| [01-iso-sha256-verification.webp](01-iso-sha256-verification.webp) | PowerShell SHA-256 output; Windows account path redacted in public copy |
+| [01-iso-sha256-verification.webp](01-iso-sha256-verification.webp) | PowerShell SHA-256 output, with the Windows account path redacted in public copy |
 | [02-rufus-configuration.webp](02-rufus-configuration.webp) | Imation 16 GB USB and selected Proxmox ISO |
-| [03-dd-image-mode.webp](03-dd-image-mode.webp) | ISOHybrid warning; DD writing mode enforced |
+| [03-dd-image-mode.webp](03-dd-image-mode.webp) | ISOHybrid warning, with DD writing mode enforced |
 | [04-bootable-usb-completed.webp](04-bootable-usb-completed.webp) | Green READY bar, PVE label and multiple partitions |
 | [05-bios-uefi-usb-detection.webp](05-bios-uefi-usb-detection.webp) | BIOS USB detection |
 | [06-f12-uefi-boot-menu.webp](06-f12-uefi-boot-menu.webp) | UEFI boot selection |

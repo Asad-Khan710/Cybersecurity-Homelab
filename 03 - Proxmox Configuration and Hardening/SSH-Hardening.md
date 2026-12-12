@@ -5,11 +5,11 @@
 
 ## Objective and prerequisites
 
-Secure the existing SSH management entry point without losing remote access. The Proxmox GUI remains the primary administration interface; SSH is a secondary path for maintenance and troubleshooting. Start with working HTTPS or physical console access and Windows OpenSSH available. Keep the working console available throughout the procedure.
+Secure the existing SSH management entry point without losing remote access. The Proxmox GUI remains the primary administration interface, while SSH is a secondary path for maintenance and troubleshooting. Start with working HTTPS or physical console access and Windows OpenSSH available. Keep the working console available throughout the procedure.
 
 ## 1. Baseline and threat model
 
-SSH (Secure Shell) was active on TCP 22, listening on both IPv4 and IPv6 wildcard addresses. The management network is a shared household LAN. Any reachable client could attempt SSH authentication; the Proxmox web interface's TOTP protection does not protect Linux SSH login.
+SSH (Secure Shell) was active on TCP 22, listening on both IPv4 and IPv6 wildcard addresses. The management network is a shared household LAN. Any reachable client could attempt SSH authentication, and the Proxmox web interface's TOTP protection does not protect Linux SSH login.
 
 ```bash
 systemctl is-active ssh
@@ -19,7 +19,7 @@ sshd -T | grep -E '^(port|permitrootlogin|passwordauthentication|pubkeyauthentic
 
 - systemctl is-active checks the service state.
 - ss displays socket information: -l listening, -n numeric, -t TCP, -p process.
-- sshd -T prints effective server configuration; grep -E uses an extended regular expression to select settings.
+- sshd -T prints effective server configuration, while grep -E uses an extended regular expression to select settings.
 
 Baseline: port 22, PermitRootLogin yes, PasswordAuthentication yes, PubkeyAuthentication yes, KbdInteractiveAuthentication no.
 
@@ -37,7 +37,7 @@ ssh-keygen -t ed25519 -C "homelab-management" -f "$env:USERPROFILE\.ssh\id_ed255
 Get-Content "$env:USERPROFILE\.ssh\id_ed25519_homelab.pub"
 ```
 
-The first interactive generation attempt failed because the destination directory did not exist. New-Item created the directory; -Force tolerates an existing directory. The second attempt succeeded as reported by the operator. ssh-keygen -t selects Ed25519, -C adds an identifying comment, and -f sets a dedicated output path. The utility creates both a private key and a .pub public key. A passphrase encrypts the private key at rest and is not transmitted to the server.
+The first interactive generation attempt failed because the destination directory did not exist. New-Item created the directory, and -Force tolerates an existing directory. The second attempt succeeded as reported by the operator. ssh-keygen -t selects Ed25519, -C adds an identifying comment, and -f sets a dedicated output path. The utility creates both a private key and a .pub public key. A passphrase encrypts the private key at rest and is not transmitted to the server.
 
 The public key was copied into /root/.ssh/authorized_keys using nano, preserving existing entries.
 
@@ -47,7 +47,7 @@ In the Proxmox web interface, open the node Shell as root and run:
 nano /root/.ssh/authorized_keys
 ```
 
-Append the complete single-line output of Get-Content on a new line. Save with Ctrl+O, Enter, and exit with Ctrl+X. The file authorizes public keys for the root account; it does not store the client's private key. Never overwrite Proxmox-managed authorized keys, export private key contents, or publish passwords or passphrases.
+Append the complete single-line output of Get-Content on a new line. Save with Ctrl+O, Enter, and exit with Ctrl+X. The file authorizes public keys for the root account rather than storing the client's private key. Never overwrite Proxmox-managed authorized keys, export private key contents, or publish passwords or passphrases.
 
 ![Initial key generation failed because the destination directory did not exist](screenshots/58-ssh-keygen-directory-error.webp)
 
@@ -63,7 +63,7 @@ Append the complete single-line output of Get-Content on a new line. Save with C
 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
--l displays the fingerprint and -f selects the existing server public key. The SHA-256 fingerprint was retrieved through the Proxmox shell before first connection. The operator was instructed to compare it exactly before accepting the host; a separate matching client fingerprint capture was not supplied.
+-l displays the fingerprint and -f selects the existing server public key. The SHA-256 fingerprint was retrieved through the Proxmox shell before first connection. The operator was instructed to compare it exactly before accepting the host, but a separate matching client fingerprint capture was not supplied.
 
 ![Retrieved the server Ed25519 host-key fingerprint](screenshots/60-ssh-host-key-fingerprint.webp)
 
@@ -74,9 +74,9 @@ ssh -i "$env:USERPROFILE\.ssh\id_ed25519_homelab" -o HostKeyAlgorithms=ssh-ed255
 ssh -i "$env:USERPROFILE\.ssh\id_ed25519_homelab" -o IdentitiesOnly=yes -o PreferredAuthentications=publickey root@<management-hostname>
 ```
 
--i selects the private identity file; -o sets an SSH client option. HostKeyAlgorithms selects the host-key algorithm for comparison. IdentitiesOnly restricts offered keys to configured identities; PreferredAuthentications=publickey limits authentication attempts to public-key authentication. Initial connection and key-only login succeeded as reported.
+-i selects the private identity file and -o sets an SSH client option. HostKeyAlgorithms selects the host-key algorithm for comparison. IdentitiesOnly restricts offered keys to configured identities, while PreferredAuthentications=publickey limits authentication attempts to public-key authentication. Initial connection and key-only login succeeded as reported.
 
-Host authentication uses the server host key, while user authentication uses the client key. The client proves possession of its private key with a digital signature; the private key itself is not sent to the server. A trusted host key is recorded in known_hosts on first acceptance.
+Host authentication uses the server host key, while user authentication uses the client key. The client proves possession of its private key with a digital signature without sending the private key itself to the server. A trusted host key is recorded in known_hosts on first acceptance.
 
 ## 4. Configure SSH hardening
 
@@ -114,7 +114,7 @@ sshd -T | grep -E '^(permitrootlogin|passwordauthentication|pubkeyauthentication
 systemctl reload ssh
 ```
 
-sshd -t checks syntax (no output normally means success), sshd -T prints effective settings, and systemctl reload instructs the service to reread configuration. Run the reload only if syntax and effective settings match the intended values. Reload is preferred to restart here to preserve established sessions. Keep a working SSH session and web/local console access available. The operator confirmed creating the drop-in and supplied the post-change login tests below. Separate syntax-check, effective-configuration and reload output was not supplied; do not claim it was independently observed.
+sshd -t checks syntax (no output normally means success), sshd -T prints effective settings, and systemctl reload instructs the service to reread configuration. Run the reload only if syntax and effective settings match the intended values. Reload is preferred to restart here to preserve established sessions. Keep a working SSH session and web/local console access available. The operator confirmed creating the drop-in and supplied the post-change login tests below. Separate syntax-check, effective-configuration and reload output was not supplied, so do not claim it was independently observed.
 
 ## 5. Functional validation
 
@@ -126,9 +126,9 @@ ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password root@<manage
 | Test | Observed result | Status |
 | --- | --- | --- |
 | Fresh public-key login | Passphrase prompt, Linux banner and root shell | PASS |
-| Password-only login | Permission denied (publickey); no password prompt | PASS |
+| Password-only login | Permission denied (publickey), with no password prompt | PASS |
 
-The negative test disables client public-key authentication and requests password authentication. The server rejected the attempt and advertised publickey as the remaining method. This verifies the practical restriction for root from the management workstation; global effective configuration output is still a separate evidence item.
+The negative test disables client public-key authentication and requests password authentication. The server rejected the attempt and advertised publickey as the remaining method. This verifies the practical restriction for root from the management workstation, but global effective configuration output is still a separate evidence item.
 
 ![Negative test: password-only authentication rejected](screenshots/61-ssh-password-denied.webp)
 
@@ -140,13 +140,13 @@ The negative test disables client public-key authentication and requests passwor
 
 ## 6. Decisions, alternatives and limitations
 
-- Retained SSH as a secondary management and troubleshooting path; GUI remains primary.
+- Retained SSH as a secondary management and troubleshooting path while keeping the GUI as the primary interface.
 - Selected Ed25519 and a passphrase-protected dedicated key rather than reusable password authentication.
 - Retained root key access rather than PermitRootLogin no, to preserve the current maintenance path and future Proxmox infrastructure needs. A separate privileged Linux account could be considered later.
 - Did not change port 22: a nonstandard port is not an authentication control.
 - SSH keys authenticate key possession, not a particular laptop. A stolen, unlocked private key or compromised client remains a risk. Keep the key protected and revoke it if lost.
 - Web login passwords, TOTP and physical console authentication are not changed by these SSH settings.
-- Firewall network restrictions are next; no firewall changes are claimed. Future isolated lab networks and guest firewall policies remain separate.
+- Firewall network restrictions are next, and no firewall changes are claimed. Future isolated lab networks and guest firewall policies remain separate.
 
 ## 7. Recovery and ongoing review
 

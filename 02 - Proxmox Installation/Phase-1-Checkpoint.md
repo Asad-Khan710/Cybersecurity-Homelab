@@ -1,4 +1,4 @@
-# Phase 1 — Installation baseline and handoff
+# Phase 1 - Installation baseline and handoff
 
 **Date:** December 10, 2026  
 **Status:** Installation and remote access complete. Hardening pending.

@@ -24,10 +24,10 @@ This repository documents the shared infrastructure: hardware, virtualization, h
 ```mermaid
 flowchart TD
     R["Home router / LAN"] -->|Wi-Fi| L["Management laptop"]
-    R -->|Ethernet| P["Dell OptiPlex — Proxmox VE"]
+    R -->|Ethernet| P["Dell OptiPlex - Proxmox VE"]
     L -. "HTTPS management" .-> P
-    P -.-> F["Lab firewall and isolated networks — planned"]
-    F -.-> W["Project workloads — planned"]
+    P -.-> F["Lab firewall and isolated networks - planned"]
+    F -.-> W["Project workloads - planned"]
 ```
 
 The management connection has been verified. The firewall, isolated lab networks and workloads are planned, not yet deployed.
@@ -46,9 +46,9 @@ The management connection has been verified. The firewall, isolated lab networks
 
 ## Documentation
 
-Follow the numbered folders in order: [01 — Hardware and Planning](01%20-%20Hardware%20and%20Planning/), [02 — Proxmox Installation](02%20-%20Proxmox%20Installation/), then [03 — Proxmox Configuration and Hardening](03%20-%20Proxmox%20Configuration%20and%20Hardening/).
+Follow the numbered folders in order: [01 - Hardware and Planning](01%20-%20Hardware%20and%20Planning/), [02 - Proxmox Installation](02%20-%20Proxmox%20Installation/), then [03 - Proxmox Configuration and Hardening](03%20-%20Proxmox%20Configuration%20and%20Hardening/).
 
-- [Activity Log](LOG.md) — chronological record of configurations, tests and troubleshooting
+- [Activity Log](LOG.md) - chronological record of configurations, tests and troubleshooting
 - [Hardware Selection and Validation](01%20-%20Hardware%20and%20Planning/HardwareAndPlanning.md)
 - [BIOS Configuration](01%20-%20Hardware%20and%20Planning/BIOS-Configuration.md)
 - [Proxmox Installation Media](02%20-%20Proxmox%20Installation/Installation-Media.md)
@@ -79,15 +79,15 @@ Each project will have its own repository containing objectives, deployment deta
 | Penetration Testing Lab | Authorized, isolated security testing and remediation |
 | Self-Hosted Services Lab | Application deployment, access controls and service validation |
 
-The shared platform configuration and maintenance stay here; project-specific work belongs in the corresponding project repository.
+The shared platform configuration and maintenance stay here, while project-specific work belongs in the corresponding project repository.
 
-## Latest milestone — Phase 1 complete
+## Latest milestone - Phase 1 complete
 
 Proxmox was installed on the dedicated SSD after verifying the ISO checksum and booting the installer in UEFI mode. The management address was configured outside the router's DHCP pool. An initial connectivity failure was resolved by connecting Ethernet, followed by successful ICMP, TCP port 8006 and authenticated web access tests.
 
 The initial dashboard recorded one online node, 15.40 GiB of host-visible memory, 441.83 GiB of aggregate configured storage and no virtual machines or containers.
 
-Phase 2 is underway: CPU topology and storage configuration verified. Initial networking verification also passed. The enterprise repository authorization errors have been resolved and package index refresh now passes. System updates completed and the host rebooted into kernel 7.0.14-33-pve with Secure Boot enabled. Gather Data Sampling (CVE-2022-40982) was subsequently mitigated through a targeted kernel boot parameter, preserving AVX/AVX2 and Secure Boot. Chrony time synchronization verified. Group-based RBAC configured, an unauthorized account-deletion attempt denied with HTTP 403, and TOTP login tested on all three accounts. Recovery keys enrolled for root and the named administrator. Local hostname resolution and trusted HTTPS verified. WebAuthn enrollment deferred after client-side troubleshooting; TOTP remains operational. Dedicated passphrase-protected Ed25519 SSH access established; fresh key-only login and password-only rejection verified. Next: host firewall configuration.
+Phase 2 is underway: CPU topology and storage configuration verified. Initial networking verification also passed. The enterprise repository authorization errors have been resolved and package index refresh now passes. System updates completed and the host rebooted into kernel 7.0.14-33-pve with Secure Boot enabled. Gather Data Sampling (CVE-2022-40982) was subsequently mitigated through a targeted kernel boot parameter, preserving AVX/AVX2 and Secure Boot. Chrony time synchronization verified. Group-based RBAC configured, an unauthorized account-deletion attempt denied with HTTP 403, and TOTP login tested on all three accounts. Recovery keys enrolled for root and the named administrator. Local hostname resolution and trusted HTTPS verified. WebAuthn enrollment deferred after client-side troubleshooting, but TOTP remains operational. Dedicated passphrase-protected Ed25519 SSH access established, and fresh key-only login and password-only rejection was verified. Next: host firewall configuration.
 
 ## Documentation principles
 

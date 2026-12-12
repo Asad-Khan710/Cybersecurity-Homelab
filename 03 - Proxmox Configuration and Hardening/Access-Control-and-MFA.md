@@ -1,7 +1,7 @@
 # Access Control and Multi-Factor Authentication
 
 **Date:** December 11, 2026  
-**Status:** Group-based account setup and TOTP implemented; WebAuthn and further host hardening pending.
+**Status:** Group-based account setup and TOTP implemented, with WebAuthn and further host hardening pending.
 
 ## Objective
 
@@ -11,7 +11,7 @@ Separate routine web administration, read-only auditing and unrestricted host ma
 
 | Account (public labels) | Realm | Intended role |
 | --- | --- | --- |
-| root | Linux PAM | Built-in superuser; host maintenance and recovery |
+| root | Linux PAM | Built-in superuser, used for host maintenance and recovery |
 | Named administrator (username withheld) | PVE | Routine Proxmox management |
 | Auditor | PVE | Read-only monitoring and access-control testing |
 
@@ -44,7 +44,7 @@ The administrator ACL initially used PVEVMAdmin, which is focused on guest manag
 | homelab-admins | PVEAdmin | / | Yes |
 | homelab-auditors | PVEAuditor | / | Yes |
 
-The auditor account and group membership were visible and the denied operation was tested; a final screenshot of the auditor ACL assignment itself was not captured. Root remains available separately. Group assignments simplify onboarding and removal of privileges. Root should be used only where required.
+The auditor account and group membership were visible and the denied operation was tested, but a final screenshot of the auditor ACL assignment itself was not captured. Root remains available separately. Group assignments simplify onboarding and removal of privileges. Root should be used only where required.
 
 ![Account and group membership](screenshots/41-users-and-groups.webp)
 
@@ -84,17 +84,17 @@ Enrolled TOTP through Datacenter > Permissions > Two Factor > Add > TOTP for eac
 | Named administrator | Tested | Generated | Planned |
 | Auditor | Tested | Not enrolled | Planned |
 
-Recovery keys are single-use emergency factors. The user elected to keep recovery keys only for the two privileged accounts. The auditor is a testing account and its factor can be reset by authorized administration. Recovery-key login was not tested; secret storage is private and not independently verified. No QR codes, secrets, OTP values or recovery keys are collected in this repository.
+Recovery keys are single-use emergency factors. The user elected to keep recovery keys only for the two privileged accounts. The auditor is a testing account and its factor can be reset by authorized administration. Recovery-key login was not tested, and secret storage is private and not independently verified. No QR codes, secrets, OTP values or recovery keys are collected in this repository.
 
 ![TOTP and recovery factor enrollment](screenshots/45-totp-and-recovery-enrollment.webp)
 
 *TOTP and recovery factor enrollment.*
 
-## WebAuthn — deferred
+## WebAuthn - deferred
 
 Preferred future login method is password plus WebAuthn (Windows Hello if supported), with TOTP as an alternative second factor and recovery keys for emergency access on the privileged accounts. WebAuthn is origin-bound and provides phishing resistance. Local hostname resolution and trusted HTTPS were subsequently established. WebAuthn configuration was attempted, but enrollment did not complete and was deferred. See [Management TLS and WebAuthn](Management-TLS-and-WebAuthn.md). Yubico OTP is not required for the current setup. Do not enforce realm-wide MFA or remove working fallback factors prematurely.
 
-Proxmox web MFA does not itself secure Linux SSH or console authentication; SSH and firewall controls remain separate tasks.
+Proxmox web MFA does not itself secure Linux SSH or console authentication, so SSH and firewall controls remain separate tasks.
 
 ## Screenshot notes
 

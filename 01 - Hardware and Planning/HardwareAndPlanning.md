@@ -17,7 +17,7 @@ I am building a dedicated cybersecurity and IT infrastructure homelab to gain ha
 
 ## Physical connectivity
 
-The front panel has a USB-C port, a USB-A port and two audio jacks. The rear panel has one RJ45 Ethernet port, four USB-A ports, two DisplayPort outputs, an antenna connector and a DC power input. Wired Ethernet will be used for Proxmox management; a rear USB-A port and DisplayPort output can be used for initial installation.
+The front panel has a USB-C port, a USB-A port and two audio jacks. The rear panel has one RJ45 Ethernet port, four USB-A ports, two DisplayPort outputs, an antenna connector and a DC power input. Wired Ethernet will be used for Proxmox management, while a rear USB-A port and DisplayPort output can be used for initial installation.
 
 <table>
   <tr>
@@ -42,8 +42,8 @@ I plan to start with 16 GB of memory and upgrade only when resource usage requir
 
 - Hardware acquisition: complete.
 - Hardware diagnostics: passed.
-- BIOS settings: photographed; UEFI installer boot verified.
-- Proxmox installation: completed; local console boot observed.
+- BIOS settings: photographed and UEFI installer boot verified.
+- Proxmox installation: completed and local console boot observed.
 - Network isolation: planned.
 
 See [BIOS Configuration](BIOS-Configuration.md) for the firmware settings and photographic evidence.
